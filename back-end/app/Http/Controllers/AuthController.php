@@ -19,11 +19,19 @@ class AuthController extends Controller
                 'last_name' => 'required|string',
                 'email' => 'required|email|unique:users',
                 'phone_number' => 'required|string|unique:users',
+                'profile_photo'=> 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
                 'password' => 'required|string|min:8|confirmed',
             ]);
 
+            $photopath=null;
             $otp = rand(100000, 999999);
 
+
+            if ($request->hasFile('profile_photo')){
+
+            $photopath=$request->file('profile_photo')->store('profile_photos','public');
+
+            }
             $user = User::create([
                 'first_name' => $request->first_name,
                 'last_name' => $request->last_name,
@@ -32,6 +40,7 @@ class AuthController extends Controller
                 'password' => Hash::make($request->password),
                 'otp_code' => $otp,
                 'otp_expires_at' => Carbon::now()->addMinutes(10),
+                'profile_photo'=>$photopath,
             ]);
 
             Mail::raw("Your OTP code is: $otp", function ($message) use ($user) {
