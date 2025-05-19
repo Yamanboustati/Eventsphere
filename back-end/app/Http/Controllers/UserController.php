@@ -15,47 +15,47 @@ class UserController extends Controller
             'user'=>$request->user()
        ] );
     }
+public function updateProfile(Request $request)
+{
+    try {
+        $user = $request->user();
 
-    public function updateProfile(Request $request)
-    {
-        try {
-            $user = $request->user();
-            
-            $request->validate([
-                'first_name' => 'sometimes|required|string',
-                'last_name' => 'sometimes|required|string',
-                'location' => 'nullable|string',
-                'phone_number' => 'nullable|string|unique:users,phone_number,' . $user->id,
-                'profile_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            ]);
+        $request->validate([
+            'first_name' => 'sometimes|required|string',
+            'last_name' => 'sometimes|required|string',
+            'phone_number' => 'nullable|string|unique:users,phone_number,' . $user->id,
+            'profile_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'latitude' => 'nullable|numeric|between:-90,90',
+        ]);
 
-            
-            if ($request->hasFile('profile_photo')) {
-                if ($user->profile_photo) {
-                    Storage::disk('public')->delete($user->profile_photo);
-                }
-
-                $user->profile_photo = $request->file('profile_photo')->store('profile_photos', 'public');
+        if ($request->hasFile('profile_photo')) {
+            if ($user->profile_photo) {
+                Storage::disk('public')->delete($user->profile_photo);
             }
 
-       
-            $user->first_name = $request->first_name ?? $user->first_name;
-            $user->last_name = $request->last_name ?? $user->last_name;
-            $user->location = $request->location ?? $user->location;
-            $user->phone_number = $request->phone_number ?? $user->phone_number;
-
-            $user->save();
-
-            return response()->json([
-                'message' => 'Profile updated successfully.',
-                'user' => $user
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => 'Error updating profile: ' . $e->getMessage()
-            ], 500);
+            $user->profile_photo = $request->file('profile_photo')->store('profile_photos', 'public');
         }
+
+        $user->first_name = $request->first_name ?? $user->first_name;
+        $user->last_name = $request->last_name ?? $user->last_name;
+        $user->phone_number = $request->phone_number ?? $user->phone_number;
+        $user->longitude = $request->longitude ?? $user->longitude;
+        $user->latitude = $request->latitude ?? $user->latitude;
+
+        $user->save();
+
+        return response()->json([
+            'message' => 'Profile updated successfully.',
+            'user' => $user
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Error updating profile: ' . $e->getMessage()
+        ], 500);
     }
+}
+
 
     public function deleteaccount(Request $request){
       try {  $user=$request->user();

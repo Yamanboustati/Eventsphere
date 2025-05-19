@@ -20,7 +20,8 @@ return new class extends Migration
                 $table->string('profile_photo')->nullable();
                 $table->string('email')->unique();
                 $table->string('password');
-                $table->string('location')->nullable();
+                $table->decimal('longitude', 10, 7)->nullable();
+                $table->decimal('latitude', 10, 7)->nullable();
                 $table->string('phone_number')->nullable();
                 $table->string('otp_code')->nullable();
                 $table->timestamp('otp_expires_at')->nullable();
