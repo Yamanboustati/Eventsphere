@@ -17,6 +17,8 @@ class AppInput extends StatelessWidget {
   final String? helperText;
   final bool isEnabled;
   final bool isAppear;
+  final bool obscureText;
+  final VoidCallback? onToggleObscure;
 
   const AppInput({
     super.key,
@@ -34,13 +36,15 @@ class AppInput extends StatelessWidget {
     this.helperText,
     this.validator,
     this.isAppear = false,
+    this.obscureText = false,
+    this.onToggleObscure,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      cursorHeight: 25,
-      obscureText: isAppear,
+      cursorHeight: 24,
+      obscureText: obscureText,
       keyboardType: keyboardType ?? TextInputType.text,
       validator: isEnabled ? validator : null,
       autocorrect: true,
@@ -59,30 +63,38 @@ class AppInput extends StatelessWidget {
             !isEnabled
                 ? context.textTheme.bodyMedium?.copyWith(
                   color: context.colors.outline,
+                  fontSize: 18,
                 )
                 : null,
         suffixIcon:
-            suffixIconButton != null
+            onToggleObscure != null
                 ? Padding(
-                  padding: const EdgeInsets.only(right: 18),
-                  child: suffixIconButton,
-                )
-                : suffixIcon != null
-                ? Padding(
-                  padding: const EdgeInsets.only(right: 18),
-                  child: suffixIcon,
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: IconButton(
+                    icon: Icon(
+                      obscureText ? Icons.visibility_off : Icons.visibility,
+                      color: context.colors.onSecondary,
+                    ),
+                    onPressed: onToggleObscure,
+                  ),
                 )
                 : null,
         prefixIcon:
             prefixIconButton != null
                 ? Padding(
                   padding: const EdgeInsets.only(left: 8),
-                  child: prefixIconButton,
+                  child: IconTheme(
+                    data: IconThemeData(color: context.colors.onSecondary),
+                    child: prefixIconButton!,
+                  ),
                 )
                 : prefixIcon != null
                 ? Padding(
                   padding: const EdgeInsets.only(left: 8),
-                  child: prefixIcon,
+                  child: IconTheme(
+                    data: IconThemeData(color: context.colors.onSecondary),
+                    child: prefixIcon!,
+                  ),
                 )
                 : null,
         border: InputBorder.none,

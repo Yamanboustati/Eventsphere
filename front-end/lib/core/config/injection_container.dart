@@ -1,0 +1,82 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../features/auth/data/datasources/auth_local_data_source.dart';
+import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/auth/data/repositories/auth_repositories_impl.dart';
+import '../../features/auth/domain/repositories/auth_repositories.dart';
+import '../../features/auth/domain/usecases/check_auth_state.dart';
+import '../../features/auth/domain/usecases/login.dart';
+import '../../features/auth/domain/usecases/logout.dart';
+import '../../features/auth/domain/usecases/register.dart';
+import '../../features/auth/domain/usecases/request_password_reset.dart';
+import '../../features/auth/domain/usecases/resend_otp.dart';
+import '../../features/auth/domain/usecases/reset_password.dart';
+import '../../features/auth/domain/usecases/verify_otp.dart';
+import '../../features/auth/domain/usecases/verify_reset_otp.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../network/network_info.dart';
+
+final getIt = GetIt.instance;
+
+Future<void> init() async {
+  //! External
+  final sharedPreferences = await SharedPreferences.getInstance();
+  getIt.registerSingleton<SharedPreferences>(sharedPreferences);
+  getIt.registerLazySingleton(() => http.Client());
+  getIt.registerLazySingleton(() => Connectivity());
+  getIt.registerLazySingleton<InternetChecker>(() => InternetCheckerImpl());
+
+  //! Core
+  getIt.registerLazySingleton<NetworkInfo>(
+    () => NetworkInfoImpl(getIt(), getIt()),
+  );
+
+  //! Features - Auth
+  // bloc
+  getIt.registerFactory(
+    () => AuthBloc(
+      register: getIt(),
+      resendOtp: getIt(),
+      verifyOtp: getIt(),
+      login: getIt(),
+      requestPasswordReset: getIt(),
+      verifyResetOtp: getIt(),
+      resetPassword: getIt(),
+      checkAuthStatus: getIt(),
+      logout: getIt(),
+    ),
+  );
+  // Use cases
+  getIt.registerLazySingleton(() => Register(repository: getIt()));
+  getIt.registerLazySingleton(() => ResendOtp(repository: getIt()));
+  getIt.registerLazySingleton(() => VerifyOtp(repository: getIt()));
+  getIt.registerLazySingleton(() => Login(repository: getIt()));
+  getIt.registerLazySingleton(() => RequestPasswordReset(repository: getIt()));
+  getIt.registerLazySingleton(() => VerifyResetOtp(repository: getIt()));
+  getIt.registerLazySingleton(() => ResetPassword(repository: getIt()));
+  getIt.registerLazySingleton(() => CheckAuthStatus(repository: getIt()));
+  getIt.registerLazySingleton(() => Logout(repository: getIt()));
+  // Repository
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoriesImpl(
+      remoteDataSource: getIt(),
+      localDataSource: getIt(),
+    ),
+  );
+  // Data sources
+  getIt.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSourceImpl(
+      client: getIt(),
+      /// for emulator
+      baseUrl: 'http://10.0.2.2:8000',
+      /// for real device
+      /// baseUrl: 'http://127.0.0.1:8000',
+    ),
+  );
+  getIt.registerLazySingleton<AuthLocalDataSource>(
+    () => AuthLocalDataSourceImpl(),
+  );
+}
