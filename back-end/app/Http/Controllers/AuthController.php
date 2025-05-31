@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Wallet;
+
 use Illuminate\Support\Facades\Mail;
 use Carbon\Carbon;
 use Illuminate\Validation\ValidationException;
@@ -33,7 +35,9 @@ class AuthController extends Controller
                 'otp_code' => $otp,
                 'otp_expires_at' => Carbon::now()->addMinutes(10),
             ]);
-
+             Wallet::create([
+               'user_id'=>$user->id
+             ]);
             Mail::raw("Your OTP code is: $otp", function ($message) use ($user) {
                 $message->to($user->email)
                         ->subject('Email Verification OTP');

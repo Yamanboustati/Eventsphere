@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WalletController;
+use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,4 +20,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user',[UserController::class,'showprofile']);
     Route::post('/user',[UserController::class,'updateprofile']);
     Route::delete('/user',[UserController::class,'deleteaccount']);
+    Route::get('/getwallet',[WalletController::class,'showwallet']);
 });
