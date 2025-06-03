@@ -70,4 +70,9 @@ class User extends Authenticatable
     {
         return $this->permissions()->pluck('name') ?? 'no-permissions';
     }
+
+    public function wallet()
+    {
+        return $this->hasOne(Wallet::class);
+    }
 }

@@ -4,6 +4,8 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountPromotionOrder;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WalletController;
+use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -39,4 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
         // get all account promotion orders
         Route::get('/account/promotions', [AccountController::class, 'getAccountPromotionOrders']);
     });
+
+    // Public Routes
+    Route::get('/getwallet', [WalletController::class, 'showwallet']);
 });
