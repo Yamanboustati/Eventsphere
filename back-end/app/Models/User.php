@@ -1,16 +1,18 @@
 <?php
 
 namespace App\Models;
+
 use Laravel\Sanctum\HasApiTokens;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens, HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -20,15 +22,19 @@ class User extends Authenticatable
     protected $fillable = [
         'first_name',
         'last_name',
+        'role',
         'profile_photo',
         'email',
         'password',
-        'location',
         'phone_number',
+        'longitude',
+        'latitude',
         'otp_code',
         'otp_expires_at',
         'is_verified',
     ];
+
+    protected $appends = ['name', 'permissions'];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -38,7 +44,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
-        'otp_code',  
+        'otp_code',
     ];
 
     /**
@@ -52,5 +58,21 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+
+    public function getNameAttribute()
+    {
+        return $this->first_name . ' ' . $this->last_name;
+    }
+
+    public function getPermissionsAttribute()
+    {
+        return $this->permissions()->pluck('name') ?? 'no-permissions';
+    }
+
+    public function wallet()
+    {
+        return $this->hasOne(Wallet::class);
     }
 }

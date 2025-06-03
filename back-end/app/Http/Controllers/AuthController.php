@@ -5,8 +5,12 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Wallet;
+
 use Illuminate\Support\Facades\Mail;
 use Carbon\Carbon;
+use Illuminate\Container\Attributes\Auth;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -27,6 +31,7 @@ class AuthController extends Controller
             $user = User::create([
                 'first_name' => $request->first_name,
                 'last_name' => $request->last_name,
+                'role' => 'user',
                 'email' => $request->email,
                 'phone_number' => $request->phone_number,
                 'password' => Hash::make($request->password),
@@ -34,9 +39,15 @@ class AuthController extends Controller
                 'otp_expires_at' => Carbon::now()->addMinutes(10),
             ]);
 
+            $user->assignRole('user');
+
+            Wallet::create([
+                'user_id' => $user->id
+            ]);
+
             Mail::raw("Your OTP code is: $otp", function ($message) use ($user) {
                 $message->to($user->email)
-                        ->subject('Email Verification OTP');
+                    ->subject('Email Verification OTP');
             });
 
             return response()->json(['message' => 'OTP sent to your email.'], 200);
@@ -44,7 +55,6 @@ class AuthController extends Controller
             return response()->json(['error' => 'Error during registration: ' . $e->getMessage()], 500);
         }
     }
-
     public function verifyOtp(Request $request)
     {
         try {
@@ -54,9 +64,9 @@ class AuthController extends Controller
             ]);
 
             $user = User::where('email', $request->email)
-                        ->where('otp_code', $request->otp_code)
-                        ->where('otp_expires_at', '>', Carbon::now())
-                        ->first();
+                ->where('otp_code', $request->otp_code)
+                ->where('otp_expires_at', '>', Carbon::now())
+                ->first();
 
             if (!$user) {
                 return response()->json(['message' => 'Invalid or expired OTP.'], 401);
@@ -68,11 +78,20 @@ class AuthController extends Controller
                 'otp_expires_at' => null,
             ]);
 
-            return response()->json(['message' => 'Email verified successfully.'], 200);
+
+            $token = $user->createToken('auth_token')->plainTextToken;
+
+            return response()->json([
+                'message' => 'Email verified successfully.',
+                'access_token' => $token,
+                'token_type' => 'Bearer',
+                'user' => $user,
+            ], 200);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error during OTP verification: ' . $e->getMessage()], 500);
         }
     }
+
 
     public function login(Request $request)
     {
@@ -90,17 +109,17 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            if (!$user->is_verified) {
-                return response()->json([
-                    'message' => 'Email not verified'
-                ], 403);
-            }
+            // if (!$user->is_verified) {
+            //     return response()->json([
+            //         'message' => 'Email not verified'
+            //     ], 403);
+            // }
 
-            if ($user->tokens->isNotEmpty()) {
-                return response()->json([
-                    'message' => 'You are already logged in.',
-                ], 401);
-            }
+            // if ($user->tokens->isNotEmpty()) {
+            //     return response()->json([
+            //         'message' => 'You are already logged in.',
+            //     ], 401);
+            // }
 
             $user->tokens->each(function ($token) {
                 $token->delete();
@@ -144,7 +163,7 @@ class AuthController extends Controller
 
             Mail::raw("Your new OTP code is: $newOtp", function ($message) use ($user) {
                 $message->to($user->email)
-                        ->subject('Email Verification OTP');
+                    ->subject('Email Verification OTP');
             });
 
             return response()->json(['message' => 'New OTP sent to your email.'], 200);
@@ -175,7 +194,7 @@ class AuthController extends Controller
 
             Mail::raw("Your password reset OTP code is: $otp", function ($message) use ($user) {
                 $message->to($user->email)
-                        ->subject('Password Reset OTP');
+                    ->subject('Password Reset OTP');
             });
 
             return response()->json(['message' => 'OTP sent to your email for password reset.'], 200);
@@ -193,9 +212,9 @@ class AuthController extends Controller
             ]);
 
             $user = User::where('email', $request->email)
-                        ->where('otp_code', $request->otp_code)
-                        ->where('otp_expires_at', '>', Carbon::now())
-                        ->first();
+                ->where('otp_code', $request->otp_code)
+                ->where('otp_expires_at', '>', Carbon::now())
+                ->first();
 
             if (!$user) {
                 return response()->json(['message' => 'Invalid or expired OTP.'], 401);
@@ -217,9 +236,9 @@ class AuthController extends Controller
             ]);
 
             $user = User::where('email', $request->email)
-                        ->where('otp_code', $request->otp_code)
-                        ->where('otp_expires_at', '>', Carbon::now())
-                        ->first();
+                ->where('otp_code', $request->otp_code)
+                ->where('otp_expires_at', '>', Carbon::now())
+                ->first();
 
             if (!$user) {
                 return response()->json(['message' => 'Invalid or expired OTP.'], 401);
@@ -231,11 +250,20 @@ class AuthController extends Controller
                 'otp_expires_at' => null,
             ]);
 
-            return response()->json(['message' => 'Password successfully reset.'], 200);
+            // Create token after password reset
+            $token = $user->createToken('auth_token')->plainTextToken;
+
+            return response()->json([
+                'message' => 'Password successfully reset.',
+                'access_token' => $token,
+                'token_type' => 'Bearer',
+                'user' => $user,
+            ], 200);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error during password reset: ' . $e->getMessage()], 500);
         }
     }
+
 
     public function logout(Request $request)
     {
