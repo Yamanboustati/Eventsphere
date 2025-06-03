@@ -97,6 +97,8 @@ class AppTheme {
   static TextButtonThemeData _textButtonTheme(ColorScheme colors) {
     return TextButtonThemeData(
       style: ButtonStyle(
+        minimumSize: WidgetStatePropertyAll(Size.zero),
+        padding: WidgetStatePropertyAll(EdgeInsets.zero),
         alignment: Alignment.center,
         shape: const WidgetStatePropertyAll(StadiumBorder()),
         textStyle: WidgetStatePropertyAll(_textTheme(colors).titleSmall),
@@ -141,7 +143,7 @@ class AppTheme {
         fontSize: 20,
         fontWeight: FontWeight.w700,
         height: 40 / 24,
-        color: colors.onSecondaryContainer,
+        color: colors.onSecondary,
       ),
       titleMedium: GoogleFonts.poppins(
         fontSize: 17,
@@ -168,9 +170,9 @@ class AppTheme {
         color: colors.onSecondary,
       ),
       bodySmall: GoogleFonts.poppins(
-        fontSize: 15,
-        fontWeight: FontWeight.w400,
-        height: 20 / 16,
+        fontSize: 9,
+        fontWeight: FontWeight.w700,
+        height: 20 / 12,
         color: colors.onSecondary,
       ),
       labelLarge: GoogleFonts.poppins(
@@ -186,10 +188,10 @@ class AppTheme {
         color: colors.onSecondary,
       ),
       labelSmall: GoogleFonts.poppins(
-        fontSize: 14,
+        fontSize: 9,
         fontWeight: FontWeight.w400,
         height: 20 / 12,
-        color: colors.onSecondary,
+        color: colors.onSecondaryContainer,
       ),
     );
   }

@@ -9,8 +9,7 @@ abstract class UseCase<Type, Params> extends Equatable {
   List<Object?> get props => [Params];
 }
 
-abstract class UseCaseNoParams extends Equatable {
-  Future<Either<Failure, Type>> call();
+class UseCaseNoParams extends Equatable {
   @override
   List<Object?> get props => [];
 }
@@ -21,8 +20,7 @@ abstract class UseCaseNoFuture<Type, Params> extends Equatable {
   List<Object?> get props => [Params];
 }
 
-abstract class UseCaseNoParamNoFuture extends Equatable {
-  Either<Failure, Type> call();
+class UseCaseNoParamNoFuture extends Equatable {
   @override
   List<Object?> get props => [];
 }

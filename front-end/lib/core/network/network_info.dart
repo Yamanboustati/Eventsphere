@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-// this class to test if there is an internet connection or not:
+/// this class to test if there is an internet connection or not:
 abstract class NetworkInfo {
   Future<bool> get isConnected;
 }
@@ -33,7 +33,7 @@ class NetworkInfoImpl implements NetworkInfo {
       return false;
     }
 
-    // check actual internet access
+    /// check actual internet access
     try {
       final result = await InternetAddress.lookup('google.com');
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
