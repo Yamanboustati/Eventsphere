@@ -1,3 +1,9 @@
-class ServerException implements Exception {}
+class ServerException implements Exception {
+  String message;
+  ServerException({required this.message});
+}
 
-class CacheException implements Exception {}
+class CacheException implements Exception {
+  String message;
+  CacheException({required this.message});
+}

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'core/config/storage.dart';
-import 'core/theme/bloc/theme_bloc.dart';
-import 'core/theme/bloc/theme_event.dart';
-import 'features/test_page.dart';
+import 'core/config/injection_container.dart' as di;
+import 'core/theme/theme.dart';
+import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/auth/presentation/widgets/auth_gate.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  setup();
+  await di.init();
   runApp(const MyApp());
 }
 
@@ -17,20 +17,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ThemeBloc()..add(InitTheme()),
-      child: Builder(
-        builder: (context) {
-          return BlocBuilder<ThemeBloc, ThemeData>(
-            builder: (context, state) {
-              return MaterialApp(
-                theme: state,
-                debugShowCheckedModeBanner: false,
-                home: TestPage(),
-              );
-            },
-          );
-        },
+    return MultiBlocProvider(
+      providers: [BlocProvider(create: (_) => di.getIt<AuthBloc>())],
+      child: MaterialApp(
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: ThemeMode.system,
+        debugShowCheckedModeBanner: false,
+        home: const AuthGate(),
       ),
     );
   }

@@ -21,6 +21,6 @@ class Res {
   }
 }
 
-// to use any images:
-// "Image.asset(Res.logo(context));"
-// all that to match the image and theme.
+/// to use any images:
+/// "Image.asset(Res.logo(context));"
+/// all that to match the image and theme.

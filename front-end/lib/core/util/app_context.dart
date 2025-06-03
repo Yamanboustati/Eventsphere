@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 extension AppNavigation on BuildContext {
-  Future push(route) =>
+  Future push(Widget route) =>
       Navigator.push(this, MaterialPageRoute(builder: (context) => route));
 
-  Future pushReplacement(route) => Navigator.pushAndRemoveUntil(
+  Future pushReplacement(Widget route) => Navigator.pushAndRemoveUntil(
     this,
     MaterialPageRoute(builder: (context) => route),
     (route) => false,

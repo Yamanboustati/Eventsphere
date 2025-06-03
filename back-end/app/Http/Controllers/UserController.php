@@ -3,75 +3,59 @@
 
 namespace App\Http\Controllers;
 
-
+use App\Http\Requests\UpdateProfileRequest;
 use App\Models\User;
+use App\Services\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+
 class UserController extends Controller
 {
-    //
-    public function showprofile(Request $request){
-        return response()->json([
-            'user'=>$request->user()
-       ] );
+    private $userService;
+
+    public function __construct(UserService $userService)
+    {
+        $this->userService = $userService;
     }
-public function updateProfile(Request $request)
-{
-    try {
-        $user = $request->user();
 
-        $request->validate([
-            'first_name' => 'sometimes|required|string',
-            'last_name' => 'sometimes|required|string',
-            'phone_number' => 'nullable|string|unique:users,phone_number,' . $user->id,
-            'profile_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'longitude' => 'nullable|numeric|between:-180,180',
-            'latitude' => 'nullable|numeric|between:-90,90',
-        ]);
+    public function showProfile()
+    {
+        try {
+            $response = $this->userService->show();
 
-        if ($request->hasFile('profile_photo')) {
-            if ($user->profile_photo) {
-                Storage::disk('public')->delete($user->profile_photo);
-            }
-
-            $user->profile_photo = $request->file('profile_photo')->store('profile_photos', 'public');
+            return response()->json(['message' => 'Success!', 'data' => $response], 200);
+        } catch (Throwable $th) {
+            return response()->json(['message' => $th->getMessage()], 422);
         }
-
-        $user->first_name = $request->first_name ?? $user->first_name;
-        $user->last_name = $request->last_name ?? $user->last_name;
-        $user->phone_number = $request->phone_number ?? $user->phone_number;
-        $user->longitude = $request->longitude ?? $user->longitude;
-        $user->latitude = $request->latitude ?? $user->latitude;
-
-        $user->save();
-
-        return response()->json([
-            'message' => 'Profile updated successfully.',
-            'user' => $user
-        ]);
-    } catch (\Exception $e) {
-        return response()->json([
-            'error' => 'Error updating profile: ' . $e->getMessage()
-        ], 500);
     }
-}
 
+    public function updateProfile(UpdateProfileRequest $request)
+    {
+        try {
 
-    public function deleteaccount(Request $request){
-      try {  $user=$request->user();
-        if ($user->profile_photo){
-            Storage::disk('public')->delete($user->profile_photo);
+            $user = $this->userService->update($request);
+            return response()->json([
+                'message' => 'Profile updated successfully.',
+                'user' => $user
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Error updating profile: ' . $e->getMessage()
+            ], 500);
         }
-        $user->tokens()->delete();
-        $user->delete();
-        return response()->json([
-            'message'=>' Account deleted seccessfully .' ,
-
-        ]);
-    }catch (\Exception $e) {
-        return response()->json([
-            'error' => 'Error deleting account: ' . $e->getMessage()
-        ], 500);
     }
-}
+
+    public function deleteAccount()
+    {
+        try {
+            $this->userService->delete();
+            return response()->json([
+                'message' => ' Account deleted seccessfully',
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Error deleting account: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }

@@ -1,16 +1,14 @@
 <?php
 
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AccountPromotionOrder;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
 use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::apiResource('categories', CategoryController::class)->except(['update']);
-Route::post('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
- 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -20,10 +18,30 @@ Route::post('/verify-reset-otp', [AuthController::class, 'verifyResetOtp']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/user',[UserController::class,'showprofile']);
-    Route::post('/user',[UserController::class,'updateprofile']);
-    Route::delete('/user',[UserController::class,'deleteaccount']);
-    Route::get('/getwallet',[WalletController::class,'showwallet']);
-  
+
+    // Routes For Users
+    Route::middleware('role:user')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout']);
+
+        Route::get('/users/show', [UserController::class, 'showProfile']);
+        Route::post('/users/update', [UserController::class, 'updateProfile']);
+        Route::delete('/users/delete', [UserController::class, 'deleteAccount']);
+
+        // send acount promotion order
+        Route::post('/account/promotion', [AccountController::class, 'sendAccountPromotionOrder']);
+    });
+
+    // Routes For Admins
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/users', [UserController::class, 'index']);
+        // accept promotion order
+        Route::post('/account/promotion-accept/{order}', [AccountController::class, 'acceptAccountPromotionOrder']);
+        // reject promotion order
+        Route::post('/account/promotion-reject/{order}', [AccountController::class, 'rejectAccountPromotionOrder']);
+        // get all account promotion orders
+        Route::get('/account/promotions', [AccountController::class, 'getAccountPromotionOrders']);
+    });
+
+    // Public Routes
+    Route::get('/getwallet', [WalletController::class, 'showwallet']);
 });
