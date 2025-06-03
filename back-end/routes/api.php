@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountPromotionOrder;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
 use App\Models\Wallet;
@@ -40,6 +41,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/account/promotion-reject/{order}', [AccountController::class, 'rejectAccountPromotionOrder']);
         // get all account promotion orders
         Route::get('/account/promotions', [AccountController::class, 'getAccountPromotionOrders']);
+        Route::apiResource('categories', CategoryController::class)->except(['update']);
+Route::post('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
+
     });
 
     // Public Routes
