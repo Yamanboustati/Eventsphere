@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
-import '../../../home/domain/entities/user.dart';
+import '../../../home/subfeatures/models/domain/entities/user.dart';
 import '../../domain/repositories/auth_repositories.dart';
 import '../../domain/usecases/login.dart';
 import '../../domain/usecases/register.dart';
@@ -57,8 +57,7 @@ class AuthRepositoriesImpl extends AuthRepository {
   @override
   Future<Either<Failure, String>> resendOtp(ResendOtpParams param) async {
     try {
-      final remoteResendOtp = await remoteDataSource
-          .resendOtp(param);
+      final remoteResendOtp = await remoteDataSource.resendOtp(param);
       return Right(remoteResendOtp);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
@@ -70,8 +69,8 @@ class AuthRepositoriesImpl extends AuthRepository {
     RequestPasswordResetParams param,
   ) async {
     try {
-      final remoteRequestPasswordReset = await remoteDataSource
-          .requestPasswordReset(param);
+      final remoteRequestPasswordReset =
+          await remoteDataSource.requestPasswordReset(param);
       return Right(remoteRequestPasswordReset);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));

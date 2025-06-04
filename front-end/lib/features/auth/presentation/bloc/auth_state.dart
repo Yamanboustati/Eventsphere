@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../home/domain/entities/user.dart';
+import '../../../home/subfeatures/models/domain/entities/user.dart';
 
 abstract class AuthState extends Equatable {
   @override

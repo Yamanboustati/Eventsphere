@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
-import '../../../home/domain/entities/user.dart';
+import '../../../home/subfeatures/models/domain/entities/user.dart';
 import '../repositories/auth_repositories.dart';
 
 class ResetPassword extends UseCase<User, ResetPasswordParams> {
@@ -12,7 +12,8 @@ class ResetPassword extends UseCase<User, ResetPasswordParams> {
   ResetPassword({required this.repository});
 
   @override
-  Future<Either<Failure, User>> call({required ResetPasswordParams params}) async {
+  Future<Either<Failure, User>> call(
+      {required ResetPasswordParams params}) async {
     return await repository.resetPassword(params);
   }
 }

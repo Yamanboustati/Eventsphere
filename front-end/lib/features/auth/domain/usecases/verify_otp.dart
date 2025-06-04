@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
-import '../../../home/domain/entities/user.dart';
+import '../../../home/subfeatures/models/domain/entities/user.dart';
 import '../repositories/auth_repositories.dart';
 
 class VerifyOtp extends UseCase<User, VerifyOtpParams> {
