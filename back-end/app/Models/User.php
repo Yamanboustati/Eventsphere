@@ -75,4 +75,7 @@ class User extends Authenticatable
     {
         return $this->hasOne(Wallet::class);
     }
+    public function services(){
+        return $this->hasMany(Service::class,'provider_id');
+    }
 }

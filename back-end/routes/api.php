@@ -4,11 +4,14 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountPromotionOrder;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
 use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use PHPUnit\Architecture\Services\ServiceContainer;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
@@ -30,7 +33,20 @@ Route::middleware('auth:sanctum')->group(function () {
 
         // send acount promotion order
         Route::post('/account/promotion', [AccountController::class, 'sendAccountPromotionOrder']);
+         
+         Route::apiResource('services', ServiceController::class)->except(['update']);
+    Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
+
+    Route::apiResource('services.products', ProductController::class)->except(['update']);
+
+    Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])
+        ->name('products.update');
+     Route::get('/myservices',[ServiceController::class,'showProviderServices']);
+
+
     });
+ 
+
 
     // Routes For Admins
     Route::middleware('role:admin')->group(function () {

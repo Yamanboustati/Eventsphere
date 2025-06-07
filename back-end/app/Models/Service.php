@@ -28,5 +28,7 @@ class Service extends Model
     {
         return $this->belongsTo(User::class, 'provider_id');
     }
-
+ public function products(){
+    return $this->hasMany(Product::class,'service_id');
+ }
 }
