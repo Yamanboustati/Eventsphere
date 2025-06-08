@@ -16,6 +16,10 @@ const lightColorScheme = ColorScheme(
   tertiary: Color(0xFFCACACA),
   onTertiary: Color(0xFF9B8E8E),
 
+  /// shimmer
+  tertiaryContainer: Color(0xFFCAC9C9),
+  onTertiaryContainer: Color(0xFFD9D9D9),
+
   /// Transparent container
   primaryContainer: Color(0x80000000),
   onPrimaryContainer: Color(0x80000000),
@@ -47,6 +51,10 @@ const darkColorScheme = ColorScheme(
   /// tertiary and text light normal
   tertiary: Color(0xFF535353),
   onTertiary: Color(0xFF9B8E8E),
+
+  /// shimmer
+  tertiaryContainer: Color(0xFFAAA7A7),
+  onTertiaryContainer: Color(0xFF979797),
 
   /// Transparent container
   primaryContainer: Color(0x80000000),

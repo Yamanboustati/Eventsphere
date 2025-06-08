@@ -7,6 +7,7 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../auth/presentation/pages/login_page.dart';
 import '../../../auth/presentation/pages/password_reset_requested_page.dart';
+import '../../subfeatures/wallet/presentation/pages/wallet_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -34,6 +35,13 @@ class HomePage extends StatelessWidget {
                 text: 'reset password',
                 onPressed:
                     () => context.pushReplacement(PasswordResetRequestedPage()),
+              ),
+              SizedBox(height: 40),
+              AppButton(
+                isLoading: false,
+                text: 'wallet',
+                onPressed:
+                    () => context.push(WalletPage()),
               ),
             ],
           ),
