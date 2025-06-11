@@ -20,6 +20,10 @@ class UserSeeder extends Seeder
             'role' => 'user',
             'password' => 'userpassword'
         ]);
+       $admin->wallet()->create([
+    'balance' => 999.9,
+    'loyalty_points' => 0,
+]);
 
         $admin->assignRole('user');
     }
