@@ -13,11 +13,13 @@ class Event extends Model
         'description',
         'start_datetime',
         'end_datetime',
-        'location',
         'banner_image',
         'capacity',
         'is_charity',
         'status',
+        'type',
+         'longitude',
+        'latitude',
     ];
         protected $casts = [
         'start_datetime' => 'datetime',
@@ -30,4 +32,5 @@ class Event extends Model
     public function owner(){
         return $this->belongsTo(User::class,'owner_id');
     }
+    
 }

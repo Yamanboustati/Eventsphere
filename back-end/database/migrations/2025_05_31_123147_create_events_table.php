@@ -19,10 +19,12 @@ return new class extends Migration
             $table->text('description')->nullable(); 
             $table->dateTime('start_datetime'); 
             $table->dateTime('end_datetime'); 
-            $table->string('location')->nullable(); 
+            $table->decimal('longitude', 10, 7)->nullable();
+            $table->decimal('latitude', 10, 7)->nullable();
             $table->string('banner_image')->nullable();
             $table->integer('capacity')->nullable(); 
-            $table->boolean('is_charity')->default(false); 
+            $table->boolean('is_charity')->default(false);
+            $table->enum('type',['public','private'])->default('public'); 
             $table->string('status')->default('active');
             $table->timestamps();
         });

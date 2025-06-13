@@ -4,10 +4,12 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountPromotionOrder;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
+use App\Models\Event;
 use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -36,6 +38,10 @@ Route::middleware('auth:sanctum')->group(function () {
          
          Route::apiResource('services', ServiceController::class)->except(['update']);
     Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
+ 
+      Route::apiResource('events', EventController::class)->except(['update']);
+    Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
+
 
     Route::apiResource('services.products', ProductController::class)->except(['update']);
 

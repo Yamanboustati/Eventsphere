@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreServiceRequest;
 use App\Http\Requests\UpdateServiceRequest;
 use App\Models\Service;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class ServiceController extends Controller
@@ -21,7 +21,7 @@ class ServiceController extends Controller
    }
   public function store(StoreServiceRequest $request)
 {
-    $user = $request->user();
+    $user = Auth::user();
 
     
 
@@ -39,7 +39,7 @@ class ServiceController extends Controller
 }
 public function update(UpdateServiceRequest $request ,$id){
 
-    $user=$request->user();
+    $user = Auth::user();
     $service=Service::findOrFail($id);
     $data=$request->validated();
      if ($request->hasFile('photo')) {
@@ -50,11 +50,11 @@ public function update(UpdateServiceRequest $request ,$id){
         $data['photo'] = $request->file('photo')->store('services', 'public');
     }
     $service->update($data);
-    return response()->json(['message'=>' the service updated seccessfully',
-    'servive'=>$service]);
+    return response()->json(['message'=>' the service updated successfully',
+    'service'=>$service]);
 }
-     public function destroy(Request $request,$id ){
-    $user=$request->user();
+     public function destroy($id ){
+   $user = Auth::user();
     $service=Service::findOrFail($id);
       if ($service->name) {
         $folder = 'product/' . Str::slug($service->name);
@@ -67,11 +67,11 @@ public function update(UpdateServiceRequest $request ,$id){
         }
     $service->delete();
       
-    return response()->json(['message'=>'deleted seccessfully']);
+    return response()->json(['message'=>'deleted successfully']);
 
      }
-     public function showProviderServices(Request $request){
-        $user=$request->user();
+     public function showProviderServices(){
+      $user = Auth::user();
         $services=$user->services;
         return response()->json($services);
 
