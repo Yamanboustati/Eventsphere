@@ -1,6 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
+import 'app_config.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
@@ -17,6 +18,11 @@ import '../../features/auth/domain/usecases/reset_password.dart';
 import '../../features/auth/domain/usecases/verify_otp.dart';
 import '../../features/auth/domain/usecases/verify_reset_otp.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/home/subfeatures/wallet/data/datasources/wallet_remote_data_source.dart';
+import '../../features/home/subfeatures/wallet/data/repositories/wallet_repositories_impl.dart';
+import '../../features/home/subfeatures/wallet/domain/repositories/wallet_repositories.dart';
+import '../../features/home/subfeatures/wallet/domain/usecases/get_wallet.dart';
+import '../../features/home/subfeatures/wallet/presentation/bloc/bloc.dart';
 import '../network/network_info.dart';
 
 final getIt = GetIt.instance;
@@ -70,13 +76,32 @@ Future<void> init() async {
   getIt.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImpl(
       client: getIt(),
-      /// for emulator
-      baseUrl: 'http://10.0.2.2:8000',
-      /// for real device
-      /// baseUrl: 'http://127.0.0.1:8000',
+      baseUrl: AppConfig.baseUrl,
     ),
   );
   getIt.registerLazySingleton<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(),
+  );
+
+  //! Features - Home
+  
+  //! subfeatures - wallet
+  // bloc
+  getIt.registerFactory(() => WalletBloc(getWalletUsecase: getIt()));
+  // Use cases
+  getIt.registerLazySingleton(() => GetWalletUsecase(repository: getIt()));
+  // Repository
+  getIt.registerLazySingleton<WalletRepository>(
+    () => WalletRepositoriesImpl(
+      localDataSource: getIt(),
+      remoteDataSource: getIt(),
+    ),
+  );
+  // Data source
+  getIt.registerLazySingleton<WalletRemoteDataSource>(
+    () => WalletRemoteDataSourceImpl(
+      client: getIt(),
+      baseUrl: AppConfig.baseUrl,
+    ),
   );
 }
