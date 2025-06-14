@@ -110,22 +110,17 @@ class AppTheme {
     return TextTheme(
       displayLarge: GoogleFonts.poppins(
         fontSize: 20,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w400,
         height: 46 / 40,
         color: colors.onSecondary,
       ),
       displayMedium: GoogleFonts.poppins(
         fontSize: 17,
-        fontWeight: FontWeight.w700,
-        height: 28 / 32,
-        color: colors.onSecondary,
-      ),
-      displaySmall: GoogleFonts.poppins(
-        fontSize: 15,
         fontWeight: FontWeight.w400,
         height: 28 / 32,
         color: colors.onSecondary,
       ),
+      displaySmall: null,
       headlineLarge: GoogleFonts.poppins(
         fontSize: 20,
         fontWeight: FontWeight.w500,
