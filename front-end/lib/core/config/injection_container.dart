@@ -1,7 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
-import 'app_config.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
@@ -24,6 +23,7 @@ import '../../features/home/subfeatures/wallet/domain/repositories/wallet_reposi
 import '../../features/home/subfeatures/wallet/domain/usecases/get_wallet.dart';
 import '../../features/home/subfeatures/wallet/presentation/bloc/bloc.dart';
 import '../network/network_info.dart';
+import 'app_config.dart';
 
 final getIt = GetIt.instance;
 

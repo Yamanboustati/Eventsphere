@@ -72,7 +72,6 @@ flutter:
   assets:
     - assets/images/dark/
     - assets/images/light/
-    - assets/locales/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
