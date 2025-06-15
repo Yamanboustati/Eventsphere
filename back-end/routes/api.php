@@ -5,6 +5,7 @@ use App\Http\Controllers\AccountPromotionOrder;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\UserController;
@@ -49,6 +50,15 @@ Route::middleware('auth:sanctum')->group(function () {
         ->name('products.update');
      Route::get('/myservices',[ServiceController::class,'showProviderServices']);
 
+
+
+    Route::post('/orders', [OrderController::class, 'store']);
+    Route::post('/orders/{id}', [OrderController::class, 'update']);
+    Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
+    Route::post('/orders/{id}/accept', [OrderController::class, 'acceptOrder']);
+    Route::post('/orders/{id}/reject', [OrderController::class, 'rejectOrder']);
+    Route::get('/orders/provider', [OrderController::class, 'indexProviderOrder']);
+    Route::get('/orders/owner', [OrderController::class, 'indexOwnerOrder']);
 
     });
  
