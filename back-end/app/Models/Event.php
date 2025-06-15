@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Event extends Model
 {
-      protected $fillable = [
+    protected $fillable = [
         'owner_id',
         'category_id',
         'title',
@@ -19,15 +19,21 @@ class Event extends Model
         'is_charity',
         'status',
     ];
-        protected $casts = [
+    protected $casts = [
         'start_datetime' => 'datetime',
         'end_datetime' => 'datetime',
         'is_charity' => 'boolean',
     ];
-    public function category (){
-        return $this -> belongsTo(Category::class,'category_id');
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
     }
-    public function owner(){
-        return $this->belongsTo(User::class,'owner_id');
+    public function owner()
+    {
+        return $this->belongsTo(User::class, 'owner_id');
+    }
+    public function ads()
+    {
+        return $this->morphMany(Ad::class, 'advertisable');
     }
 }

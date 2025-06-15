@@ -25,6 +25,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         foreach ($permissions as $permissionName) {
             Permission::create(['guard_name' => 'web', 'name' => $permissionName]);
+            Permission::create(['guard_name' => 'api', 'name' => $permissionName]);
         }
 
         // Create roles
@@ -32,6 +33,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         foreach ($roles as $role) {
             Role::create(['name' => $role, 'guard_name' => 'web']);
+            Role::create(['name' => $role, 'guard_name' => 'api']);
         }
 
         // Assign permissions to roles

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Service extends Model
 {
-     protected $fillable = [
+    protected $fillable = [
         'provider_id',
         'category_id',
         'name',
@@ -14,21 +14,22 @@ class Service extends Model
         'location',
         'is_available',
         'photo',
-       
+
     ];
-        protected $casts = [
-      
-        'is_available' => 'boolean', 
+    protected $casts = [
+
+        'is_available' => 'boolean',
     ];
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');
     }
-  public function provider()
+    public function provider()
     {
         return $this->belongsTo(User::class, 'provider_id');
     }
- public function products(){
-    return $this->hasMany(Product::class,'service_id');
- }
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'service_id');
+    }
 }
