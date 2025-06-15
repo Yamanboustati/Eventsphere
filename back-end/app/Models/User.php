@@ -66,13 +66,16 @@ class User extends Authenticatable
         return $this->first_name . ' ' . $this->last_name;
     }
 
-    public function getPermissionsAttribute()
-    {
-        return $this->permissions()->pluck('name') ?? 'no-permissions';
-    }
+//    public function getPermissionsAttribute()
+//    {
+//        return $this->permissions()->pluck('name') ?? 'no-permissions';
+//    }
 
     public function wallet()
     {
         return $this->hasOne(Wallet::class);
+    }
+    public function services(){
+        return $this->hasMany(Service::class,'provider_id');
     }
 }
