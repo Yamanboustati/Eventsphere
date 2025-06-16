@@ -25,7 +25,7 @@ class StoreProductRequest extends FormRequest
             'name'=>'required|string',
             'price'=>'required|numeric',
             'photo'=>'nullable|image|max:2048',
-            'quantity'=>'required|integer',
+            'quantity'=>'required|integer|min:1',
             'status'=>'in:active,inactive',
 
         ];

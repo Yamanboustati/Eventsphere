@@ -24,7 +24,7 @@ class UserController extends Controller
         try {
             $response = $this->userService->show();
 
-            return response()->json(['message' => 'Success!', 'data' => $response], 200);
+            return response()->json(['message' => 'Success!', 'user' => $response], 200);
         } catch (Throwable $th) {
             return response()->json(['message' => $th->getMessage()], 422);
         }

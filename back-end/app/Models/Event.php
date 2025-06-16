@@ -32,5 +32,7 @@ class Event extends Model
     public function owner(){
         return $this->belongsTo(User::class,'owner_id');
     }
-    
+    public function tickets(){
+        return $this->hasMany(Ticket::class);
+    }
 }

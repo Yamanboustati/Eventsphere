@@ -8,6 +8,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
 use App\Models\Event;
@@ -59,6 +60,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/orders/{id}/reject', [OrderController::class, 'rejectOrder']);
     Route::get('/orders/provider', [OrderController::class, 'indexProviderOrder']);
     Route::get('/orders/owner', [OrderController::class, 'indexOwnerOrder']);
+
+
+
+    Route::get('events/{eventId}/tickets', [TicketController::class, 'indexForUser']);
+    Route::get('events/{eventId}/tickets/owner', [TicketController::class, 'indexForOwner']);
+    Route::post('events/{eventId}/tickets', [TicketController::class, 'store']);
+    Route::post('tickets/{id}', [TicketController::class, 'update']);
+    Route::get('tickets/{id}', [TicketController::class, 'show']);
+    Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
 
     });
  
