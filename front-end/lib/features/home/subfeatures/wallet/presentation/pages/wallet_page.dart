@@ -23,7 +23,34 @@ class _WalletPageState extends State<WalletPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('My Wallet')),
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                context.colors.surfaceContainer,
+                context.colors.onSurfaceVariant,
+              ],
+            ),
+          ),
+          child: AppBar(
+            leading: IconButton(
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.colors.onSecondaryContainer,
+              ),
+              onPressed: () => Navigator.pop(context),
+            ),
+            title: Text(
+              'My Wallet',
+              style: context.textTheme.titleLarge!.copyWith(
+                color: context.colors.onSecondaryContainer,
+              ),
+            ),
+          ),
+        ),
+      ),
       body: Padding(
         padding: EdgeInsets.all(25),
         child: BlocBuilder<WalletBloc, WalletState>(

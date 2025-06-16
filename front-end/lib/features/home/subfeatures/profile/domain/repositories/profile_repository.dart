@@ -7,7 +7,7 @@ import '../usecases/update_profile.dart';
 abstract class ProfileRepository {
   Future<Either<Failure, Profile>> getProfile();
 
-  Future<Either<Failure, String>> updateProfile(UpdateProfileParams param);
+  Future<Either<Failure, Profile>> updateProfile(UpdateProfileParams param);
 
   Future<Either<Failure, String>> deleteProfile();
 }

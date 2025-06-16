@@ -2,14 +2,17 @@ import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../../../../core/error/failures.dart';
+import '../../../../../../core/usecases/usecase.dart';
+import '../entities/profile.dart';
 import '../repositories/profile_repository.dart';
 
-class UpdateProfile {
+class UpdateProfile extends UseCase<Profile, UpdateProfileParams> {
   final ProfileRepository repository;
 
-  UpdateProfile(this.repository);
+  UpdateProfile({required this.repository});
 
-  Future<Either<Failure, String>> call({
+  @override
+  Future<Either<Failure, Profile>> call({
     required UpdateProfileParams params,
   }) async => await repository.updateProfile(params);
 }

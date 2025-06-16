@@ -1,4 +1,6 @@
-class Profile {
+import 'package:equatable/equatable.dart';
+
+class Profile extends Equatable {
   final String id;
   final String firstname;
   final String lastname;
@@ -8,7 +10,7 @@ class Profile {
   final double? latitude;
   final double? longitude;
 
-  Profile({
+  const Profile({
     required this.id,
     required this.email,
     required this.firstname,
@@ -18,4 +20,16 @@ class Profile {
     this.latitude,
     this.longitude,
   });
+
+  @override
+  List<Object?> get props => [
+    id,
+    firstname,
+    lastname,
+    email,
+    phone,
+    latitude,
+    longitude,
+    photo,
+  ];
 }

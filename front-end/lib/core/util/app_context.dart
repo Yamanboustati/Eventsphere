@@ -11,6 +11,8 @@ extension AppNavigation on BuildContext {
   );
 
   void pop([value]) => Navigator.pop(this, value);
+
+  void openDrawer() => Scaffold.of(this).openDrawer();
 }
 
 extension AppTheme on BuildContext {

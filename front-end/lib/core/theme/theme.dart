@@ -42,7 +42,7 @@ class AppTheme {
 
   static AppBarTheme _appBarTheme(ColorScheme colors) {
     return AppBarTheme(
-      backgroundColor: colors.secondary,
+      backgroundColor: Colors.transparent,
       shadowColor: colors.shadow,
       iconTheme: IconThemeData(size: 35, color: colors.onSecondaryContainer),
       titleTextStyle: _textTheme(colors).titleLarge,
