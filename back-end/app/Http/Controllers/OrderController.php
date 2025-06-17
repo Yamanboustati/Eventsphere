@@ -107,33 +107,40 @@ public function destroy($id){
     return response()->json(['message' => 'Order deleted successfully']);
 }
 
-
-public function acceptOrder($id){
-    $provider=Auth::user();
+public function acceptOrder($id)
+{
+    $provider = Auth::user();
     $order = Order::with('service', 'owner.wallet')->findOrFail($id);
-      if ($order->status === 'accepted') {
+
+    if ($order->status === 'accepted') {
         return response()->json(['error' => 'Order already accepted'], 400);
     }
 
     if ($order->payment_status === 'paid') {
         return response()->json(['error' => 'Order already paid'], 400);
     }
-    $paymentRequest=new Request([
-          'user_id' => $order->owner_id,
+
+    Auth::setUser($order->owner);
+
+    $paymentRequest = new Request([
         'order_id' => $order->id,
     ]);
-    $paymentResponse=app(PaymentController::class)->pay($paymentRequest);
-       if ($paymentResponse->getStatusCode() !== 200) {
+
+    $paymentResponse = app(PaymentController::class)->payForOrder($paymentRequest);
+
+    if ($paymentResponse->getStatusCode() !== 200) {
         return $paymentResponse;
     }
 
-   
+    Auth::setUser($provider);
+
+  
     $order->update([
         'status' => 'accepted',
     ]);
 
     return response()->json(['message' => 'Order accepted and paid successfully']);
-} 
+}
 public function rejectOrder($id)
 {
     $provider = Auth::user();

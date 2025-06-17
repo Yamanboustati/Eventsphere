@@ -12,11 +12,16 @@ use Illuminate\Support\Facades\Auth;
 class TicketController extends Controller
 {
   public function indexForUser($eventId){
-    $tickets=Ticket::where('event_id',$eventId)
-                     ->where('quantity','>',0)
-                    ->where('available_from', '<=', now())
-                    ->where('available_until', '>=', now())
-                    ->get();
+   $tickets = Ticket::where('event_id', $eventId)
+    ->where('available_from', '<=', now())
+    ->where('available_until', '>=', now())
+    ->get()
+    ->filter(function ($ticket) {
+        $bookedQuantity = $ticket->bookingTickets()->sum('quantity');
+        return $ticket->quantity - $bookedQuantity > 0;
+    })
+    ->values();
+
 
                       return response()->json(['tickets'=>$tickets]);
   }
@@ -25,7 +30,8 @@ class TicketController extends Controller
     $event = Event::where('id', $eventId)
                   ->where('owner_id', $user->id)
                   ->firstOrFail();
-                  $tickets=$event->tickets()->withCount('bookings')->get();
+               $tickets = $event->tickets()->withCount('bookingTickets')->get();
+
                   return response()->json(['tickets' => $tickets]);
   }
 
@@ -45,13 +51,19 @@ class TicketController extends Controller
         $ticket=Ticket::create($data);
        return response()->json(['message' => 'Ticket created successfully', 'ticket' => $ticket], 201);
     }
+
+
+
+
     public function update(UpdateTicketRequest $request ,$id){
+
         $user=Auth::user();
-        $ticket=Ticket::withCount('bookings')->findOrFail($id);
-        
-        if ($ticket->bookings_count > 0) {
-            return response()->json(['error' => 'Cannot update ticket with existing bookings'], 400);
-        }
+  $ticket = Ticket::withCount('bookingTickets')->findOrFail($id);
+
+    if ($ticket->bookingTickets_count > 0) {
+        return response()->json(['error' => 'Cannot update ticket with existing bookings'], 400);
+    }
+ 
 
         $data = $request->validated();
 
@@ -59,15 +71,19 @@ class TicketController extends Controller
 
         return response()->json(['message' => 'Ticket updated successfully', 'ticket' => $ticket]);
     }
+
+
+
+
+
         public function destroy($id)
     {
-        $ticket = Ticket::withCount('bookings')->findOrFail($id);
-       
+       $ticket = Ticket::withCount('bookingTickets')->findOrFail($id);
 
-        if ($ticket->bookings_count > 0) {
-            return response()->json(['error' => 'Cannot delete ticket with existing bookings'], 400);
-        }
-
+if ($ticket->bookingTickets_count > 0) {
+    return response()->json(['error' => 'Cannot update/delete ticket with existing bookings'], 400);
+}
+ 
         $ticket->delete();
 
         return response()->json(['message' => 'Ticket deleted successfully']);

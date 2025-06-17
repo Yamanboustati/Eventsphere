@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountPromotionOrder;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\OrderController;
@@ -69,6 +70,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('tickets/{id}', [TicketController::class, 'update']);
     Route::get('tickets/{id}', [TicketController::class, 'show']);
     Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
+
+
+
+
+    Route::post('/bookings', [BookingController::class, 'store']);
+    Route::post('/bookings/{id}', [BookingController::class, 'update']);
+    Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
 
     });
  

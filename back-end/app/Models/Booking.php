@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Booking extends Model
 {
     protected $fillable = [
-        'user_id', 'event_id', 'ticket_id',
+        'user_id', 'event_id','cost',
         'registration_code', 'status',
         'payment_status', 'cheked_in'
     ];
@@ -22,9 +22,10 @@ class Booking extends Model
         return $this->belongsTo(Event::class);
     }
 
-    public function ticket()
-    {
-        return $this->belongsTo(Ticket::class);
-    }
+   
+    public function bookingTickets()
+{
+    return $this->hasMany(BookingTicket::class);
+}
 
 }
