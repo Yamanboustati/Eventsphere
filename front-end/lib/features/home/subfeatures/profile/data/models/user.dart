@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+
 import 'location.dart';
 
+// ignore: must_be_immutable
 class User extends Equatable {
   int id;
   String firstName;
@@ -45,32 +47,6 @@ class User extends Equatable {
       phoneNumber: "0900000000",
       token: '',
     );
-  }
-
-  factory User.fromJson(Map<String, dynamic> json) {
-    return User(
-      id: json['id'],
-      firstName: json['first_name'],
-      lastName: json['last_name'],
-      profilePhoto: json['profile_photo'],
-      email: json['email'],
-      location: Location.fromJson(json['location']),
-      phoneNumber: json['phone_number'],
-      token: json['token'],
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'first_name': firstName,
-      'last_name': lastName,
-      'profile_photo': profilePhoto,
-      'email': email,
-      'location': location.toJson(),
-      'phone_number': phoneNumber,
-      'token': token,
-    };
   }
 
   User copyWith({

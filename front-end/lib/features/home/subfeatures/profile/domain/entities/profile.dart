@@ -3,17 +3,15 @@ class Profile {
   final String name;
   final String email;
   final String phone;
+  final double? latitude;
+  final double? longitude;
 
-  const Profile({
+  Profile({
     required this.id,
     required this.name,
     required this.email,
     required this.phone,
-    double? longitude,
-    double? latitude,
+    this.latitude,
+    this.longitude,
   });
-
-  get latitude => null;
-
-  get longitude => null;
 }

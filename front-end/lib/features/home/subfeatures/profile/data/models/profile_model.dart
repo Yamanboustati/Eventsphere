@@ -18,23 +18,19 @@ class ProfileModel extends Profile {
         );
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
+    final user = json['user'] ?? json;
     return ProfileModel(
-      id: json['id'],
-      name: json['name'],
-      email: json['email'],
-      phone: json['phone'],
-      latitude: (json['latitude'] as num?)?.toDouble(),
-      longitude: (json['longitude'] as num?)?.toDouble(),
+      id: user['id'].toString(),
+      name: user['name'] ?? '',
+      email: user['email'] ?? '',
+      phone: user['phone'] ?? '',
+      latitude: (user['latitude'] as num?)?.toDouble(),
+      longitude: (user['longitude'] as num?)?.toDouble(),
     );
   }
 
-  get latitude => null;
-
-  get longitude => null;
-
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
       'name': name,
       'email': email,
       'phone': phone,

@@ -1,6 +1,6 @@
 class ServerException implements Exception {
   String message;
-  ServerException({required this.message});
+  ServerException(String s, {required this.message});
 }
 
 class CacheException implements Exception {
