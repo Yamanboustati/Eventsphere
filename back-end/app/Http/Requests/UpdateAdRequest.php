@@ -11,7 +11,7 @@ class UpdateAdRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,11 @@ class UpdateAdRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title'=>'nullable|string',
+            'description'=>'nullable|string',
+            'image'=>'nullable|image|max:2048',
+            'advertisable_id'=>'nullable|numeric',
+            'advertisable_type'=>'nullable|string',
         ];
     }
 }

@@ -34,7 +34,7 @@ class User extends Authenticatable
         'is_verified',
     ];
 
-    protected $appends = ['name', 'permissions'];
+    protected $appends = ['name'];
 
     /**
      * The attributes that should be hidden for serialization.

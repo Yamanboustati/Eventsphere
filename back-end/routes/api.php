@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AdController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
@@ -35,6 +36,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/users/delete', [UserController::class, 'deleteAccount']);
         // send account promotion order
         Route::post('/account/promotion', [AccountController::class, 'sendAccountPromotionOrder']);
+
+        // CRUD ads
+        Route::get('/ads',  [AdController::class, 'index']);
+        Route::post('/ads/create', [AdController::class, 'store']);
+        Route::get('/ads/{ad}',  [AdController::class, 'show']);
+        Route::post('/ads/update/{ad}', [AdController::class, 'update']);
+        Route::delete('/ads/delete/{ad}', [AdController::class, 'destroy']);
+
 
         Route::apiResource('services', ServiceController::class)->except(['update'])
             ->middleware('can:services-add');

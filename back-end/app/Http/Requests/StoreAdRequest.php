@@ -11,7 +11,7 @@ class StoreAdRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,11 @@ class StoreAdRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title'=>'required|string',
+            'description'=>'required|string',
+            'image'=>'nullable|image|max:2048',
+            'advertisable_id'=>'required|numeric',
+            'advertisable_type'=>'required|string|in:event,service',
         ];
     }
 }

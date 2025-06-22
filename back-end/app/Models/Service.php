@@ -32,4 +32,8 @@ class Service extends Model
     {
         return $this->hasMany(Product::class, 'service_id');
     }
+    public function ads()
+    {
+        return $this->morphMany(Ad::class, 'advertisable');
+    }
 }
