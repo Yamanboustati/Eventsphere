@@ -44,6 +44,7 @@ Route::middleware('auth:sanctum')->group(function () {
  
       Route::apiResource('events', EventController::class)->except(['update']);
     Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
+Route::get('/events/category/{categoryId}', [EventController::class, 'indexByCategory']);
 
 
     Route::apiResource('services.products', ProductController::class)->except(['update']);
@@ -103,5 +104,5 @@ Route::post('categories/{id}', [CategoryController::class, 'update'])->name('cat
     });
 
     // Public Routes
-    Route::get('/getwallet', [WalletController::class, 'showwallet']);
+    Route::get('/getwallet', [WalletController::class, 'showWallet']);
 });

@@ -2,20 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Wallet;
+use App\Services\WalletService;
 use Illuminate\Http\Request;
-
 
 class WalletController extends Controller
 {
-  public function showwallet(Request $request){
-     $user=$request->user();
-     $wallet=$user->wallet ;
-     return response()->json(
-        ['balance'=>$wallet->balance,
-          'loyalty_points'=>$wallet->loyalty_points,
+    protected $walletService;
 
-     ],200
-        );
-  }
+    public function __construct(WalletService $walletService)
+    {
+        $this->walletService = $walletService;
+    }
+
+    public function showWallet(Request $request)
+    {
+        $user = $request->user();
+        $walletData = $this->walletService->getWalletBalanceAndPoints($user);
+
+        return response()->json($walletData, 200);
+    }
 }
