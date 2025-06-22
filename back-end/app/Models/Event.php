@@ -13,11 +13,13 @@ class Event extends Model
         'description',
         'start_datetime',
         'end_datetime',
-        'location',
         'banner_image',
         'capacity',
         'is_charity',
         'status',
+        'type',
+         'longitude',
+        'latitude',
     ];
     protected $casts = [
         'start_datetime' => 'datetime',
@@ -35,5 +37,8 @@ class Event extends Model
     public function ads()
     {
         return $this->morphMany(Ad::class, 'advertisable');
+    }
+    public function tickets(){
+        return $this->hasMany(Ticket::class);
     }
 }

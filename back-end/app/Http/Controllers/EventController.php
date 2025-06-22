@@ -2,65 +2,70 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Event;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
+use App\Models\Event;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
+    public function index(){
+        $events=Event::with(['owner','category'])->latest()->get();
+        return response()->json($events);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+    public function show($id){
+        $event=Event::with(['owner','category'])->findOrFail($id);
+        return response()->json($event);
+    } 
+    
+    public function store(StoreEventRequest $requset){
+     $user=Auth::user();
+     $data=$requset->validated();
+     if($requset->hasFile('banner_image')){
+        $data['banner_image']=$requset->file('banner_image')->store('events','public');
+     }
+
+     $data['owner_id']=$user->id;
+     $event=Event::create($data);
+     return response()->json(['message'=>'created successfully',$event]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreEventRequest $request)
-    {
-        //
+    public function update(UpdateEventRequest $request,$id){
+        $user=Auth::user();
+
+         $event=Event::findOrFail($id);
+
+         $data=$request->validated();
+
+            if ($request->hasFile('banner_image')) {
+
+                 if ($event->photo) {
+
+                     Storage::disk('public')->delete($event->photo);
+                  }
+
+              $data['banner_image'] = $request->file('banner_image')->store('events', 'public');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Event $event)
-    {
-        //
+              $event->update($data);
+              return response()->json(['message'=>'updated successfully',$event]);
     }
+      public function destroy($id){
+            $user=Auth::user();
+            $event=Event::findOrFail($id);
+             if ($event->banner_image) {
+                  Storage::disk('public')->delete($event->banner_image);
+        }
+    $event->delete();
+     return response()->json(['message'=>'deleted successfully']);
+    }
+     public function showOwnerEvents(){
+      $user = Auth::user();
+        $events=$user->events;
+        return response()->json($events);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Event $event)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateEventRequest $request, Event $event)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Event $event)
-    {
-        //
-    }
+     }
 }

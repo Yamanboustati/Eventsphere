@@ -3,11 +3,16 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AdController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
+use App\Models\Event;
 use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -45,17 +50,52 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/ads/delete/{ad}', [AdController::class, 'destroy']);
 
 
-        Route::apiResource('services', ServiceController::class)->except(['update'])
-            ->middleware('can:services-add');
-
         Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
+
+        Route::apiResource('events', EventController::class)->except(['update']);
+        Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
+
 
         Route::apiResource('services.products', ProductController::class)->except(['update']);
 
         Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])
             ->name('products.update');
         Route::get('/myservices', [ServiceController::class, 'showProviderServices']);
+        Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexByCategory']);
+
+
+
+        Route::post('/orders', [OrderController::class, 'store']);
+        Route::post('/orders/{id}', [OrderController::class, 'update']);
+        Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
+        Route::post('/orders/{id}/accept', [OrderController::class, 'acceptOrder']);
+        Route::post('/orders/{id}/reject', [OrderController::class, 'rejectOrder']);
+        Route::get('/orders/provider', [OrderController::class, 'indexProviderOrder']);
+        Route::get('/orders/owner', [OrderController::class, 'indexOwnerOrder']);
+
+
+
+        Route::get('events/{eventId}/tickets', [TicketController::class, 'indexForUser']);
+        Route::get('events/{eventId}/tickets/owner', [TicketController::class, 'indexForOwner']);
+        Route::post('events/{eventId}/tickets', [TicketController::class, 'store']);
+        Route::post('tickets/{id}', [TicketController::class, 'update']);
+        Route::get('tickets/{id}', [TicketController::class, 'show']);
+        Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
+
+
+
+
+        Route::post('/bookings', [BookingController::class, 'store']);
+        Route::post('/bookings/{id}', [BookingController::class, 'update']);
+        Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
+
+
+
+
+        Route::get('categories/services', [CategoryController::class, 'indexServicesCategorties']);
+        Route::get('categories/events', [CategoryController::class, 'indexEventsCategorties']);
     });
+
 
 
 

@@ -78,4 +78,7 @@ class User extends Authenticatable
     public function services(){
         return $this->hasMany(Service::class,'provider_id');
     }
+    public function events(){
+        return $this ->hasMany(Event::class,'owner_id');
+    }
 }

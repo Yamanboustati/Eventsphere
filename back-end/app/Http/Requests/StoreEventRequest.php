@@ -11,7 +11,7 @@ class StoreEventRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,18 @@ class StoreEventRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+        'category_id'=>'required|exists:categories,id',
+        'title'=>'required|string|max:255',
+        'description'=>'nullable|string',
+        'start_datetime'=>'required|date',
+        'end_datetime'=>'required|date|after_or_equal:start_datetime',
+        'banner_image'=>'nullable|image|max:2048',
+        'capacity'=>'nullable|integer',
+        'is_charity'=>'boolean',
+        'status'=>'string|in:active,close',
+        'type'=>'required|string|in:public,private',
+        'longitude' => 'nullable|numeric|between:-180,180',
+        'latitude' => 'nullable|numeric|between:-90,90',
         ];
     }
 }

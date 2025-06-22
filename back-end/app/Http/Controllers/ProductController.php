@@ -15,13 +15,17 @@ class ProductController extends Controller
         $service=Service::findOrFail($id);
         return response()->json($service->products);
     }
+
     public function show($serviceId,$productId){
        $product = Product::where('service_id', $serviceId)->findOrFail($productId);
        
         return response()->json($product);
     }
+
     public function store(StoreProductRequest $request ,$id){
+
      $service=Service::findOrFail($id);
+
      $data=$request->validated();
      if ($request->hasFile('photo')){
       $servicename=Str::slug($service->name);
@@ -33,26 +37,35 @@ class ProductController extends Controller
 
     }
     public function update(UpdateProductRequest $request ,$serviceId,$productId){
+
         $service=Service::findOrFail($serviceId);
+
         $product=Product::findOrFail($productId);
           $data=$request->validated();
+
          if ($request->hasFile('photo')){
                 if ($product->photo) {
                 Storage::disk('public')->delete($product->photo);
             }
+
                  $servicename=Str::slug($service->name);
+
                  $data['photo']=$request->file('photo')->store("product/$servicename",'public');
   
          }
       
         
            $product->update($data);
+
            return response()->json(['message'=>'the product updated seccessfully',
           'product'=> $product]);
     }
+
     public function destroy($serviceId,$productId){
+
         $product = Product::where('service_id', $serviceId)->findOrFail($productId);
             if ($product->photo) {
+                
             Storage::disk('public')->delete($product->photo);
         }
         $product->delete();
