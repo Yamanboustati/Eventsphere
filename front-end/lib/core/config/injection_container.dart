@@ -17,7 +17,20 @@ import '../../features/auth/domain/usecases/reset_password.dart';
 import '../../features/auth/domain/usecases/verify_otp.dart';
 import '../../features/auth/domain/usecases/verify_reset_otp.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/home/subfeatures/profile/data/datasources/profile_remote_data_source.dart';
+import '../../features/home/subfeatures/profile/data/repositories/profile_repositories_impl.dart';
+import '../../features/home/subfeatures/profile/domain/repositories/profile_repository.dart';
+import '../../features/home/subfeatures/profile/domain/usecases/delete_profile.dart';
+import '../../features/home/subfeatures/profile/domain/usecases/get_profile.dart';
+import '../../features/home/subfeatures/profile/domain/usecases/update_profile.dart';
+import '../../features/home/subfeatures/profile/presentation/bloc/profile_bloc.dart';
+import '../../features/home/subfeatures/wallet/data/datasources/wallet_remote_data_source.dart';
+import '../../features/home/subfeatures/wallet/data/repositories/wallet_repositories_impl.dart';
+import '../../features/home/subfeatures/wallet/domain/repositories/wallet_repositories.dart';
+import '../../features/home/subfeatures/wallet/domain/usecases/get_wallet.dart';
+import '../../features/home/subfeatures/wallet/presentation/bloc/bloc.dart';
 import '../network/network_info.dart';
+import 'app_config.dart';
 
 final getIt = GetIt.instance;
 
@@ -68,15 +81,58 @@ Future<void> init() async {
   );
   // Data sources
   getIt.registerLazySingleton<AuthRemoteDataSource>(
-    () => AuthRemoteDataSourceImpl(
-      client: getIt(),
-      /// for emulator
-      baseUrl: 'http://10.0.2.2:8000',
-      /// for real device
-      /// baseUrl: 'http://127.0.0.1:8000',
-    ),
+    () => AuthRemoteDataSourceImpl(client: getIt(), baseUrl: AppConfig.baseUrl),
   );
   getIt.registerLazySingleton<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(),
+  );
+
+  //! Features - Home
+
+  //! subfeatures - wallet
+  // bloc
+  getIt.registerFactory(() => WalletBloc(getWalletUsecase: getIt()));
+  // Use cases
+  getIt.registerLazySingleton(() => GetWalletUsecase(repository: getIt()));
+  // Repository
+  getIt.registerLazySingleton<WalletRepository>(
+    () => WalletRepositoriesImpl(
+      localDataSource: getIt(),
+      remoteDataSource: getIt(),
+    ),
+  );
+  // Data source
+  getIt.registerLazySingleton<WalletRemoteDataSource>(
+    () =>
+        WalletRemoteDataSourceImpl(client: getIt(), baseUrl: AppConfig.baseUrl),
+  );
+
+  //! subfeatures - profile
+  // bloc
+  getIt.registerFactory(
+    () => ProfileBloc(
+      getProfile: getIt(),
+      updateProfile: getIt(),
+      deleteProfile: getIt(),
+      logout: getIt(),
+    ),
+  );
+  // Use cases
+  getIt.registerLazySingleton(() => GetProfile(repository: getIt()));
+  getIt.registerLazySingleton(() => UpdateProfile(repository: getIt()));
+  getIt.registerLazySingleton(() => DeleteProfile(repository: getIt()));
+  // Repository
+  getIt.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(
+      localDataSource: getIt(),
+      remoteDataSource: getIt(),
+    ),
+  );
+  // Data source
+  getIt.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(
+      client: getIt(),
+      baseUrl: AppConfig.baseUrl,
+    ),
   );
 }

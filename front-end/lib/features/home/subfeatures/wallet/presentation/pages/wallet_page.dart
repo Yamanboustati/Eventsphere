@@ -1,0 +1,148 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shimmer/shimmer.dart';
+
+import '../../../../../../core/components/skeleton.dart';
+import '../../../../../../core/util/app_context.dart';
+import '../bloc/bloc.dart';
+
+class WalletPage extends StatefulWidget {
+  const WalletPage({super.key});
+
+  @override
+  State<WalletPage> createState() => _WalletPageState();
+}
+
+class _WalletPageState extends State<WalletPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<WalletBloc>().add(GetWallet());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                context.colors.surfaceContainer,
+                context.colors.onSurfaceVariant,
+              ],
+            ),
+          ),
+          child: AppBar(
+            leading: IconButton(
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.colors.onSecondaryContainer,
+              ),
+              onPressed: () => Navigator.pop(context),
+            ),
+            title: Text(
+              'My Wallet',
+              style: context.textTheme.titleLarge!.copyWith(
+                color: context.colors.onSecondaryContainer,
+              ),
+            ),
+          ),
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(25),
+        child: BlocBuilder<WalletBloc, WalletState>(
+          builder: (ctx, state) {
+            if (state is WalletLoading) {
+              return Shimmer.fromColors(
+                baseColor: context.colors.tertiaryContainer,
+                highlightColor: context.colors.onTertiaryContainer,
+                child: Skeleton(borderRadius: 20, height: 200, spacing: 0),
+              );
+            } else if (state is WalletSuccess) {
+              return Container(
+                height: 200,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: context.colors.tertiary,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black26,
+                      offset: Offset(0, 6),
+                      blurRadius: 12,
+                    ),
+                    BoxShadow(
+                      color: Colors.black26,
+                      offset: Offset(0, -6),
+                      blurRadius: 12,
+                    ),
+                  ],
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(15),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "EventSphere wallet",
+                            style: context.textTheme.displayLarge,
+                          ),
+                          Icon(
+                            Icons.tap_and_play,
+                            color: context.colors.onSecondary,
+                          ),
+                        ],
+                      ),
+                      Spacer(),
+                      Row(
+                        children: [
+                          Text(
+                            "balance:  ",
+                            style: context.textTheme.displayMedium,
+                          ),
+                          Text(
+                            "${state.wallet.balance} \$",
+                            style: context.textTheme.displaySmall,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Text(
+                            "loyalty points:  ",
+                            style: context.textTheme.displayMedium,
+                          ),
+                          Text(
+                            "${state.wallet.loyaltyPoints}",
+                            style: context.textTheme.displaySmall,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            } else if (state is WalletError) {
+              return Container(
+                height: 200,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: context.colors.tertiary,
+                ),
+                child: Center(child: Text("Server Error")),
+              );
+            } else {
+              return const SizedBox();
+            }
+          },
+        ),
+      ),
+    );
+  }
+}

@@ -1,6 +1,6 @@
-import 'package:project_1_eventsphere/core/config/injection_container.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/config/injection_container.dart';
 import '../../../../core/error/exceptions.dart';
 
 abstract class AuthLocalDataSource {

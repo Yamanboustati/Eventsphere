@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/components/app_button.dart';
 import '../../../../core/util/app_context.dart';
-import '../../../auth/presentation/bloc/auth_bloc.dart';
-import '../../../auth/presentation/bloc/auth_event.dart';
-import '../../../auth/presentation/pages/login_page.dart';
-import '../../../auth/presentation/pages/password_reset_requested_page.dart';
+import 'app_drawer.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -14,31 +9,53 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Home Page'), centerTitle: true),
-      body: SafeArea(
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AppButton(
-                isLoading: false,
-                text: 'logout',
-                onPressed: () {
-                  context.read<AuthBloc>().add(AuthLogoutRequested());
-                  context.pushReplacement(LoginPage());
-                },
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                context.colors.surfaceContainer,
+                context.colors.onSurfaceVariant,
+              ],
+            ),
+          ),
+          child: AppBar(
+            title: Text(
+              "Events",
+              style: context.textTheme.titleLarge!.copyWith(
+                color: context.colors.onSecondaryContainer,
               ),
-              SizedBox(height: 40),
-              AppButton(
-                isLoading: false,
-                text: 'reset password',
-                onPressed:
-                    () => context.pushReplacement(PasswordResetRequestedPage()),
+            ),
+            leading: Builder(
+              builder: (context) {
+                return IconButton(
+                  icon: Icon(
+                    Icons.menu,
+                    color: context.colors.onSecondaryContainer,
+                  ),
+                  onPressed: () => context.openDrawer(),
+                );
+              },
+            ),
+
+            actions: [
+              IconButton(
+                padding: const EdgeInsets.only(right: 12.0, bottom: 12),
+                icon: Icon(
+                  Icons.notifications_outlined,
+                  color: context.colors.onSecondaryContainer,
+                ),
+                onPressed: () {},
               ),
             ],
+            centerTitle: true,
+            backgroundColor: Colors.transparent,
+            elevation: 0,
           ),
         ),
       ),
+      drawer: const AppDrawer(),
     );
   }
 }
