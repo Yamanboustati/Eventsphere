@@ -15,6 +15,15 @@ class ServiceController extends Controller
         $services=Service::with(['provider','category'])->latest()->get();
         return response()->json($services);
     }
+    public function indexByCategory($categoryId)
+{
+    $services = Service::with(['provider', 'category'])
+        ->where('category_id', $categoryId)
+        ->latest()
+        ->get();
+
+    return response()->json($services);
+}
     public function show($id){
       $service=Service::with(['provider','category'])->findOrFail($id);
       return response()->json($service);

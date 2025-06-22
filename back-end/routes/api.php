@@ -51,6 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])
         ->name('products.update');
      Route::get('/myservices',[ServiceController::class,'showProviderServices']);
+Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexByCategory']);
 
 
 
