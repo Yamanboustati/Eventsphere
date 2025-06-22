@@ -11,7 +11,8 @@ class Service extends Model
         'category_id',
         'name',
         'description',
-        'location',
+         'longitude',
+        'latitude',
         'is_available',
         'photo',
        

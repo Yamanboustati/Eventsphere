@@ -24,7 +24,8 @@ class UpdateServiceRequest extends FormRequest
         return [
           'name'=>'required|string|max:255',
             'description'=>'nullable|string',
-            'location'=>'nullable|string|max:255',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'latitude' => 'nullable|numeric|between:-90,90',
             'photo'=>'nullable|image|max:2048',
             'category_id'=>'sometimes|exists:categories:id',
             'is_available'=>'boolean',

@@ -10,6 +10,28 @@ use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
+    public function indexServicesCategorties() 
+{
+    $categories = Category::where('type', 'service')
+        ->orderBy('name')
+        ->get();
+
+    return response()->json([
+        'status' => 'success',
+        'categories' => $categories
+    ]);
+}
+public function indexEventsCategorties() 
+{
+    $categories = Category::where('type', 'event')
+        ->orderBy('name')
+        ->get();
+
+    return response()->json([
+        'status' => 'success',
+        'categories' => $categories
+    ]);
+}
   public function index(Request $request){
     $query=Category::query();
     if ($request->has('type')){

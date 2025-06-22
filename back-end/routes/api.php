@@ -78,6 +78,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/bookings/{id}', [BookingController::class, 'update']);
     Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
 
+
+
+
+    Route::get('categories/services',[CategoryController::class,'indexServicesCategorties']);
+     Route::get('categories/events',[CategoryController::class,'indexEventsCategorties']);
     });
  
 
@@ -91,7 +96,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/account/promotion-reject/{order}', [AccountController::class, 'rejectAccountPromotionOrder']);
         // get all account promotion orders
         Route::get('/account/promotions', [AccountController::class, 'getAccountPromotionOrders']);
-        Route::apiResource('categories', CategoryController::class)->except(['update']);
+     Route::apiResource('categories', CategoryController::class)->except(['update']);
 Route::post('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
 
     });
