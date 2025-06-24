@@ -17,7 +17,8 @@ return new class extends Migration
             $table->foreignId('service_id')->constrained('services')->onDelete('cascade');
             $table->decimal('price');
             $table->string('photo')->nullable();
-            $table->integer('quantity');
+            $table->string('description')->nullable();
+            $table->integer('quantity')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
 
             $table->timestamps();

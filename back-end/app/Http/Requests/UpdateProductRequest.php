@@ -24,8 +24,9 @@ class UpdateProductRequest extends FormRequest
         return [
                   'name'=>'sometimes|string',
             'price'=>'sometimes|numeric',
+            'description'=>'nullable|string',
             'photo'=>'nullable|image|max:2048',
-            'quantity'=>'sometimes|integer',
+            'quantity'=>'nullable|integer',
             'status'=>'in:active,inactive',
 
         ];

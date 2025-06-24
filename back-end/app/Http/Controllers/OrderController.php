@@ -64,11 +64,14 @@ class OrderController extends Controller
         return response()->json(['message' => 'Order rejected successfully']);
     }
 
-    public function indexProviderOrder()
-    {
-        $orders = $this->orderService->listProviderOrders(Auth::id());
-        return response()->json(['orders' => $orders]);
-    }
+public function indexProviderOrder()
+{
+    $status = request()->query('status'); 
+
+    $orders = $this->orderService->listProviderOrders(Auth::id(), $status);
+
+    return response()->json(['orders' => $orders]);
+}
 
     public function indexOwnerOrder()
     {

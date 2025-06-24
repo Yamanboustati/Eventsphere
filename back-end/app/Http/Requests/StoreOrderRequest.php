@@ -27,7 +27,7 @@ class StoreOrderRequest extends FormRequest
     'service_id' => 'required|exists:services,id',
     'products' => 'required|array',
     'products.*.id' => 'required|exists:products,id',
-    'products.*.quantity' => 'required|integer|min:1',
+    'products.*.quantity' => 'nullable|integer|min:1',
 
   
         ];

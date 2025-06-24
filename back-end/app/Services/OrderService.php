@@ -23,14 +23,17 @@ class OrderService
         $totalCost = 0;
         foreach ($data['products'] as $item) {
             $product = Product::findOrFail($item['id']);
-            $cost = $product->price * $item['quantity'];
-            $totalCost += $cost;
+        $quantity = isset($item['quantity']) ? $item['quantity'] : 1;
 
-            $order->products()->create([
-                'product_id' => $product->id,
-                'quantity'   => $item['quantity'],
-                'price'      => $product->price,
-            ]);
+              $cost = $product->price * $quantity ;
+                 $totalCost += $cost;
+
+$order->products()->create([
+    'product_id' => $product->id,
+    'quantity'   => $quantity,
+    'price'      => $product->price,
+]);
+ 
         }
 
         $order->update(['cost' => $totalCost]);
@@ -52,7 +55,8 @@ class OrderService
 
         foreach ($data['products'] as $item) {
             $product = Product::findOrFail($item['id']);
-            $qty = $item['quantity'];
+            $qty = isset($item['quantity']) ? $item['quantity'] : 1;
+
             $price = $product->price;
 
             if ($qty === 0) {
@@ -129,12 +133,18 @@ class OrderService
         return $order;
     }
 
-    public function listProviderOrders(int $providerId)
-    {
-        return Order::with(['service', 'owner', 'products'])
-            ->whereHas('service', fn($q) => $q->where('provider_id', $providerId))
-            ->get();
+ public function listProviderOrders(int $providerId, ?string $status = null)
+{
+    $query = Order::with(['service', 'owner', 'products'])
+        ->whereHas('service', fn($q) => $q->where('provider_id', $providerId));
+
+    if ($status) {
+        $query->where('status', $status);
     }
+
+    return $query->get();
+}
+
 
     public function listOwnerOrders(int $ownerId)
     {
