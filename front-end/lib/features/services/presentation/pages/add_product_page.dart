@@ -1,69 +1,87 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'location_page.dart';
+import 'package:image_picker/image_picker.dart';
 
-class ServiceDetailsState {
+class ProductFormState {
   final String name;
-  final String location;
-  final String imagePath;
+  final String price;
+  final String quantity;
   final String description;
+  final String imagePath;
 
-  ServiceDetailsState({
+  ProductFormState({
     this.name = '',
-    this.location = '',
-    this.imagePath = '',
+    this.price = '',
+    this.quantity = '',
     this.description = '',
+    this.imagePath = '',
   });
 
-  ServiceDetailsState copyWith({
+  ProductFormState copyWith({
     String? name,
-    String? location,
-    String? imagePath,
+    String? price,
+    String? quantity,
     String? description,
+    String? imagePath,
   }) {
-    return ServiceDetailsState(
+    return ProductFormState(
       name: name ?? this.name,
-      location: location ?? this.location,
-      imagePath: imagePath ?? this.imagePath,
+      price: price ?? this.price,
+      quantity: quantity ?? this.quantity,
       description: description ?? this.description,
+      imagePath: imagePath ?? this.imagePath,
     );
   }
 }
 
-abstract class ServiceDetailsEvent {}
+abstract class ProductFormEvent {}
 
-class UpdateField extends ServiceDetailsEvent {
+class UpdateProductField extends ProductFormEvent {
   final String field;
   final String value;
-  UpdateField(this.field, this.value);
+  UpdateProductField(this.field, this.value);
 }
 
-class ServiceDetailsBloc
-    extends Bloc<ServiceDetailsEvent, ServiceDetailsState> {
-  ServiceDetailsBloc() : super(ServiceDetailsState()) {
-    on<UpdateField>((event, emit) {
-      switch (event.field) {
-        case 'name':
-          emit(state.copyWith(name: event.value));
-          break;
-        case 'location':
-          emit(state.copyWith(location: event.value));
-          break;
-        case 'imagePath':
-          emit(state.copyWith(imagePath: event.value));
-          break;
-        case 'description':
-          emit(state.copyWith(description: event.value));
-          break;
-      }
+class ProductFormBloc extends Bloc<ProductFormEvent, ProductFormState> {
+  ProductFormBloc() : super(ProductFormState()) {
+    on<UpdateProductField>((event, emit) {
+      emit(_mapEventToState(event));
     });
+  }
+
+  ProductFormState _mapEventToState(UpdateProductField event) {
+    switch (event.field) {
+      case 'name':
+        return state.copyWith(name: event.value);
+      case 'price':
+        return state.copyWith(price: event.value);
+      case 'quantity':
+        return state.copyWith(quantity: event.value);
+      case 'description':
+        return state.copyWith(description: event.value);
+      case 'imagePath':
+        return state.copyWith(imagePath: event.value);
+      default:
+        return state;
+    }
   }
 }
 
-class AddServiceDetailsPage extends StatelessWidget {
-  final String selectedService;
+class AddProductPage extends StatelessWidget {
+  const AddProductPage({super.key});
 
-  const AddServiceDetailsPage({super.key, required this.selectedService});
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => ProductFormBloc(),
+      child: const AddProductForm(),
+    );
+  }
+}
+
+class AddProductForm extends StatelessWidget {
+  const AddProductForm({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -72,46 +90,77 @@ class AddServiceDetailsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: colorScheme.onSurface,
       body: SafeArea(
-        child: BlocProvider(
-          create: (_) => ServiceDetailsBloc(),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: BlocBuilder<ProductFormBloc, ProductFormState>(
+            builder: (context, state) {
+              return SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back),
-                      onPressed: () => Navigator.pop(context),
+                    Row(
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.arrow_back),
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          "Add Product:",
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: colorScheme.onSecondary,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    const Text(
-                      "Add Service:",
+                    const SizedBox(height: 20),
+                    Text(
+                      "Now please enter the product’s information:",
                       style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                      ),
+                          color: colorScheme.onSecondaryContainer,
+                          fontSize: 16),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  "Now please enter the service’s information:",
-                  style: TextStyle(fontSize: 16),
-                ),
-                const SizedBox(height: 30),
-                _buildTextField(context, 'Service’s Name', 'name'),
-                _buildButtonField(
-                    context, 'Location', Icons.location_on, 'location'),
-                _buildButtonField(
-                    context, 'Attach Image', Icons.image, 'imagePath'),
-                _buildTextField(context, 'Description', 'description',
-                    maxLines: 6),
-                const SizedBox(height: 30),
-                BlocBuilder<ServiceDetailsBloc, ServiceDetailsState>(
-                  builder: (context, state) {
-                    return Center(
+                    const SizedBox(height: 30),
+                    _buildTextField(
+                        context, "product Name", "name", colorScheme),
+                    _buildTextField(context, "Price", "price", colorScheme),
+                    _buildTextField(
+                        context, "quantity", "quantity", colorScheme),
+                    if (state.imagePath.isEmpty)
+                      _buildAttachImageButton(
+                          context, "Pick a Photo", colorScheme),
+                    if (state.imagePath.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: GestureDetector(
+                          onTap: () async {
+                            final picker = ImagePicker();
+                            final pickedFile = await picker.pickImage(
+                                source: ImageSource.gallery);
+                            if (pickedFile != null) {
+                              context.read<ProductFormBloc>().add(
+                                  UpdateProductField(
+                                      'imagePath', pickedFile.path));
+                            }
+                          },
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: Image.file(
+                              File(state.imagePath),
+                              height: 150,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    _buildTextField(
+                        context, "Description", "description", colorScheme,
+                        maxLines: 6),
+                    const SizedBox(height: 30),
+                    Center(
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: colorScheme.primary,
@@ -119,38 +168,39 @@ class AddServiceDetailsPage extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 60, vertical: 18),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
+                              borderRadius: BorderRadius.circular(30)),
                           elevation: 6,
                         ),
                         onPressed: () {
-                          print('Selected Service: $selectedService');
-                          print('Name: ${state.name}');
-                          print('Location: ${state.location}');
-                          print('Image: ${state.imagePath}');
-                          print('Description: ${state.description}');
+                          print("Name: ${state.name}");
+                          print("Price: ${state.price}");
+                          print("Quantity: ${state.quantity}");
+                          print("Description: ${state.description}");
+                          print("Image: ${state.imagePath}");
                         },
-                        child: const Text("Next",
+                        child: const Text("Add Product",
                             style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
-                    );
-                  },
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ),
     );
   }
 
-  Widget _buildTextField(BuildContext context, String hint, String field,
+  Widget _buildTextField(
+      BuildContext context, String hint, String field, ColorScheme colorScheme,
       {int maxLines = 1}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: TextField(
-        onChanged: (value) =>
-            context.read<ServiceDetailsBloc>().add(UpdateField(field, value)),
+        onChanged: (value) => context
+            .read<ProductFormBloc>()
+            .add(UpdateProductField(field, value)),
         maxLines: maxLines,
         style: TextStyle(color: colorScheme.onSecondaryContainer),
         decoration: InputDecoration(
@@ -169,38 +219,28 @@ class AddServiceDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildButtonField(
-      BuildContext context, String label, IconData icon, String field) {
+  Widget _buildAttachImageButton(
+      BuildContext context, String label, ColorScheme colorScheme) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: TextButton(
         style: TextButton.styleFrom(
-          backgroundColor: const Color(0xFFD0ECEC),
+          backgroundColor: colorScheme.tertiary,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(40),
           ),
-          shadowColor: Colors.black,
+          shadowColor: colorScheme.shadow,
           elevation: 3,
         ),
-        onPressed: () {
-          if (field == 'location') {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const LocationPage()),
-            ).then((result) {
-              if (result != null && result is Map<String, double>) {
-                final coordinates =
-                    'Lat: ${result['latitude']}, Lng: ${result['longitude']}';
-                context
-                    .read<ServiceDetailsBloc>()
-                    .add(UpdateField(field, coordinates));
-              }
-            });
-          } else {
+        onPressed: () async {
+          final picker = ImagePicker();
+          final pickedFile =
+              await picker.pickImage(source: ImageSource.gallery);
+          if (pickedFile != null) {
             context
-                .read<ServiceDetailsBloc>()
-                .add(UpdateField(field, 'mock_value'));
+                .read<ProductFormBloc>()
+                .add(UpdateProductField('imagePath', pickedFile.path));
           }
         },
         child: Row(
@@ -208,7 +248,7 @@ class AddServiceDetailsPage extends StatelessWidget {
           children: [
             Text(label,
                 style: TextStyle(color: colorScheme.onSecondaryContainer)),
-            Icon(icon, color: colorScheme.onSecondaryContainer),
+            Icon(Icons.image, color: colorScheme.onSecondaryContainer),
           ],
         ),
       ),

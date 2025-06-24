@@ -1,6 +1,8 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// State
 class ServiceSelectionState {
   final List<String> indexServices;
   final String? selectedService;
@@ -18,6 +20,7 @@ class ServiceSelectionState {
   }
 }
 
+/// Events
 abstract class ServiceSelectionEvent {}
 
 class LoadServices extends ServiceSelectionEvent {
@@ -30,18 +33,21 @@ class SelectService extends ServiceSelectionEvent {
   SelectService(this.service);
 }
 
+/// Bloc
 class ServiceSelectionBloc
     extends Bloc<ServiceSelectionEvent, ServiceSelectionState> {
   ServiceSelectionBloc() : super(ServiceSelectionState()) {
     on<LoadServices>((event, emit) {
       emit(state.copyWith(indexServices: event.services));
     });
+
     on<SelectService>((event, emit) {
       emit(state.copyWith(selectedService: event.service));
     });
   }
 }
 
+/// UI
 class AddServicePage extends StatelessWidget {
   const AddServicePage({super.key});
 
@@ -56,7 +62,7 @@ class AddServicePage extends StatelessWidget {
         backgroundColor: colorScheme.onSurface,
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -80,13 +86,13 @@ class AddServicePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  "Choose the service you want to\nserve event creators with:",
+                  "Choose the service you want to serve event creators with:",
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     color: colorScheme.onSecondaryContainer,
                   ),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: 30),
                 BlocBuilder<ServiceSelectionBloc, ServiceSelectionState>(
                   builder: (context, state) {
                     return Column(
@@ -96,15 +102,19 @@ class AddServicePage extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: colorScheme.tertiary,
-                              foregroundColor: colorScheme.onSecondaryContainer,
-                              elevation: isSelected ? 8 : 4,
+                              backgroundColor: isSelected
+                                  ? colorScheme.primary
+                                  : colorScheme.tertiary,
+                              foregroundColor: isSelected
+                                  ? colorScheme.onPrimary
+                                  : colorScheme.onSecondaryContainer,
+                              elevation: isSelected ? 6 : 2,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(30),
                               ),
                               padding: const EdgeInsets.symmetric(
-                                vertical: 16,
-                                horizontal: 40,
+                                vertical: 14,
+                                horizontal: 30,
                               ),
                               shadowColor: colorScheme.shadow,
                             ),
@@ -115,7 +125,7 @@ class AddServicePage extends StatelessWidget {
                             },
                             child: Text(
                               service,
-                              style: const TextStyle(fontSize: 18),
+                              style: const TextStyle(fontSize: 16),
                             ),
                           ),
                         );
