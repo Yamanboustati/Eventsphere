@@ -81,4 +81,16 @@ class User extends Authenticatable
     public function events(){
         return $this ->hasMany(Event::class,'owner_id');
     }
+
+    public function friendships(){
+        return $this->hasMany(Friendship::class,'user_id');
+    }
+    public function friendof(){
+        return $this->hasMany(Friendship::class,'friend_id');
+    }
+    public function friends(){
+        return $this->belongsToMany(User::class,'friendships','user_id','friend_id')
+        ->wherePivot('status','accepted');
+        
+    }
 }

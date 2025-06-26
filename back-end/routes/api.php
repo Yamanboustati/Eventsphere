@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\FriendshipController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
@@ -85,6 +86,14 @@ Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexB
 
     Route::get('categories/services',[CategoryController::class,'indexServicesCategorties']);
      Route::get('categories/events',[CategoryController::class,'indexEventsCategorties']);
+
+
+
+
+     Route::get('/friends',[FriendshipController::class,'index']);
+     Route::post('/friend-request',[FriendshipController::class,'sendRequest']);
+     Route::post('friend-request/accept/{fromuserid}',[FriendshipController::class,'acceptRequest']);
+     Route::post('friend-request/reject/{fromuserid}',[FriendshipController::class,'rejectRequest']);
     });
  
 
