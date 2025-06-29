@@ -93,4 +93,7 @@ class User extends Authenticatable
         ->wherePivot('status','accepted');
         
     }
+    public function invitations(){
+        return $this->hasMany(Invitation::class,'guest_id');
+    }
 }

@@ -7,6 +7,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FriendshipController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
@@ -94,6 +95,18 @@ Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexB
      Route::post('/friend-request',[FriendshipController::class,'sendRequest']);
      Route::post('friend-request/accept/{fromuserid}',[FriendshipController::class,'acceptRequest']);
      Route::post('friend-request/reject/{fromuserid}',[FriendshipController::class,'rejectRequest']);
+
+
+
+     
+   Route::post('/invitations/send', [InvitationController::class, 'send']);
+    Route::post('/invitations/{invitation}/accept', [InvitationController::class, 'accept']);
+    Route::post('/invitations/{invitation}/reject', [InvitationController::class, 'reject']);
+    Route::post('/invitations/{invitation}', [InvitationController::class, 'update']);
+    Route::delete('/invitations/{invitation}', [InvitationController::class, 'destroy']);
+    Route::get('/invitations/sent', [InvitationController::class, 'indexEventInvitations']);
+    Route::get('/invitations/received', [InvitationController::class, 'indexMyInvitations']);
+    Route::get('/invitations/{invitation}', [InvitationController::class, 'show']);
     });
  
 
