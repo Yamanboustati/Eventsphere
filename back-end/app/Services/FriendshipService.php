@@ -54,4 +54,24 @@ class FriendshipService {
         })->get();
         return $sent->merge($received);
     }
+    
+    public function searchUsersByName($authUserId,$searchQuery){
+         $connectedUserIds = Friendship::where(function ($query) use ($authUserId) {
+        $query->where('user_id', $authUserId)
+              ->orWhere('friend_id', $authUserId);
+    })->pluck('user_id')->merge(
+        Friendship::where(function ($query) use ($authUserId) {
+            $query->where('user_id', $authUserId)
+                  ->orWhere('friend_id', $authUserId);
+        })->pluck('friend_id')
+    )->unique();
+   
+    $excludeIds=$connectedUserIds->push($authUserId);
+    return User::where(function($query) use ($searchQuery){
+        $query->where('first_name','like',"%$searchQuery%")
+        ->orwhere('last_name','like',"%$searchQuery%");
+    })
+    ->whereNotIn('id',$excludeIds)
+    ->get(['id', 'first_name', 'last_name', 'profile_photo']);
+    }
 }

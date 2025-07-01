@@ -55,5 +55,17 @@ class FriendshipController extends Controller
             return response()->json(['error' => $e->getMessage()], 400);
         }
     }
-
+    public function searchUser(Request $request){
+        $request->validate([
+            'query'=>'required|string|min:1'
+        ]);
+        $authUserId=Auth::id();
+        $searchQuery=$request->input('query');
+         try {
+        $results = $this->friendshipService->searchUsersByName($authUserId, $searchQuery);
+        return response()->json(['results' => $results]);
+    } catch (\Exception $e) {
+        return response()->json(['error' => $e->getMessage()], 500);
+    }
+    }
 }

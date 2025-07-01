@@ -95,7 +95,7 @@ Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexB
      Route::post('/friend-request',[FriendshipController::class,'sendRequest']);
      Route::post('friend-request/accept/{fromuserid}',[FriendshipController::class,'acceptRequest']);
      Route::post('friend-request/reject/{fromuserid}',[FriendshipController::class,'rejectRequest']);
-
+     Route::get('/search-user',[FriendshipController::class,'searchUser']);
 
 
      
