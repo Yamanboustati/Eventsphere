@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\FriendshipController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
@@ -41,19 +43,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/users/delete', [UserController::class, 'deleteAccount']);
         // send account promotion order
         Route::post('/account/promotion', [AccountController::class, 'sendAccountPromotionOrder']);
-
-        // CRUD ads
-        Route::get('/ads',  [AdController::class, 'index']);
-        Route::post('/ads/create', [AdController::class, 'store']);
-        Route::get('/ads/{ad}',  [AdController::class, 'show']);
-        Route::post('/ads/update/{ad}', [AdController::class, 'update']);
-        Route::delete('/ads/delete/{ad}', [AdController::class, 'destroy']);
-
-
-        Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
-
-        Route::apiResource('events', EventController::class)->except(['update']);
-        Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
+         
+         Route::apiResource('services', ServiceController::class)->except(['update']);
+    Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
+ 
+      Route::apiResource('events', EventController::class)->except(['update']);
+    Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
+Route::get('/events/category/{categoryId}', [EventController::class, 'indexByCategory']);
 
 
         Route::apiResource('services.products', ProductController::class)->except(['update']);
@@ -92,10 +88,29 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 
-        Route::get('categories/services', [CategoryController::class, 'indexServicesCategorties']);
-        Route::get('categories/events', [CategoryController::class, 'indexEventsCategorties']);
-    });
+    Route::get('categories/services',[CategoryController::class,'indexServicesCategorties']);
+     Route::get('categories/events',[CategoryController::class,'indexEventsCategorties']);
 
+
+
+
+     Route::get('/friends',[FriendshipController::class,'index']);
+     Route::post('/friend-request',[FriendshipController::class,'sendRequest']);
+     Route::post('friend-request/accept/{fromuserid}',[FriendshipController::class,'acceptRequest']);
+     Route::post('friend-request/reject/{fromuserid}',[FriendshipController::class,'rejectRequest']);
+     Route::get('/search-user',[FriendshipController::class,'searchUser']);
+
+
+     
+   Route::post('/invitations/send', [InvitationController::class, 'send']);
+    Route::post('/invitations/{invitation}/accept', [InvitationController::class, 'accept']);
+    Route::post('/invitations/{invitation}/reject', [InvitationController::class, 'reject']);
+    Route::post('/invitations/{invitation}', [InvitationController::class, 'update']);
+    Route::delete('/invitations/{invitation}', [InvitationController::class, 'destroy']);
+    Route::get('/invitations/sent', [InvitationController::class, 'indexEventInvitations']);
+    Route::get('/invitations/received', [InvitationController::class, 'indexMyInvitations']);
+    Route::get('/invitations/{invitation}', [InvitationController::class, 'show']);
+    });
 
 
 
@@ -113,7 +128,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
     });
 
-
-    // get wallet data
-    Route::get('/getwallet', [WalletController::class, 'showwallet']);
+    // Public Routes
+    Route::get('/getwallet', [WalletController::class, 'showWallet']);
 });

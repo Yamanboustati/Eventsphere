@@ -24,7 +24,7 @@ class UpdateOrderRequset extends FormRequest
         return [
         'products' => 'required|array|min:1',
         'products.*.id' => 'required|exists:products,id',
-        'products.*.quantity' => 'required|integer|min:0',
+        'products.*.quantity' => 'nullable|integer|min:1',
         ];
     }
 }
