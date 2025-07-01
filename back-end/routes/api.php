@@ -5,6 +5,7 @@ use App\Http\Controllers\AccountPromotionOrder;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckInController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FriendshipController;
 use App\Http\Controllers\InvitationController;
@@ -14,10 +15,12 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
+use App\Models\CheckIn;
 use App\Models\Event;
 use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Pest\Bootstrappers\BootKernelDump;
 use PHPUnit\Architecture\Services\ServiceContainer;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -81,6 +84,9 @@ Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexB
     Route::post('/bookings', [BookingController::class, 'store']);
     Route::post('/bookings/{id}', [BookingController::class, 'update']);
     Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
+    Route::get('/bookings/owner',[BookingController::class,'ownerIndex']);
+    Route::get('/bookings/user',[BookingController::class,'userIndex']);
+   Route::get('/booking/{id}', [BookingController::class, 'show']);
 
 
 
@@ -107,6 +113,11 @@ Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexB
     Route::get('/invitations/sent', [InvitationController::class, 'indexEventInvitations']);
     Route::get('/invitations/received', [InvitationController::class, 'indexMyInvitations']);
     Route::get('/invitations/{invitation}', [InvitationController::class, 'show']);
+
+
+
+    Route::post('/check-in',[CheckInController::class,'checkIn']);
+    Route::get('/check-ins/{eventid}',[CheckInController::class,'index']);
     });
  
 

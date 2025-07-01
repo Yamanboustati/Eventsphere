@@ -8,6 +8,7 @@ class Booking extends Model
 {
     protected $fillable = [
         'user_id', 'event_id','cost',
+        'qr_token','qr_code',
         'registration_code', 'status',
         'payment_status', 'cheked_in'
     ];

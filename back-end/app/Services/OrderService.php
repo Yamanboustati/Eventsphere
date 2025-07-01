@@ -135,7 +135,7 @@ $order->products()->create([
 
  public function listProviderOrders(int $providerId, ?string $status = null)
 {
-    $query = Order::with(['service', 'owner', 'products'])
+    $query = Order::with(['service', 'owner', 'products.product'])
         ->whereHas('service', fn($q) => $q->where('provider_id', $providerId));
 
     if ($status) {

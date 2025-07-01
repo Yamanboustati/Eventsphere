@@ -24,6 +24,7 @@ class BookingController extends Controller
             return response()->json([
                 'message' => 'Booking created and payment successful',
                 'booking' => $booking,
+                'qr_code_url' => ('storage/qrcodes/' . $booking->qr_code),
             ], 201);
         } catch (\Exception $e) {
             return response()->json([
@@ -62,5 +63,40 @@ class BookingController extends Controller
                 'details' => $e->getMessage()
             ], 500);
         }
+    }
+    public function OwnerIndex()
+    {
+        try{
+            $bookings=$this->bookingService->getBookingForOwner();
+             return response()->json(['bookings' => $bookings]);
+        }catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Could not retrieve owner bookings',
+            'details' => $e->getMessage()
+        ], 500);
+    }
+
+    }
+    public function userIndex(){
+        try{
+            $bookings=$this->bookingService->getBookingForUser();
+            return response()->json(['bookings'=>$bookings]);
+        }catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Could not retrieve user bookings',
+            'details' => $e->getMessage()
+        ], 500);
+    }
+
+    }
+    public function show ($id){
+       try{ $booking=$this->bookingService->getBookingById($id);
+        return response()->json(['booking'=>$booking]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Could not retrieve booking',
+            'details' => $e->getMessage()
+        ], 404);
+    }
     }
 }

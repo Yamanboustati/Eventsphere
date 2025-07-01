@@ -3,12 +3,16 @@
 namespace App\Services;
 
 use App\Models\Booking;
+use Illuminate\Support\Facades\File;
 use App\Models\BookingTicket;
 use App\Models\Ticket;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PaymentController;
+use Illuminate\Support\Str;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Spatie\Browsershot\Browsershot;
 
 class BookingService
 {
@@ -22,14 +26,14 @@ class BookingService
                 $ticket = Ticket::findOrFail($item['ticket_id']);
                 $totalCost += $ticket->price * $item['quantity'];
             }
-
+        $qrToken=(string) Str::uuid();
             $booking = Booking::create([
                 'user_id' => $user->id,
                 'event_id' => $data['event_id'],
                 'cost' => $totalCost,
                 'payment_status' => 'unpaid',
                 'status' => 'pending',
-                'registration_code' => strtoupper(uniqid('BK')),
+                'qr_token'=>$qrToken,
             ]);
 
             foreach ($data['tickets'] as $item) {
@@ -46,8 +50,23 @@ class BookingService
 
             if ($payResponse->getStatusCode() !== 200) {
                 throw new \Exception("Payment failed");
-            }
-
+            } 
+            $folder=storage_path("app/public/qrcodes/");
+                if (!File::exists($folder)) {
+            File::makeDirectory($folder, 0755, true);
+        }
+        $svgPath = $folder . "{$qrToken}.svg";
+        $pngPath = $folder . "{$qrToken}.png";
+        $svg=QrCode::format('svg')->size('300')->margin(5)->generate($qrToken);
+        File::put($svgPath,$svg);
+        Browsershot::html($svg)
+         ->setNodeBinary('C:\\Program Files\\nodejs\\node.exe') 
+            ->windowSize(300, 300)
+            ->waitUntilNetworkIdle()
+            ->save($pngPath);
+            File::delete($svgPath);
+            $booking->qr_code="{$qrToken}.png";
+            $booking->save();
             return $booking->refresh()->load('bookingTickets');
         });
     }
@@ -122,9 +141,33 @@ class BookingService
             if ($refundResponse->getStatusCode() !== 200) {
                 throw new \Exception("Refund failed");
             }
-
+            if ($booking->qr_code) {
+             $qrPath = storage_path('app/public/qrcodes/' . $booking->qr_code);
+               if (File::exists($qrPath)) {
+                      File::delete($qrPath);
+                }
+}
             $booking->bookingTickets()->delete();
             $booking->delete();
         });
     }
+    public function getBookingForOwner(){
+        $user=Auth::user();
+        return Booking::with(['evnet','bookingTickets.ticket'])
+        ->whereHas('event',function($query)use ($user){
+            $query->where('owner_id',$user);
+            
+        })->latest()->get();
+    }
+   public function getBookingForUser(){
+        $user=Auth::user();
+        return Booking::with(['event','bookingTickets.ticket'])
+        ->where('user_id',$user->id)
+        ->latest()
+        ->get();
+}
+public function getBookingById($id){
+    return Booking::with(['event','bookingTickets.ticket'])
+      ->findOrFail($id);
+}
 }

@@ -15,8 +15,10 @@ return new class extends Migration
                $table->id();
                $table->foreignId('user_id')->constrained()->onDelete('cascade');
                $table->foreignId('event_id')->constrained()->onDelete('cascade');
+               $table->string('qr_token')->unique()->nullable();
+               $table->string('qr_code')->nullable();
                $table->decimal('cost',10,2);
-               $table->string('registration_code')->unique();
+               
                $table->enum('status', ['pending', 'confirmed', 'cancelled'])->default('pending');
                $table->enum('payment_status', ['unpaid', 'paid'])->default('unpaid');
                $table->boolean('cheked_in')->default(false);
