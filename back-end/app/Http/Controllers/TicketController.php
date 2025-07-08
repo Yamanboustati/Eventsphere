@@ -20,21 +20,24 @@ class TicketController extends Controller
     {
         $tickets = $this->ticketService->getAvailableTicketsForUser($eventId);
 
-        return response()->json(['tickets' => $tickets]);
+        return response()->json([ 'message' => __('messages.tickets_listed_successfully'),
+        'tickets' => $tickets]);
     }
 
     public function indexForOwner($eventId)
     {
         $tickets = $this->ticketService->getTicketsForOwner($eventId);
 
-        return response()->json(['tickets' => $tickets]);
+        return response()->json([ 'message' => __('messages.tickets_listed_successfully'),
+        'tickets' => $tickets]);
     }
 
     public function show($id)
     {
         $ticket = $this->ticketService->getTicketById($id);
 
-        return response()->json(['ticket' => $ticket]);
+        return response()->json(['message' => __('messages.ticket_details'),
+        'ticket' => $ticket]);
     }
 
     public function store(StoreTicketRequest $request, $eventId)
@@ -42,7 +45,7 @@ class TicketController extends Controller
         $ticket = $this->ticketService->createTicket($eventId, $request->validated());
 
         return response()->json([
-            'message' => 'Ticket created successfully',
+           'message' => __('messages.ticket_created_successfully'),
             'ticket' => $ticket
         ], 201);
     }
@@ -53,11 +56,12 @@ class TicketController extends Controller
             $ticket = $this->ticketService->updateTicket($id, $request->validated());
 
             return response()->json([
-                'message' => 'Ticket updated successfully',
+                 'message' => __('messages.ticket_updated_successfully'),
                 'ticket' => $ticket
             ]);
         } catch (\RuntimeException $e) {
-            return response()->json(['error' => $e->getMessage()], 400);
+            return response()->json([    'message' => __('messages.ticket_update_failed'),
+            'error' => $e->getMessage()], 400);
         }
     }
 
@@ -66,9 +70,10 @@ class TicketController extends Controller
         try {
             $this->ticketService->deleteTicket($id);
 
-            return response()->json(['message' => 'Ticket deleted successfully']);
+            return response()->json([ 'message' => __('messages.ticket_deleted_successfully'),]);
         } catch (\RuntimeException $e) {
-            return response()->json(['error' => $e->getMessage()], 400);
+            return response()->json(['message' => __('messages.ticket_delete_failed'),
+            'error' => $e->getMessage()], 400);
         }
     }
 }

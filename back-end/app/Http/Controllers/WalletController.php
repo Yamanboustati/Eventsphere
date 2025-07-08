@@ -16,9 +16,19 @@ class WalletController extends Controller
 
     public function showWallet(Request $request)
     {
-        $user = $request->user();
-        $walletData = $this->walletService->getWalletBalanceAndPoints($user);
+        try {
+            $user = $request->user();
+            $walletData = $this->walletService->getWalletBalanceAndPoints($user);
 
-        return response()->json($walletData, 200);
+            return response()->json([
+                'message' => __('messages.wallet_fetched_successfully'),
+                'wallet' => $walletData
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => __('messages.wallet_fetch_failed'),
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 }

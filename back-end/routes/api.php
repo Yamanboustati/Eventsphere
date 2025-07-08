@@ -15,6 +15,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
+use App\Http\Middleware\Localization;
 use App\Models\CheckIn;
 use App\Models\Event;
 use App\Models\Wallet;
@@ -22,7 +23,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Pest\Bootstrappers\BootKernelDump;
 use PHPUnit\Architecture\Services\ServiceContainer;
-
+Route::middleware(Localization::class)->group(function () {
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -30,8 +31,8 @@ Route::post('/resend-otp', [AuthController::class, 'resendOtp']);
 Route::post('/request-password-reset', [AuthController::class, 'requestPasswordReset']);
 Route::post('/verify-reset-otp', [AuthController::class, 'verifyResetOtp']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
-
-Route::middleware('auth:sanctum')->group(function () {
+});
+Route::middleware(['auth:sanctum', Localization::class])->group(function () {
 
     // Routes For Users
     Route::middleware('role:user')->group(function () {
@@ -46,7 +47,7 @@ Route::middleware('auth:sanctum')->group(function () {
          
          Route::apiResource('services', ServiceController::class)->except(['update']);
     Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
- 
+ Route::get('/events/owner',[EventController::class,'listOwnerEvents']);
       Route::apiResource('events', EventController::class)->except(['update']);
     Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
 Route::get('/events/category/{categoryId}', [EventController::class, 'indexByCategory']);

@@ -20,19 +20,22 @@ class ServiceController extends Controller
     public function index()
     {
         $services = $this->serviceService->getAllServices();
-        return response()->json($services);
+        return response()->json( ['message' => __('messages.services_listed_successfully'),
+            'services' => $services]);
     }
 
     public function indexByCategory($categoryId)
     {
         $services = $this->serviceService->getServicesByCategory($categoryId);
-        return response()->json($services);
+        return response()->json(['message' => __('messages.services_listed_successfully'),
+            'services' => $services]);
     }
 
     public function show($id)
     {
         $service = $this->serviceService->getServiceById($id);
-        return response()->json($service);
+        return response()->json( [ 'message' => __('messages.service_details'),
+            'service' => $service]);
     }
 
     public function store(StoreServiceRequest $request)
@@ -48,7 +51,10 @@ class ServiceController extends Controller
 
         $service = $this->serviceService->createService($data);
 
-        return response()->json($service, 201);
+        return response()->json([
+            'message' => __('messages.service_created_successfully'),
+            'service' => $service,
+        ], 201);
     }
 
     public function update(UpdateServiceRequest $request, $id)
@@ -64,7 +70,7 @@ class ServiceController extends Controller
         $updatedService = $this->serviceService->updateService($service, $data);
 
         return response()->json([
-            'message' => 'The service updated successfully',
+            'message' => __('messages.service_updated_successfully'),
             'service' => $updatedService
         ]);
     }
@@ -75,7 +81,7 @@ class ServiceController extends Controller
 
         $this->serviceService->deleteService($service);
 
-        return response()->json(['message' => 'Deleted successfully']);
+        return response()->json([   'message' => __('messages.service_deleted_successfully'),]);
     }
 
     public function showProviderServices()
@@ -83,6 +89,9 @@ class ServiceController extends Controller
         $user = Auth::user();
         $services = $this->serviceService->getProviderServices($user->id);
 
-        return response()->json($services);
+           return response()->json([
+            'message' => __('messages.provider_services_listed'),
+            'services' => $services,
+        ]);
     }
 }

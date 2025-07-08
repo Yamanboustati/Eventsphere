@@ -21,7 +21,7 @@ class OrderController extends Controller
         $order = $this->orderService->createOrder(Auth::id(), $request->validated());
 
         return response()->json([
-            'message' => 'Order created successfully',
+              'message' => __('messages.order_created_successfully'),
             'order'   => $order,
         ], 201);
     }
@@ -31,7 +31,7 @@ class OrderController extends Controller
         $order = $this->orderService->updateOrder($id, $request->validated());
 
         return response()->json([
-            'message' => 'Order updated successfully',
+             'message' => __('messages.order_updated_successfully'),
             'order'   => $order,
         ]);
     }
@@ -39,7 +39,7 @@ class OrderController extends Controller
     public function destroy($id)
     {
         $this->orderService->deleteOrder($id);
-        return response()->json(['message' => 'Order deleted successfully']);
+        return response()->json(['message' => __('messages.order_deleted_successfully')]);
     }
 
     public function acceptOrder($id)
@@ -47,10 +47,11 @@ class OrderController extends Controller
         try {
             $order = $this->orderService->acceptOrder($id);
         } catch (\RuntimeException $e) {
-            return response()->json(['error' => $e->getMessage()], 400);
+            return response()->json([  'message' => __('messages.order_accept_failed'),
+            'error' => $e->getMessage()], 400);
         }
 
-        return response()->json(['message' => 'Order accepted and paid successfully']);
+        return response()->json(['message' => __('messages.order_accepted_paid_successfully')]);
     }
 
     public function rejectOrder($id)
@@ -58,10 +59,11 @@ class OrderController extends Controller
         try {
             $order = $this->orderService->rejectOrder($id);
         } catch (\RuntimeException $e) {
-            return response()->json(['error' => $e->getMessage()], 400);
+            return response()->json([  'message' => __('messages.order_reject_failed'),
+            'error' => $e->getMessage()], 400);
         }
 
-        return response()->json(['message' => 'Order rejected successfully']);
+        return response()->json(['message' => __('messages.order_rejected_successfully')]);
     }
 
 public function indexProviderOrder()
@@ -70,12 +72,14 @@ public function indexProviderOrder()
 
     $orders = $this->orderService->listProviderOrders(Auth::id(), $status);
 
-    return response()->json(['orders' => $orders]);
+    return response()->json(['message' => __('messages.provider_orders_listed'),
+    'orders' => $orders]);
 }
 
     public function indexOwnerOrder()
     {
         $orders = $this->orderService->listOwnerOrders(Auth::id());
-        return response()->json(['orders' => $orders]);
+        return response()->json([  'message' => __('messages.owner_orders_listed'),
+        'orders' => $orders]);
     }
 }

@@ -57,12 +57,15 @@ class EventService
 
         $event->delete();
     }
-
-    public function getOwnerEvents()
-    {
-        $user = Auth::user();
-        return $user->events;
-    }
+public function listOwnerEvents()
+{
+    $user = Auth::user();
+  
+    return Event::with('category')
+        ->where('owner_id', $user->id)
+        ->orderBy('start_datetime', 'desc')
+        ->get();
+}
     public function getEventsByCategory($categoryId)
 {
     return Event::with(['owner', 'category'])

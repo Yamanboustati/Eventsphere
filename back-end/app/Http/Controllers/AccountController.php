@@ -19,14 +19,14 @@ class AccountController extends Controller
         try {
 
             $order = $this->accountService->sendOrder($request);
-            return response()->json([
-                'message' => 'Order sent successfully, we will contact with you.',
-                'data' => $order
-            ]);
+           return response()->json([
+             'message' => __('messages.order_sent_successfully'),
+             'data' => $order
+             ]);
         } catch (\Exception $e) {
             return response()->json([
-                'error' => 'Error sending order: ' . $e->getMessage()
-            ], 500);
+               'error' => __('messages.error_sending_order', ['error' => $e->getMessage()])
+                ], 500);
         }
     }
 
@@ -36,12 +36,12 @@ class AccountController extends Controller
 
             $order = $this->accountService->acceptOrder($order);
             return response()->json([
-                'message' => 'Order accepted successfully.',
+              'message' => __('messages.order_accepted_successfully'),
                 'data' => $order
             ]);
         } catch (\Exception $e) {
             return response()->json([
-                'error' => 'Error : ' . $e->getMessage()
+              'error' => __('messages.error_accepting_order', ['error' => $e->getMessage()])
             ], 500);
         }
     }
@@ -52,12 +52,12 @@ class AccountController extends Controller
 
             $order = $this->accountService->rejectOrder($order);
             return response()->json([
-                'message' => 'Order rejected successfully.',
+               'message' => __('messages.order_rejected_successfully'),
                 'data' => $order
             ]);
         } catch (\Exception $e) {
             return response()->json([
-                'error' => 'Error : ' . $e->getMessage()
+             'error' => __('messages.error_rejecting_order', ['error' => $e->getMessage()])
             ], 500);
         }
     }
@@ -68,12 +68,12 @@ class AccountController extends Controller
 
             $orders = $this->accountService->getOrders();
             return response()->json([
-                'message' => 'Success.',
+               'message' => __('messages.orders_retrieved_successfully'),
                 'data' => $orders
             ]);
         } catch (\Exception $e) {
             return response()->json([
-                'error' => 'Error : ' . $e->getMessage()
+               'error' => __('messages.error_retrieving_orders', ['error' => $e->getMessage()])
             ], 500);
         }
     }

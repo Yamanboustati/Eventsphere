@@ -22,13 +22,13 @@ class BookingController extends Controller
             $booking = $this->bookingService->createBooking($request->validated());
 
             return response()->json([
-                'message' => 'Booking created and payment successful',
+                  'message' => __('messages.booking_created_successfully'),
                 'booking' => $booking,
                 'qr_code_url' => ('storage/qrcodes/' . $booking->qr_code),
             ], 201);
         } catch (\Exception $e) {
             return response()->json([
-                'error' => 'Booking creation failed',
+                 'error' => __('messages.booking_creation_failed'),
                 'details' => $e->getMessage()
             ], 500);
         }
@@ -40,12 +40,12 @@ class BookingController extends Controller
             $booking = $this->bookingService->updateBooking($id, $request->validated());
 
             return response()->json([
-                'message' => 'Booking updated and payment adjusted successfully',
+                 'message' => __('messages.booking_updated_successfully'),
                 'booking' => $booking,
             ]);
         } catch (\Exception $e) {
             return response()->json([
-                'error' => 'Booking update failed',
+                'error' => __('messages.booking_update_failed'),
                 'details' => $e->getMessage()
             ], 500);
         }
@@ -56,10 +56,10 @@ class BookingController extends Controller
         try {
             $this->bookingService->deleteBooking($id);
 
-            return response()->json(['message' => 'Booking refunded and deleted successfully']);
+            return response()->json([  'message' => __('messages.booking_deleted_successfully')]);
         } catch (\Exception $e) {
             return response()->json([
-                'error' => 'Refund or deletion failed',
+                'error' => __('messages.booking_deletion_failed'),
                 'details' => $e->getMessage()
             ], 500);
         }
@@ -68,10 +68,12 @@ class BookingController extends Controller
     {
         try{
             $bookings=$this->bookingService->getBookingForOwner();
-             return response()->json(['bookings' => $bookings]);
+             return response()->json([
+                  'message' => __('messages.owner_bookings_retrieved'),
+                'bookings' => $bookings]);
         }catch (\Exception $e) {
         return response()->json([
-            'error' => 'Could not retrieve owner bookings',
+               'error' => __('messages.error_retrieving_owner_bookings'),
             'details' => $e->getMessage()
         ], 500);
     }
@@ -80,10 +82,12 @@ class BookingController extends Controller
     public function userIndex(){
         try{
             $bookings=$this->bookingService->getBookingForUser();
-            return response()->json(['bookings'=>$bookings]);
+            return response()->json([
+                  'message' => __('messages.user_bookings_retrieved'),
+                'bookings'=>$bookings]);
         }catch (\Exception $e) {
         return response()->json([
-            'error' => 'Could not retrieve user bookings',
+           'error' => __('messages.error_retrieving_user_bookings'),
             'details' => $e->getMessage()
         ], 500);
     }
@@ -91,10 +95,12 @@ class BookingController extends Controller
     }
     public function show ($id){
        try{ $booking=$this->bookingService->getBookingById($id);
-        return response()->json(['booking'=>$booking]);
+        return response()->json([
+             'message' => __('messages.booking_retrieved_successfully'),
+            'booking'=>$booking]);
     } catch (\Exception $e) {
         return response()->json([
-            'error' => 'Could not retrieve booking',
+             'error' => __('messages.error_retrieving_booking'),
             'details' => $e->getMessage()
         ], 404);
     }
