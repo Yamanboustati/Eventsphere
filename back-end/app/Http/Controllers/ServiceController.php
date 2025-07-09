@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreServiceRequest;
 use App\Http\Requests\UpdateServiceRequest;
 use App\Models\Service;
@@ -20,22 +21,28 @@ class ServiceController extends Controller
     public function index()
     {
         $services = $this->serviceService->getAllServices();
-        return response()->json( ['message' => __('messages.services_listed_successfully'),
-            'services' => $services]);
+        return response()->json([
+            'message' => __('messages.services_listed_successfully'),
+            'services' => $services
+        ]);
     }
 
     public function indexByCategory($categoryId)
     {
         $services = $this->serviceService->getServicesByCategory($categoryId);
-        return response()->json(['message' => __('messages.services_listed_successfully'),
-            'services' => $services]);
+        return response()->json([
+            'message' => __('messages.services_listed_successfully'),
+            'services' => $services
+        ]);
     }
 
     public function show($id)
     {
         $service = $this->serviceService->getServiceById($id);
-        return response()->json( [ 'message' => __('messages.service_details'),
-            'service' => $service]);
+        return response()->json([
+            'message' => __('messages.service_details'),
+            'service' => $service
+        ]);
     }
 
     public function store(StoreServiceRequest $request)
@@ -81,7 +88,9 @@ class ServiceController extends Controller
 
         $this->serviceService->deleteService($service);
 
-        return response()->json([   'message' => __('messages.service_deleted_successfully'),]);
+        return response()->json([
+            'message' => __('messages.service_deleted_successfully')
+        ]);
     }
 
     public function showProviderServices()
@@ -89,7 +98,7 @@ class ServiceController extends Controller
         $user = Auth::user();
         $services = $this->serviceService->getProviderServices($user->id);
 
-           return response()->json([
+        return response()->json([
             'message' => __('messages.provider_services_listed'),
             'services' => $services,
         ]);

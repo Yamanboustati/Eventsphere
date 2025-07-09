@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\AccountPromotionOrder;
+use App\Http\Controllers\AdController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
@@ -23,7 +23,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Pest\Bootstrappers\BootKernelDump;
 use PHPUnit\Architecture\Services\ServiceContainer;
+
 Route::middleware(Localization::class)->group(function () {
+
+
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -34,15 +37,19 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 });
 Route::middleware(['auth:sanctum', Localization::class])->group(function () {
 
-    // Routes For Users
-    Route::middleware('role:user')->group(function () {
+
+
+Route::middleware('auth:sanctum')->group(function () {
+  
+
         Route::post('/logout', [AuthController::class, 'logout']);
-
+        // show user profile
         Route::get('/users/show', [UserController::class, 'showProfile']);
+        // update user profile
         Route::post('/users/update', [UserController::class, 'updateProfile']);
+        // delete user profile
         Route::delete('/users/delete', [UserController::class, 'deleteAccount']);
-
-        // send acount promotion order
+        // send account promotion order
         Route::post('/account/promotion', [AccountController::class, 'sendAccountPromotionOrder']);
          
          Route::apiResource('services', ServiceController::class)->except(['update']);
@@ -53,31 +60,32 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
 Route::get('/events/category/{categoryId}', [EventController::class, 'indexByCategory']);
 
 
-    Route::apiResource('services.products', ProductController::class)->except(['update']);
+        Route::apiResource('services.products', ProductController::class)->except(['update']);
 
-    Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])
-        ->name('products.update');
-     Route::get('/myservices',[ServiceController::class,'showProviderServices']);
-Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexByCategory']);
-
-
-
-    Route::post('/orders', [OrderController::class, 'store']);
-    Route::post('/orders/{id}', [OrderController::class, 'update']);
-    Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
-    Route::post('/orders/{id}/accept', [OrderController::class, 'acceptOrder']);
-    Route::post('/orders/{id}/reject', [OrderController::class, 'rejectOrder']);
-    Route::get('/orders/provider', [OrderController::class, 'indexProviderOrder']);
-    Route::get('/orders/owner', [OrderController::class, 'indexOwnerOrder']);
+        Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])
+            ->name('products.update');
+        Route::get('/myservices', [ServiceController::class, 'showProviderServices']);
+        Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexByCategory']);
 
 
 
-    Route::get('events/{eventId}/tickets', [TicketController::class, 'indexForUser']);
-    Route::get('events/{eventId}/tickets/owner', [TicketController::class, 'indexForOwner']);
-    Route::post('events/{eventId}/tickets', [TicketController::class, 'store']);
-    Route::post('tickets/{id}', [TicketController::class, 'update']);
-    Route::get('tickets/{id}', [TicketController::class, 'show']);
-    Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
+        Route::post('/orders', [OrderController::class, 'store']);
+        Route::post('/orders/{id}', [OrderController::class, 'update']);
+        Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
+        Route::post('/orders/{id}/accept', [OrderController::class, 'acceptOrder']);
+        Route::post('/orders/{id}/reject', [OrderController::class, 'rejectOrder']);
+        Route::get('/orders/provider', [OrderController::class, 'indexProviderOrder']);
+        Route::get('/orders/owner', [OrderController::class, 'indexOwnerOrder']);
+
+
+
+        Route::get('events/{eventId}/tickets', [TicketController::class, 'indexForUser']);
+        Route::get('events/{eventId}/tickets/owner', [TicketController::class, 'indexForOwner']);
+        Route::post('events/{eventId}/tickets', [TicketController::class, 'store']);
+        Route::post('tickets/{id}', [TicketController::class, 'update']);
+        Route::get('tickets/{id}', [TicketController::class, 'show']);
+        Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
+
 
 
 
@@ -88,6 +96,7 @@ Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexB
     Route::get('/bookings/owner',[BookingController::class,'ownerIndex']);
     Route::get('/bookings/user',[BookingController::class,'userIndex']);
    Route::get('/booking/{id}', [BookingController::class, 'show']);
+
 
 
 
@@ -120,11 +129,12 @@ Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexB
     Route::post('/check-in',[CheckInController::class,'checkIn']);
     Route::get('/check-ins/{eventid}',[CheckInController::class,'index']);
     });
- 
+
 
 
     // Routes For Admins
     Route::middleware('role:admin')->group(function () {
+        // get all users
         Route::get('/users', [UserController::class, 'index']);
         // accept promotion order
         Route::post('/account/promotion-accept/{order}', [AccountController::class, 'acceptAccountPromotionOrder']);
@@ -132,9 +142,8 @@ Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexB
         Route::post('/account/promotion-reject/{order}', [AccountController::class, 'rejectAccountPromotionOrder']);
         // get all account promotion orders
         Route::get('/account/promotions', [AccountController::class, 'getAccountPromotionOrders']);
-     Route::apiResource('categories', CategoryController::class)->except(['update']);
-Route::post('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
-
+        Route::apiResource('categories', CategoryController::class)->except(['update']);
+        Route::post('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
     });
 
     // Public Routes
