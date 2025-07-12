@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class Event extends Model
@@ -44,5 +45,14 @@ class Event extends Model
     public function invitations(){
         return $this->hasMany(Invitation::class);
     }
-    
+   public function getStartDatetimeAttribute($value)
+{
+    return $value ? Carbon::parse($value)->format('Y-m-d H:i') : null;
+}
+
+public function getEndDatetimeAttribute($value)
+{
+    return $value ? Carbon::parse($value)->format('Y-m-d H:i') : null;
+}
+
 }

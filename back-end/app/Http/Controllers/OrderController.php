@@ -69,16 +69,17 @@ class OrderController extends Controller
 public function indexProviderOrder()
 {
     $status = request()->query('status'); 
+      $serviceId = request()->query('service_id');
 
-    $orders = $this->orderService->listProviderOrders(Auth::id(), $status);
+    $orders = $this->orderService->listProviderOrders(Auth::id(), $serviceId,$status);
 
     return response()->json(['message' => __('messages.provider_orders_listed'),
     'orders' => $orders]);
 }
 
     public function indexOwnerOrder()
-    {
-        $orders = $this->orderService->listOwnerOrders(Auth::id());
+    {    $status = request()->query('status'); 
+        $orders = $this->orderService->listOwnerOrders(Auth::id(),$status);
         return response()->json([  'message' => __('messages.owner_orders_listed'),
         'orders' => $orders]);
     }

@@ -61,7 +61,7 @@ public function listOwnerEvents()
 {
     $user = Auth::user();
   
-    return Event::with('category')
+    return Event::with('owner','category')
         ->where('owner_id', $user->id)
         ->orderBy('start_datetime', 'desc')
         ->get();
