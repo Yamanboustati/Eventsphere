@@ -133,10 +133,13 @@ $order->products()->create([
         return $order;
     }
 
- public function listProviderOrders(int $providerId, ?string $status = null)
+ public function listProviderOrders(int $providerId,int $serviceId ,?string $status = null)
 {
-    $query = Order::with(['service', 'owner', 'products.product'])
-        ->whereHas('service', fn($q) => $q->where('provider_id', $providerId));
+   $query = Order::with(['service', 'owner', 'products.product'])
+    ->whereHas('service', function ($q) use ($providerId, $serviceId) {
+        $q->where('provider_id', $providerId)
+          ->where('id', $serviceId); 
+    });
 
     if ($status) {
         $query->where('status', $status);
@@ -145,11 +148,14 @@ $order->products()->create([
     return $query->get();
 }
 
-
-    public function listOwnerOrders(int $ownerId)
+    public function listOwnerOrders(int $ownerId,?string $status=null)
     {
-        return Order::with(['service', 'products', 'eventService.event'])
-            ->where('owner_id', $ownerId)
-            ->get();
+       $query= Order::with(['service', 'products.product', 'owner'])
+            ->where('owner_id', $ownerId);
+            if ($status) {
+        $query->where('status', $status);
+    }
+
+    return $query->get();
     }
 }
