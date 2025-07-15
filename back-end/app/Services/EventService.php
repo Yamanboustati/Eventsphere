@@ -73,5 +73,46 @@ public function listOwnerEvents()
         ->latest()
         ->get();
 }
+public function search($query)
+    {
+        return Event::with(['owner', 'category'])
+            ->where(function ($q) use ($query) {
+                $q->where('title', 'LIKE', "%{$query}%")
+                  ->orWhere('description', 'LIKE', "%{$query}%"); 
+            })
+            ->latest()
+            ->get();
+    }
+ public function filterEvent($latitude = null, $longitude = null, $radius = 10, $filters = [])
+{
+    $query = Event::query();
+
+    
+    if ($latitude && $longitude) {
+        $query->whereRaw("
+            (6371 * acos(
+                cos(radians(?)) * cos(radians(latitude)) *
+                cos(radians(longitude) - radians(?)) +
+                sin(radians(?)) * sin(radians(latitude))
+            )) < ?
+        ", [$latitude, $longitude, $latitude, $radius]);
+    }
+
+    if (!empty($filters['category_id'])) {
+        $query->where('category_id', $filters['category_id']);
+    }
+    if (!empty($filters['type'])) {
+        $query->where('type', $filters['type']);
+    }
+    if (!empty($filters['start_date'])) {
+        $query->where('start_date', '>=', $filters['start_date']);
+    }
+    if (!empty($filters['end_date'])) {
+        $query->where('end_date', '<=', $filters['end_date']);
+    }
+
+    return $query->get();
+}
+
 
 }

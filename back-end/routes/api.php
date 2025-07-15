@@ -38,89 +38,86 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
     Route::middleware('role:user')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
 
+        // User profile routes
         Route::get('/users/show', [UserController::class, 'showProfile']);
         Route::post('/users/update', [UserController::class, 'updateProfile']);
         Route::delete('/users/delete', [UserController::class, 'deleteAccount']);
 
-        // send acount promotion order
+        // Account promotion
         Route::post('/account/promotion', [AccountController::class, 'sendAccountPromotionOrder']);
-         
-         Route::apiResource('services', ServiceController::class)->except(['update']);
-    Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
- Route::get('/events/owner',[EventController::class,'listOwnerEvents']);
-      Route::apiResource('events', EventController::class)->except(['update']);
-    Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
-Route::get('/events/category/{categoryId}', [EventController::class, 'indexByCategory']);
 
+        
 
-    Route::apiResource('services.products', ProductController::class)->except(['update']);
+    
+        Route::get('events/search', [EventController::class, 'searchEvent']);
+        Route::get('events/filter', [EventController::class, 'filter']);
+        Route::get('events/category/{categoryId}', [EventController::class, 'indexByCategory']);
+        Route::get('/events/owner', [EventController::class, 'listOwnerEvents']);
 
-    Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])
-        ->name('products.update');
-     Route::get('/myservices',[ServiceController::class,'showProviderServices']);
-Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexByCategory']);
+   
+        Route::apiResource('events', EventController::class)->except(['update']);
+        Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
 
+        // Tickets related to events
+        Route::get('events/{eventId}/tickets', [TicketController::class, 'indexForUser']);
+        Route::get('events/{eventId}/tickets/owner', [TicketController::class, 'indexForOwner']);
+        Route::post('events/{eventId}/tickets', [TicketController::class, 'store']);
 
+        // Tickets routes
+        Route::post('tickets/{id}', [TicketController::class, 'update']);
+        Route::get('tickets/{id}', [TicketController::class, 'show']);
+        Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
 
-    Route::post('/orders', [OrderController::class, 'store']);
-    Route::post('/orders/{id}', [OrderController::class, 'update']);
-    Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
-    Route::post('/orders/{id}/accept', [OrderController::class, 'acceptOrder']);
-    Route::post('/orders/{id}/reject', [OrderController::class, 'rejectOrder']);
-    Route::get('/orders/provider', [OrderController::class, 'indexProviderOrder']);
-    Route::get('/orders/owner', [OrderController::class, 'indexOwnerOrder']);
+        // --- Services & products ---
+        Route::apiResource('services', ServiceController::class)->except(['update']);
+        Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
+        Route::apiResource('services.products', ProductController::class)->except(['update']);
+        Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])->name('products.update');
+        Route::get('/myservices', [ServiceController::class, 'showProviderServices']);
+        Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexByCategory']);
 
+        // --- Orders ---
+        Route::post('/orders', [OrderController::class, 'store']);
+        Route::post('/orders/{id}', [OrderController::class, 'update']);
+        Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
+        Route::post('/orders/{id}/accept', [OrderController::class, 'acceptOrder']);
+        Route::post('/orders/{id}/reject', [OrderController::class, 'rejectOrder']);
+        Route::get('/orders/provider', [OrderController::class, 'indexProviderOrder']);
+        Route::get('/orders/owner', [OrderController::class, 'indexOwnerOrder']);
 
+        // --- Bookings ---
+        Route::post('/bookings', [BookingController::class, 'store']);
+        Route::post('/bookings/{id}', [BookingController::class, 'update']);
+        Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
+        Route::get('/bookings/owner', [BookingController::class, 'ownerIndex']);
+        Route::get('/bookings/user', [BookingController::class, 'userIndex']);
+        Route::get('/booking/{id}', [BookingController::class, 'show']);
 
-    Route::get('events/{eventId}/tickets', [TicketController::class, 'indexForUser']);
-    Route::get('events/{eventId}/tickets/owner', [TicketController::class, 'indexForOwner']);
-    Route::post('events/{eventId}/tickets', [TicketController::class, 'store']);
-    Route::post('tickets/{id}', [TicketController::class, 'update']);
-    Route::get('tickets/{id}', [TicketController::class, 'show']);
-    Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
+        // --- Categories ---
+        Route::get('categories/services', [CategoryController::class, 'indexServicesCategorties']);
+        Route::get('categories/events', [CategoryController::class, 'indexEventsCategorties']);
 
+        // --- Friendship ---
+        Route::get('/friends', [FriendshipController::class, 'index']);
+        Route::post('/friend-request', [FriendshipController::class, 'sendRequest']);
+        Route::post('friend-request/accept/{fromuserid}', [FriendshipController::class, 'acceptRequest']);
+        Route::post('friend-request/reject/{fromuserid}', [FriendshipController::class, 'rejectRequest']);
+        Route::get('/search-user', [FriendshipController::class, 'searchUser']);
 
+        // --- Invitations ---
+        Route::post('/invitations/send', [InvitationController::class, 'send']);
+        Route::post('/invitations/{invitation}/accept', [InvitationController::class, 'accept']);
+        Route::post('/invitations/{invitation}/reject', [InvitationController::class, 'reject']);
+        Route::post('/invitations/{invitation}', [InvitationController::class, 'update']);
+        Route::delete('/invitations/{invitation}', [InvitationController::class, 'destroy']);
+        Route::get('/invitations/sent', [InvitationController::class, 'indexEventInvitations']);
+        Route::get('/invitations/received', [InvitationController::class, 'indexMyInvitations']);
+        Route::get('/invitations/{invitation}', [InvitationController::class, 'show']);
 
-
-    Route::post('/bookings', [BookingController::class, 'store']);
-    Route::post('/bookings/{id}', [BookingController::class, 'update']);
-    Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
-    Route::get('/bookings/owner',[BookingController::class,'ownerIndex']);
-    Route::get('/bookings/user',[BookingController::class,'userIndex']);
-   Route::get('/booking/{id}', [BookingController::class, 'show']);
-
-
-
-
-    Route::get('categories/services',[CategoryController::class,'indexServicesCategorties']);
-     Route::get('categories/events',[CategoryController::class,'indexEventsCategorties']);
-
-
-
-
-     Route::get('/friends',[FriendshipController::class,'index']);
-     Route::post('/friend-request',[FriendshipController::class,'sendRequest']);
-     Route::post('friend-request/accept/{fromuserid}',[FriendshipController::class,'acceptRequest']);
-     Route::post('friend-request/reject/{fromuserid}',[FriendshipController::class,'rejectRequest']);
-     Route::get('/search-user',[FriendshipController::class,'searchUser']);
-
-
-     
-   Route::post('/invitations/send', [InvitationController::class, 'send']);
-    Route::post('/invitations/{invitation}/accept', [InvitationController::class, 'accept']);
-    Route::post('/invitations/{invitation}/reject', [InvitationController::class, 'reject']);
-    Route::post('/invitations/{invitation}', [InvitationController::class, 'update']);
-    Route::delete('/invitations/{invitation}', [InvitationController::class, 'destroy']);
-    Route::get('/invitations/sent', [InvitationController::class, 'indexEventInvitations']);
-    Route::get('/invitations/received', [InvitationController::class, 'indexMyInvitations']);
-    Route::get('/invitations/{invitation}', [InvitationController::class, 'show']);
-
-
-
-    Route::post('/check-in',[CheckInController::class,'checkIn']);
-    Route::get('/check-ins/{eventid}',[CheckInController::class,'index']);
+        // --- Check-ins ---
+        Route::post('/check-in', [CheckInController::class, 'checkIn']);
+        Route::get('/check-ins/{eventid}', [CheckInController::class, 'index']);
     });
- 
 
 
     // Routes For Admins
