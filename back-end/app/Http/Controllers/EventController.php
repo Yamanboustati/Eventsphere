@@ -6,6 +6,7 @@ use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
 use App\Services\EventService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
@@ -159,4 +160,69 @@ class EventController extends Controller
             ], 400);
         }
     }
+  public function searchEvent(Request $request)
+{
+    
+    $request->validate([
+        'query' => 'required|string|min:2',
+    ]);
+
+    $query = $request->input('query');
+
+
+    $events = $this->eventService->search($query);
+
+    return response()->json([
+        'data' => $events,
+    ]);
+}
+public function filter(Request $request)
+{
+    try {
+        $filters = $request->only([
+            'category_id',
+            'status',
+            'start_date',
+            'end_date',
+            'type'
+        ]);
+
+        $useLocation = $request->boolean('use_location', false); 
+        $radius = $request->input('radius', 10); 
+
+        $latitude = null;
+        $longitude = null;
+
+        if ($useLocation) {
+            $user = Auth::user();
+            if ($user->latitude && $user->longitude) {
+                $latitude = $user->latitude;
+                $longitude = $user->longitude;
+            }
+        }
+
+        $events = $this->eventService->filterEvent(
+            $latitude,
+            $longitude,
+            $radius,
+            $filters
+        );
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Events retrieved successfully.',
+            'data' => $events,
+       
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Failed to retrieve events.',
+            'error' => $e->getMessage(),
+        ], 500);
+    }
+}
+
+
+
 }
