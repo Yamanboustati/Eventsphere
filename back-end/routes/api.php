@@ -103,6 +103,7 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         Route::post('friend-request/accept/{fromuserid}', [FriendshipController::class, 'acceptRequest']);
         Route::post('friend-request/reject/{fromuserid}', [FriendshipController::class, 'rejectRequest']);
         Route::get('/search-user', [FriendshipController::class, 'searchUser']);
+        Route::get('/friend-requests/pending', [FriendshipController::class, 'listPendingRequests']);
 
         // --- Invitations ---
         Route::post('/invitations/send', [InvitationController::class, 'send']);
@@ -136,4 +137,5 @@ Route::post('categories/{id}', [CategoryController::class, 'update'])->name('cat
 
     // Public Routes
     Route::get('/getwallet', [WalletController::class, 'showWallet']);
+    Route::post('/pointsconvert',[WalletController::class,'convertPoints']);
 });

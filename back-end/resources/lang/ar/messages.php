@@ -87,7 +87,8 @@ return [
 
     'friend_request_rejected' => 'تم رفض طلب الصداقة بنجاح.',
     'friend_request_reject_failed' => 'فشل في رفض طلب الصداقة.',
-
+     'pending_requests_success' => 'تم جلب طلبات الصداقة المعلقة بنجاح.',
+    'pending_requests_failed' => 'فشل في جلب طلبات الصداقة المعلقة.',
     'user_search_success' => 'تم البحث عن المستخدمين بنجاح.',
     'user_search_failed' => 'فشل في البحث عن المستخدمين.',
     //invitation controller 

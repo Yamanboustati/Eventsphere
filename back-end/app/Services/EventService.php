@@ -10,7 +10,10 @@ class EventService
 {
     public function getAllEvents()
     {
-        return Event::with(['owner', 'category'])->latest()->get();
+        return Event::with(['owner', 'category'])
+        ->where('type','public')
+        ->latest()
+        ->get();
     }
 
     public function getEventById($id)
@@ -70,12 +73,14 @@ public function listOwnerEvents()
 {
     return Event::with(['owner', 'category'])
         ->where('category_id', $categoryId)
+        ->where('type','public')
         ->latest()
         ->get();
 }
 public function search($query)
     {
         return Event::with(['owner', 'category'])
+        ->where('type','public')
             ->where(function ($q) use ($query) {
                 $q->where('title', 'LIKE', "%{$query}%")
                   ->orWhere('description', 'LIKE', "%{$query}%"); 
@@ -85,8 +90,8 @@ public function search($query)
     }
  public function filterEvent($latitude = null, $longitude = null, $radius = 10, $filters = [])
 {
-    $query = Event::query();
-
+  
+ $query = Event::where('type', 'public');
     
     if ($latitude && $longitude) {
         $query->whereRaw("
@@ -101,9 +106,7 @@ public function search($query)
     if (!empty($filters['category_id'])) {
         $query->where('category_id', $filters['category_id']);
     }
-    if (!empty($filters['type'])) {
-        $query->where('type', $filters['type']);
-    }
+  
     if (!empty($filters['start_date'])) {
         $query->where('start_date', '>=', $filters['start_date']);
     }
@@ -111,7 +114,8 @@ public function search($query)
         $query->where('end_date', '<=', $filters['end_date']);
     }
 
-    return $query->get();
+    return $query->with(['owner', 'category'])->latest()->get();
+
 }
 
 

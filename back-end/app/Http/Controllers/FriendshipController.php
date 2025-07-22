@@ -80,4 +80,23 @@ class FriendshipController extends Controller
         'error' => $e->getMessage()], 500);
     }
     }
+    public function listPendingRequests()
+{
+    $userId = Auth::id();
+
+    try {
+        $requests = $this->friendshipService->listPendingRequests($userId);
+
+        return response()->json([
+            'message' => __('messages.pending_requests_success'),
+            'requests' => $requests,
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'message' => __('messages.pending_requests_failed'),
+            'error' => $e->getMessage(),
+        ], 400);
+    }
+}
+    
 }
