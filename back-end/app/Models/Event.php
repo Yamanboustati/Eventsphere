@@ -48,5 +48,8 @@ public function getEndDatetimeAttribute($value)
 {
     return $value ? Carbon::parse($value)->format('Y-m-d H:i') : null;
 }
-
+public function favorites()
+{
+    return $this->morphMany(Favorite::class, 'favoritable');
+}
 }

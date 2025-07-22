@@ -7,6 +7,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckInController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\FriendshipController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrderController;
@@ -118,6 +119,12 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         // --- Check-ins ---
         Route::post('/check-in', [CheckInController::class, 'checkIn']);
         Route::get('/check-ins/{eventid}', [CheckInController::class, 'index']);
+
+
+        //favorite
+          Route::get('/favorites', [FavoriteController::class, 'index']);
+          Route::post('/favorites/add', [FavoriteController::class, 'add']);
+          Route::delete('/favorites/remove', [FavoriteController::class, 'remove']);
     });
 
 

@@ -32,4 +32,8 @@ class Service extends Model
  public function products(){
     return $this->hasMany(Product::class,'service_id');
  }
+ public function favorites()
+{
+    return $this->morphMany(Favorite::class, 'favoritable');
+}
 }
