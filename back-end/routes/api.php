@@ -12,6 +12,7 @@ use App\Http\Controllers\FriendshipController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
@@ -125,6 +126,14 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
           Route::get('/favorites', [FavoriteController::class, 'index']);
           Route::post('/favorites/add', [FavoriteController::class, 'add']);
           Route::delete('/favorites/remove', [FavoriteController::class, 'remove']);
+          
+
+
+          //review(Rate&Comment)
+         Route::post('/review', [ReviewController::class, 'store']);//use to create or edit rating or comment
+         Route::delete('/review/delete', [ReviewController::class, 'delete']);//use to rating or comment
+         Route::get('/reviews/comments', [ReviewController::class, 'index']);
+
     });
 
 
