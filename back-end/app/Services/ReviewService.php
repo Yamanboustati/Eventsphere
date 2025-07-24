@@ -102,5 +102,74 @@ public function saveReview(string $type, int $id, int $userId, array $data)
        }
     } return false;
 }
+public function canUserReply(string $type, int $id, int $userId): bool
+{
+    if ($type === 'service') {
+        $service = Service::findOrFail($id);
+        return $service->provider_id === $userId;
+    }
+
+    if ($type === 'event') {
+        $event = Event::findOrFail($id);
+        return $event->owner_id === $userId;
+    }
+
+    return false;
+}
+
+public function addReply(string $type, int $id, int $reviewId, int $userId, string $comment)
+{
+    if (!$this->canUserReply($type, $id, $userId)) {
+        throw new \Exception("User is not authorized to reply on this {$type}.");
+    }
+
+    $model = $this->getmodel($type, $id);
+
+   
+    $parentReview = $model->reviews()->where('id', $reviewId)->firstOrFail();
+
+    $reply = new Review([
+        'user_id' => $userId,
+        'comment' => $comment,
+        'rating' => null, 
+        'parent_id' => $parentReview->id,
+         'reviewable_type' => $parentReview->reviewable_type,
+    'reviewable_id' => $parentReview->reviewable_id,
+    ]);
+
+     $model->reviews()->save($reply);
+
+    return $reply;
+} 
+public function getReplies(int $reviewId)
+{
+    $review = Review::with('replies.user')->findOrFail($reviewId);
+
+    return $review->replies()->whereNotNull('comment')->latest()->get();
+}
+public function editReply(int $replyId, int $userId, string $newComment)
+{
+    $reply = Review::where('id', $replyId)
+                   ->where('user_id', $userId)
+                   ->whereNotNull('parent_id') 
+                   ->firstOrFail();
+
+    $reply->comment = $newComment;
+    $reply->save();
+
+    return $reply;
+}
+public function deleteReply(int $replyId, int $userId)
+{
+    $reply = Review::where('id', $replyId)
+                   ->where('user_id', $userId)
+                   ->whereNotNull('parent_id')  
+                   ->firstOrFail();
+
+    $reply->delete();
+
+    return true;
+}
+
   
 }

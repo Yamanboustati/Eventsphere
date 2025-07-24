@@ -77,5 +77,68 @@ public function index(Request $request)
 
     return response()->json(['comments' => $comments]);
 }
+public function reply(Request $request)
+{
+    $validated = $request->validate([
+        'reviewable_type' => 'required|string|in:service,event',
+        'reviewable_id' => 'required|integer',
+        'review_id' => 'required|integer',
+        'comment' => 'required|string|max:1000',
+    ]);
 
+    try {
+        $reply = $this->reviewService->addReply(
+            $validated['reviewable_type'],
+            $validated['reviewable_id'],
+            $validated['review_id'],
+            $request->user()->id,
+            $validated['comment']
+        );
+    } catch (\Exception $e) {
+        return response()->json(['message' => $e->getMessage()], 403);
+    }
+
+    return response()->json(['message' => 'Reply added successfully.', 'reply' => $reply]);
+}
+public function replies($reviewId)
+{
+    try {
+        $replies = $this->reviewService->getReplies($reviewId);
+        return response()->json(['replies' => $replies]);
+    } catch (\Exception $e) {
+        return response()->json(['message' => $e->getMessage()], 404);
+    }
+}
+  
+    public function editReply(Request $request, int $replyId)
+    {
+        $request->validate([
+            'comment' => 'required|string|max:1000',
+        ]);
+
+        $userId = $request->user()->id; 
+
+        try {
+            $reply = $this->reviewService->editReply($replyId, $userId, $request->input('comment'));
+            return response()->json(['message' => 'Reply updated successfully.', 'reply' => $reply]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['message' => 'Reply not found or you are not authorized.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Failed to update reply.'], 500);
+        }
+    }
+
+  
+    public function deleteReply(Request $request, int $replyId)
+    {
+        $userId = $request->user()->id;
+        try {
+            $this->reviewService->deleteReply($replyId, $userId);
+            return response()->json(['message' => 'Reply deleted successfully.']);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['message' => 'Reply not found or you are not authorized.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Failed to delete reply.'], 500);
+        }
+    }
 }

@@ -133,7 +133,10 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
          Route::post('/review', [ReviewController::class, 'store']);//use to create or edit rating or comment
          Route::delete('/review/delete', [ReviewController::class, 'delete']);//use to rating or comment
          Route::get('/reviews/comments', [ReviewController::class, 'index']);
-
+          Route::post('/review/reply', [ReviewController::class, 'reply']);
+          Route::get('/reviews/{reviewId}/replies', [ReviewController::class, 'replies']);
+          Route::post('/replies/{replyId}', [ReviewController::class, 'editReply']);
+         Route::delete('/replies/{replyId}', [ReviewController::class, 'deleteReply']);
     });
 
 
