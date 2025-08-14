@@ -7,10 +7,12 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckInController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\FriendshipController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
@@ -104,6 +106,7 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         Route::post('friend-request/accept/{fromuserid}', [FriendshipController::class, 'acceptRequest']);
         Route::post('friend-request/reject/{fromuserid}', [FriendshipController::class, 'rejectRequest']);
         Route::get('/search-user', [FriendshipController::class, 'searchUser']);
+        Route::get('/friend-requests/pending', [FriendshipController::class, 'listPendingRequests']);
 
         // --- Invitations ---
         Route::post('/invitations/send', [InvitationController::class, 'send']);
@@ -118,6 +121,23 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         // --- Check-ins ---
         Route::post('/check-in', [CheckInController::class, 'checkIn']);
         Route::get('/check-ins/{eventid}', [CheckInController::class, 'index']);
+
+
+        //favorite
+          Route::get('/favorites', [FavoriteController::class, 'index']);
+          Route::post('/favorites/add', [FavoriteController::class, 'add']);
+          Route::delete('/favorites/remove', [FavoriteController::class, 'remove']);
+          
+
+
+          //review(Rate&Comment)
+         Route::post('/review', [ReviewController::class, 'store']);//use to create or edit rating or comment
+         Route::delete('/review/delete', [ReviewController::class, 'delete']);//use to rating or comment
+         Route::get('/reviews/comments', [ReviewController::class, 'index']);
+          Route::post('/review/reply', [ReviewController::class, 'reply']);
+          Route::get('/reviews/{reviewId}/replies', [ReviewController::class, 'replies']);
+          Route::post('/replies/{replyId}', [ReviewController::class, 'editReply']);
+         Route::delete('/replies/{replyId}', [ReviewController::class, 'deleteReply']);
     });
 
     // Routes For Admins
@@ -136,4 +156,5 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
 
     // Public Routes
     Route::get('/getwallet', [WalletController::class, 'showWallet']);
+    Route::post('/pointsconvert',[WalletController::class,'convertPoints']);
 });

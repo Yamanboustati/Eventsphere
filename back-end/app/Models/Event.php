@@ -27,9 +27,11 @@ class Event extends Model
         'end_datetime' => 'datetime',
         'is_charity' => 'boolean',
     ];
-    public function category()
-    {
-        return $this->belongsTo(Category::class, 'category_id');
+
+      protected $appends = ['average_rating'];
+    public function category (){
+        return $this -> belongsTo(Category::class,'category_id');
+
     }
     public function owner()
     {
@@ -54,5 +56,15 @@ public function getEndDatetimeAttribute($value)
 {
     return $value ? Carbon::parse($value)->format('Y-m-d H:i') : null;
 }
-
+public function favorites()
+{
+    return $this->morphMany(Favorite::class, 'favoritable');
+}
+public function reviews(){
+    return $this->morphMany(Review::class,'reviewable');
+}
+public function getAverageRatingAttribute()
+{
+    return round($this->reviews()->avg('rating'), 2) ?? 0;
+}
 }

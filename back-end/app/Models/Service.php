@@ -21,6 +21,7 @@ class Service extends Model
 
         'is_available' => 'boolean',
     ];
+    protected $appends = ['average_rating'];
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');
@@ -29,12 +30,26 @@ class Service extends Model
     {
         return $this->belongsTo(User::class, 'provider_id');
     }
-    public function products()
-    {
-        return $this->hasMany(Product::class, 'service_id');
-    }
+
     public function ads()
     {
         return $this->morphMany(Ad::class, 'advertisable');
     }
+
+ public function products(){
+    return $this->hasMany(Product::class,'service_id');
+ }
+ public function favorites()
+{
+    return $this->morphMany(Favorite::class, 'favoritable');
+}
+public function reviews(){
+    return $this->morphMany(Review::class,'reviewable');
+}
+public function getAverageRatingAttribute()
+{
+    return round($this->reviews()->avg('rating'), 2) ?? 0;
+}
+
+
 }

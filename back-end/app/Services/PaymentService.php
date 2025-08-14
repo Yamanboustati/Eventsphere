@@ -19,9 +19,10 @@ class PaymentService
         if (!$buyer->wallet || $buyer->wallet->balance < $amount) {
             throw new \RuntimeException('Insufficient wallet balance');
         }
-
-        DB::transaction(function () use ($buyer, $provider, $order, $amount) {
+       $points=floor($amount*0.10);
+        DB::transaction(function () use ($buyer, $provider, $order, $amount,$points) {
             $buyer->wallet->decrement('balance', $amount);
+            $buyer->wallet->increment('loyalty_points',$points);
             $provider->wallet()->firstOrCreate([])->increment('balance', $amount);
 
             Payment::create([
@@ -44,9 +45,10 @@ class PaymentService
         if (!$user->wallet || $user->wallet->balance < $amount) {
             throw new \RuntimeException('Insufficient wallet balance');
         }
-
-        DB::transaction(function () use ($user, $eventOwner, $booking, $amount) {
+       $points=floor($amount*0.10);
+        DB::transaction(function () use ($user, $eventOwner, $booking, $amount,$points) {
             $user->wallet->decrement('balance', $amount);
+            $user->wallet->increment('loyalty_points',$points);
             $eventOwner->wallet()->firstOrCreate([])->increment('balance', $amount);
 
             Payment::create([
@@ -68,14 +70,16 @@ class PaymentService
         $user = $booking->user;
         $eventOwner = $booking->bookingTickets->first()->ticket->event->owner;
         $amount = $booking->bookingTickets->sum(fn($bt) => $bt->ticket->price * $bt->quantity);
-
+        $points=floor($amount*0.10);
         if (!$eventOwner->wallet || $eventOwner->wallet->balance < $amount) {
             throw new \RuntimeException('Event owner has insufficient wallet balance');
         }
-
-        DB::transaction(function () use ($user, $eventOwner, $booking, $amount) {
+        
+        DB::transaction(function () use ($user, $eventOwner, $booking, $amount,$points) {
             $eventOwner->wallet->decrement('balance', $amount);
             $user->wallet->increment('balance', $amount);
+            $deductPoints = min($points, $user->wallet->loyalty_points);
+            $user->wallet->decrement('loyalty_points', $deductPoints);
 
             $booking->update([
                 'payment_status' => 'unpaid',
@@ -88,13 +92,14 @@ class PaymentService
     {
         $user = $booking->user;
         $eventOwner = $booking->bookingTickets->first()->ticket->event->owner;
-
+        $points=floor($amount*0.10);
         if (!$user->wallet || $user->wallet->balance < $amount) {
             throw new \RuntimeException('Insufficient wallet balance');
         }
 
-        DB::transaction(function () use ($user, $eventOwner, $booking, $amount) {
+        DB::transaction(function () use ($user, $eventOwner, $booking, $amount,$points) {
             $user->wallet->decrement('balance', $amount);
+            $user->wallet->increment('loyalty_points',$points);
             $eventOwner->wallet()->firstOrCreate([])->increment('balance', $amount);
 
             Payment::create([
@@ -115,14 +120,16 @@ class PaymentService
     {
         $user = $booking->user;
         $eventOwner = $booking->bookingTickets->first()->ticket->event->owner;
-
+        $points=floor($amount*0.10);
         if (!$eventOwner->wallet || $eventOwner->wallet->balance < $amount) {
             throw new \RuntimeException('Event owner has insufficient wallet balance');
         }
 
-        DB::transaction(function () use ($user, $eventOwner, $booking, $amount) {
+        DB::transaction(function () use ($user, $eventOwner, $booking, $amount,$points) {
             $eventOwner->wallet->decrement('balance', $amount);
             $user->wallet->increment('balance', $amount);
+            $deductPoints = min($points, $user->wallet->loyalty_points);
+            $user->wallet->decrement('loyalty_points', $deductPoints);
 
             Payment::create([
                 'user_id' => $user->id,

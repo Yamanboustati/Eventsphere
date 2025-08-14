@@ -9,25 +9,29 @@ use Illuminate\Support\Facades\Auth;
 class TicketService
 {
     public function getAvailableTicketsForUser(int $eventId)
-    {
-        $now = now();
+{
+    $now = now();
 
-        return Ticket::where('event_id', $eventId)
-            ->where('available_from', '<=', $now)
-            ->where('available_until', '>=', $now)
-            ->get()
-            ->filter(fn ($ticket) => 
-                ($ticket->quantity - $ticket->bookingTickets()->sum('quantity')) > 0
-            )
-            ->values();
-    }
+    $event = Event::where('id', $eventId)
+                  ->where('type', 'public')
+                  ->firstOrFail();
 
+    return $event->tickets()
+        ->where('available_from', '<=', $now)
+        ->where('available_until', '>=', $now)
+        ->get()
+        ->filter(fn ($ticket) =>
+            ($ticket->quantity - $ticket->bookingTickets()->sum('quantity')) > 0
+        )
+        ->values();
+}
     public function getTicketsForOwner(int $eventId)
     {
         $user = Auth::user();
 
         $event = Event::where('id', $eventId)
                       ->where('owner_id', $user->id)
+                      ->where('type', 'public')
                       ->firstOrFail();
 
         return $event->tickets()->withCount('bookingTickets')->get();
@@ -44,6 +48,7 @@ class TicketService
 
         $event = Event::where('id', $eventId)
                       ->where('owner_id', $user->id)
+                         ->where('type', 'public')
                       ->firstOrFail();
 
         $data['event_id'] = $event->id;

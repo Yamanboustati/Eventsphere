@@ -87,6 +87,8 @@ return [
 
     'friend_request_rejected' => 'Friend request rejected successfully.',
     'friend_request_reject_failed' => 'Failed to reject friend request.',
+      'pending_requests_success' => 'Pending friend requests fetched successfully.',
+    'pending_requests_failed' => 'Failed to fetch pending friend requests.',
 
     'user_search_success' => 'User search completed successfully.',
     'user_search_failed' => 'Failed to search users.',
@@ -101,6 +103,7 @@ return [
     'invitation_details' => 'Invitation details retrieved successfully.',
     'invitation_guest_or_email_required' => 'Either guest_id or email is required.',
     'invitation_guest_and_email_conflict' => 'You cannot provide both guest_id and email. Please choose one.',
+  'invitations_only_private' => 'Invitations are only allowed for private events.',
     //order controller 
         'order_created_successfully' => 'Order created successfully',
     'order_updated_successfully' => 'Order updated successfully',

@@ -74,4 +74,13 @@ class FriendshipService {
     ->whereNotIn('id',$excludeIds)
     ->get(['id', 'first_name', 'last_name', 'profile_photo']);
     }
+    public function listPendingRequests($userId)
+{
+    $pendingRequests = Friendship::where('friend_id', $userId)
+        ->where('status', 'pending')
+        ->with('user') 
+        ->get();
+
+    return $pendingRequests->pluck('user');
+}
 }
