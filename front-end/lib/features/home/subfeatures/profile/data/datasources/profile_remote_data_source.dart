@@ -33,7 +33,7 @@ class ProfileRemoteDataSourceImpl extends ProfileRemoteDataSource {
       final jsonStartIndex = trimmed.indexOf('{');
       final validJsonString = trimmed.substring(jsonStartIndex);
       final body = jsonDecode(validJsonString);
-      return ProfileModel.fromJson(body["data"]);
+      return ProfileModel.fromJson(body["user"]);
     } else {
       throw ServerException(
         message: jsonDecode(response.body)['message'] ?? 'Unknown server error',

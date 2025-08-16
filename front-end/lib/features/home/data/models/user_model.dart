@@ -1,4 +1,3 @@
-import '../../domain/entities/location.dart';
 import '../../domain/entities/user.dart';
 
 // ignore: must_be_immutable
@@ -9,7 +8,8 @@ class UserModel extends User {
     required super.lastName,
     required super.profilePhoto,
     required super.email,
-    required super.location,
+    required super.latitude,
+    required super.longitude,
     required super.phoneNumber,
     required super.token,
   });
@@ -24,16 +24,14 @@ class UserModel extends User {
       lastName: json["user"]["last_name"] ?? '',
       profilePhoto: json["user"]["profile_photo"] ?? '',
       email: json["user"]["email"] ?? '',
-      location: Location(
-        longitude:
-            json["user"]["longitude"] != null
-                ? double.tryParse(json['longitude'].toString())
-                : null,
-        latitude:
-            json["user"]["latitude"] != null
-                ? double.tryParse(json['latitude'].toString())
-                : null,
-      ),
+      longitude:
+          json["user"]["longitude"] != null
+              ? double.tryParse(json['longitude'].toString())
+              : null,
+      latitude:
+          json["user"]["latitude"] != null
+              ? double.tryParse(json['latitude'].toString())
+              : null,
       phoneNumber: json["user"]["phone_number"] ?? '',
       token: json["access_token"],
     );

@@ -1,7 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-import 'location.dart';
-
 // ignore: must_be_immutable
 class User extends Equatable {
   int id;
@@ -9,7 +7,8 @@ class User extends Equatable {
   String lastName;
   String profilePhoto;
   String email;
-  Location location;
+  double? latitude;
+  double? longitude;
   String phoneNumber;
   String token;
 
@@ -19,7 +18,8 @@ class User extends Equatable {
     required this.lastName,
     required this.profilePhoto,
     required this.email,
-    required this.location,
+    required this.latitude,
+    required this.longitude,
     required this.phoneNumber,
     required this.token,
   });
@@ -31,7 +31,8 @@ class User extends Equatable {
     lastName,
     profilePhoto,
     email,
-    location,
+    latitude,
+    longitude,
     phoneNumber,
     token,
   ];
@@ -43,7 +44,8 @@ class User extends Equatable {
       lastName: '',
       profilePhoto: '',
       email: '',
-      location: Location(longitude: null, latitude: null),
+      latitude: null,
+      longitude: null,
       phoneNumber: "0900000000",
       token: '',
     );
@@ -55,7 +57,8 @@ class User extends Equatable {
     String? lastName,
     String? profilePhoto,
     String? email,
-    Location? location,
+    double? latitude,
+    double? longitude,
     String? phoneNumber,
     String? token,
   }) {
@@ -65,7 +68,8 @@ class User extends Equatable {
       lastName: lastName ?? this.lastName,
       profilePhoto: profilePhoto ?? this.profilePhoto,
       email: email ?? this.email,
-      location: location ?? this.location,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
       phoneNumber: phoneNumber ?? this.phoneNumber,
       token: token ?? this.token,
     );

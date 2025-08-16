@@ -128,13 +128,13 @@ class AppTheme {
       ),
       headlineLarge: GoogleFonts.poppins(
         fontSize: 20,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w700,
         height: 34 / 28,
         color: colors.onSecondaryContainer,
       ),
       headlineMedium: GoogleFonts.poppins(
         fontSize: 17,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w700,
         height: 30 / 24,
         color: colors.onSecondaryContainer,
       ),
@@ -166,7 +166,7 @@ class AppTheme {
         fontSize: 20,
         fontWeight: FontWeight.w400,
         height: 28 / 22,
-        color: colors.onSecondary,
+        color: colors.onSecondaryContainer,
       ),
       bodyMedium: GoogleFonts.poppins(
         fontSize: 17,
@@ -193,7 +193,7 @@ class AppTheme {
         color: colors.onSecondary,
       ),
       labelSmall: GoogleFonts.poppins(
-        fontSize: 9,
+        fontSize: 12,
         fontWeight: FontWeight.w400,
         height: 20 / 12,
         color: colors.onSecondaryContainer,
