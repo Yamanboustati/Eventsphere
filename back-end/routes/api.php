@@ -25,6 +25,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Pest\Bootstrappers\BootKernelDump;
 use PHPUnit\Architecture\Services\ServiceContainer;
+use App\Http\Controllers\DeviceController;
+use App\Http\Controllers\NotificationController;
+use App\Services\FcmService;
+
+Route::post('devices/register', [DeviceController::class, 'register']);
+Route::post('devices/unregister', [DeviceController::class, 'unregister']);
 Route::middleware(Localization::class)->group(function () {
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
@@ -137,6 +143,9 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
           Route::get('/reviews/{reviewId}/replies', [ReviewController::class, 'replies']);
           Route::post('/replies/{replyId}', [ReviewController::class, 'editReply']);
          Route::delete('/replies/{replyId}', [ReviewController::class, 'deleteReply']);
+
+         //notification 
+             Route::get('/notifications', [NotificationController::class, 'index']);
     });
 
 

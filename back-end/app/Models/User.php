@@ -116,4 +116,9 @@ public function favoriteServices()
         ->get()
         ->pluck('favoritable');
 }
+public function notifications()
+{
+    return $this->hasMany(Notification::class)->orderBy('created_at', 'desc');
+}
+
 }

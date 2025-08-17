@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookingRequest;
 use App\Http\Requests\UpdateBookingRequest;
+use App\Models\Notification;
 use App\Services\BookingService;
+use App\Services\FcmService;
 use Illuminate\Http\JsonResponse;
 
 class BookingController extends Controller
@@ -16,23 +18,53 @@ class BookingController extends Controller
         $this->bookingService = $bookingService;
     }
 
-    public function store(StoreBookingRequest $request): JsonResponse
-    {
-        try {
-            $booking = $this->bookingService->createBooking($request->validated());
+  public function store(StoreBookingRequest $request): JsonResponse
+{
+    try {
+        $booking = $this->bookingService->createBooking($request->validated());
 
-            return response()->json([
-                  'message' => __('messages.booking_created_successfully'),
-                'booking' => $booking,
-                'qr_code_url' => ('storage/qrcodes/' . $booking->qr_code),
-            ], 201);
-        } catch (\Exception $e) {
-            return response()->json([
-                 'error' => __('messages.booking_creation_failed'),
-                'details' => $e->getMessage()
-            ], 500);
+        $lang = $request->header('Accept-Language') ?? 'en';
+
+        
+        $title_en = 'Booking Confirmed!';
+        $message_en = 'Your tickets have been booked successfully.';
+        $title_ar = 'تم حجز التذاكر!';
+        $message_ar = 'تم حجز تذاكرك بنجاح.';
+
+       
+        $notification = Notification::create([
+            'user_id' => $request->user()->id,
+            'title_en' => $title_en,
+            'title_ar' => $title_ar,
+            'message_en' => $message_en,
+            'message_ar' => $message_ar,
+            'seen' => false,
+        ]);
+
+        
+        if ($request->user()->device) {
+            $fcm = new FcmService();
+            $fcm->sendToToken(
+                $request->user()->device->token,
+                $lang === 'ar' ? $title_ar : $title_en,
+                $lang === 'ar' ? $message_ar : $message_en
+            );
         }
+
+        return response()->json([
+            'message' => __('messages.booking_created_successfully'),
+            'booking' => $booking,
+            'qr_code_url' => ('storage/qrcodes/' . $booking->qr_code),
+        ], 201);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => __('messages.booking_creation_failed'),
+            'details' => $e->getMessage()
+        ], 500);
     }
+}
+
 
     public function update(UpdateBookingRequest $request, $id): JsonResponse
     {
