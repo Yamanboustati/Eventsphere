@@ -5,6 +5,9 @@ import 'core/config/injection_container.dart' as di;
 import 'core/theme/theme.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/widgets/auth_gate.dart';
+import 'features/create_event/presentation/bloc/create_event_bloc.dart';
+import 'features/create_event/presentation/bloc/invite_bloc.dart';
+import 'features/create_event/presentation/bloc/ticket_owner_bloc.dart';
 import 'features/event_details/presentation/bloc/event_details_bloc.dart';
 import 'features/friends/presentation/bloc/friends_bloc/friends_bloc.dart';
 import 'features/friends/presentation/bloc/user_search_bloc/user_search_bloc.dart';
@@ -14,6 +17,9 @@ import 'features/home/subfeatures/wallet/presentation/bloc/bloc.dart';
 import 'features/my_events/presentation/bloc/my_event_details_bloc.dart';
 import 'features/my_events/presentation/bloc/my_events_bloc.dart';
 import 'features/my_events/presentation/bloc/my_order_bloc.dart';
+import 'features/my_tickets/presentation/bloc/my_tickets_bloc/my_tickets_bloc.dart';
+import 'features/my_tickets/presentation/bloc/ticket_details_bloc/ticket_details_bloc.dart';
+import 'features/my_tickets/presentation/bloc/ticket_purchase_bloc/tickets_purchase_bloc.dart';
 import 'features/search/presentation/bloc/search_bloc.dart';
 import 'features/service/presentation/bloc/product_details_bloc/product_details_bloc.dart';
 import 'features/service/presentation/bloc/products_bloc/products_bloc.dart';
@@ -48,6 +54,12 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_) => di.getIt<EventDetailsBloc>()),
         BlocProvider(create: (_) => di.getIt<FriendsBloc>()),
         BlocProvider(create: (_) => di.getIt<UserSearchBloc>()),
+        BlocProvider(create: (_) => di.getIt<MyTicketsBloc>()),
+        BlocProvider(create: (_) => di.getIt<TicketDetailsBloc>()),
+        BlocProvider(create: (_) => di.getIt<TicketPurchaseBloc>()),
+        BlocProvider(create: (_) => di.getIt<CreateEventBloc>()),
+        BlocProvider(create: (_) => di.getIt<TicketOwnerBloc>()),
+        BlocProvider(create: (_) => di.getIt<InviteBloc>()),
       ],
       child: MaterialApp(
         theme: AppTheme.lightTheme,

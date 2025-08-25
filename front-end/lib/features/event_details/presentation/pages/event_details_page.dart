@@ -3,13 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
+import '../../../../core/constants/res.dart';
 import '../../../../core/util/app_context.dart';
 import '../../domain/usecases/get_event_details.dart';
 import '../bloc/event_details_bloc.dart';
 import '../bloc/event_details_event.dart';
 import '../bloc/event_details_state.dart';
 import '../widgets/info_row_widget.dart';
-import 'ticket_details_page.dart';
+import 'event_tickets_page.dart';
 
 class EventDetailsPage extends StatefulWidget {
   final int eventId;
@@ -41,6 +42,7 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
               Icons.bookmark_border,
               color: context.colors.onSecondaryContainer,
             ),
+            //TODO: call the event (I should make) to call the api that save the event.
             onPressed: () {},
           ),
         ],
@@ -58,17 +60,43 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
             final event = state.event;
             return ListView(
               children: [
-                event.photo != null
-                    ? SizedBox(
-                      height: 250,
+                event.photo != null && event.photo!.isNotEmpty
+                    ? ClipRRect(
                       child: Image.network(
                         event.photo!,
+                        width: double.infinity,
+                        height: 250,
                         fit: BoxFit.cover,
-                        color: Colors.black.withAlpha(77),
-                        colorBlendMode: BlendMode.darken,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: context.colors.tertiary,
+                            child: Padding(
+                              padding: EdgeInsets.all(50),
+                              child: Image.asset(
+                                color: context.colors.primaryContainer,
+                                Res.logo(context),
+                                width: double.infinity,
+                                height: 150,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     )
-                    : const SizedBox(),
+                    : Container(
+                      color: context.colors.tertiary,
+                      child: Padding(
+                        padding: EdgeInsets.all(50),
+                        child: Image.asset(
+                          color: context.colors.primaryContainer,
+                          Res.logo(context),
+                          width: double.infinity,
+                          height: 150,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                    ),
                 Padding(
                   padding: const EdgeInsets.all(24.0),
                   child: Column(
@@ -114,14 +142,10 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
                         child: ElevatedButton(
                           onPressed: () {
                             if (state.tickets.isNotEmpty) {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder:
-                                      (_) => TicketDetailsPage(
-                                        event: event,
-                                        ticket: state.tickets.first,
-                                      ),
+                              context.push(
+                                EventTicketsPage(
+                                  event: event,
+                                  tickets: state.tickets,
                                 ),
                               );
                             } else {
@@ -143,7 +167,7 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
                             textStyle: context.textTheme.titleMedium,
                           ),
                           child: Text(
-                            'Buy Ticket',
+                            'Buy Tickets',
                             style: TextStyle(color: context.colors.onPrimary),
                           ),
                         ),

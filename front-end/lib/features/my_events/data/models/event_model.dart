@@ -25,13 +25,15 @@ class EventModel extends Event {
                 : '${AppConfig.baseUrl}/storage/$photoPath'
             : null;
 
+    final owner = json['owner'];
+
     return EventModel(
       id: json['id'].toString(),
       title: json['title'] ?? '',
       startDatetime: DateTime.parse(json['start_datetime']),
       endDatetime: DateTime.parse(json['end_datetime']),
-      ownerFirstName: json['owner']['first_name'] ?? '',
-      ownerLastName: json['owner']['last_name'] ?? '',
+      ownerFirstName: owner?['first_name'] ?? '',
+      ownerLastName: owner?['last_name'] ?? '',
       type: json['type'] ?? '',
       latitude: double.tryParse(json['latitude']?.toString() ?? ''),
       longitude: double.tryParse(json['longitude']?.toString() ?? ''),

@@ -12,12 +12,18 @@ class TicketModel extends Ticket {
 
   factory TicketModel.fromJson(Map<String, dynamic> json) {
     return TicketModel(
-      id: json['id'],
-      type: json['type'],
+      id: json['id'] ?? 0,
+      type: json['type'] ?? '',
       price: double.parse(json['price'].toString()),
       quantity: json['quantity'],
-      availableFrom: DateTime.parse(json['available_from']),
-      availableUntil: DateTime.parse(json['available_until']),
+      availableFrom:
+          json['available_from'] != null
+              ? DateTime.parse(json['available_from'])
+              : DateTime.now(),
+      availableUntil:
+          json['available_until'] != null
+              ? DateTime.parse(json['available_until'])
+              : DateTime.now(),
     );
   }
 }

@@ -1,6 +1,7 @@
+import 'package:flutter/material.dart';
+
 import '../../../../../../core/util/app_context.dart';
 import '../../domain/entities/profile.dart';
-import 'package:flutter/material.dart';
 
 class ProfileHeader extends StatelessWidget implements PreferredSizeWidget {
   final Profile profile;

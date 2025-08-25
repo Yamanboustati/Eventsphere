@@ -1,5 +1,3 @@
-import '../widgets/drawer_header_section.dart';
-import '../widgets/drawer_menu_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,6 +9,8 @@ import '../../subfeatures/profile/presentation/bloc/profile_event.dart';
 import '../../subfeatures/profile/presentation/bloc/profile_state.dart';
 import '../../subfeatures/profile/presentation/pages/profile_page.dart';
 import '../../subfeatures/wallet/presentation/pages/wallet_page.dart';
+import '../widgets/drawer_header_section.dart';
+import '../widgets/drawer_menu_item.dart';
 
 class AppDrawer extends StatefulWidget {
   const AppDrawer({super.key});

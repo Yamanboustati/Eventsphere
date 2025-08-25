@@ -50,7 +50,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     final result = await context.push(
       EditProductPage(serviceId: serviceId, productId: productId),
     );
-
     if (result == true) {
       _loadProduct();
     }

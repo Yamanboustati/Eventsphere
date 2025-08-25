@@ -7,14 +7,12 @@ import 'services_event.dart';
 import 'services_state.dart';
 
 class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
-  final GetServicesUseCase getServices;
+  final GetMyServicesUseCase getServices;
 
-  ServicesBloc({
-    required this.getServices,
-  }) : super(ServicesInitial()) {
+  ServicesBloc({required this.getServices}) : super(ServicesInitial()) {
     on<GetServicesEvent>(_onGetServices);
   }
-  
+
   Future<void> _onGetServices(
     GetServicesEvent event,
     Emitter<ServicesState> emit,
