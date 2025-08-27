@@ -222,7 +222,23 @@ public function filter(Request $request)
         ], 500);
     }
 }
+  public function analytics($id)
+    {
+        try {
+            $ownerId = Auth::id();
+            $stats = $this->eventService->getEventAnalytics($id, $ownerId);
 
-
+            return response()->json([
+                'success' => true,
+                'data' => $stats,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 403);
+        }
+    }
+    
 
 }

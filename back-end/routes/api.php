@@ -61,8 +61,8 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         Route::get('events/filter', [EventController::class, 'filter']);
         Route::get('events/category/{categoryId}', [EventController::class, 'indexByCategory']);
         Route::get('/events/owner', [EventController::class, 'listOwnerEvents']);
+        Route::get('/events/{id}/analytics', [EventController::class, 'analytics']);
 
-   
         Route::apiResource('events', EventController::class)->except(['update']);
         Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
 
@@ -77,13 +77,14 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
 
         // --- Services & products ---
+         Route::get('/services/search', [ServiceController::class, 'searchService']);
         Route::apiResource('services', ServiceController::class)->except(['update']);
         Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
         Route::apiResource('services.products', ProductController::class)->except(['update']);
         Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])->name('products.update');
         Route::get('/myservices', [ServiceController::class, 'showProviderServices']);
         Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexByCategory']);
-
+       
         // --- Orders ---
         Route::post('/orders', [OrderController::class, 'store']);
         Route::post('/orders/{id}', [OrderController::class, 'update']);
@@ -146,6 +147,9 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
 
          //notification 
              Route::get('/notifications', [NotificationController::class, 'index']);
+
+
+            
     });
 
 

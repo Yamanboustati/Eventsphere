@@ -40,6 +40,11 @@ class Event extends Model
     public function invitations(){
         return $this->hasMany(Invitation::class);
     }
+    public function bookings()
+{
+    return $this->hasMany(Booking::class, 'event_id');
+}
+
    public function getStartDatetimeAttribute($value)
 {
     return $value ? Carbon::parse($value)->format('Y-m-d H:i') : null;
