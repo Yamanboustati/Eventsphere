@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/util/app_context.dart';
 import '../../../my_events/presentation/pages/my_events_page.dart';
@@ -27,18 +28,23 @@ class _HomePageState extends State<HomePage> {
     TicketTab(),
   ];
 
-  final List<String> _titles = [
-    'Home',
-    'Search',
-    'Create Event',
-    'My Events',
-    'My Tickets',
-  ];
+  late List<String> _titles;
 
   @override
   void initState() {
     super.initState();
+    _updateTitles();
     _loadHomePage();
+  }
+
+  void _updateTitles() {
+    _titles = [
+      'home.title'.tr(),
+      'search.title'.tr(),
+      'myEvents.addEvent'.tr(),
+      'myEvents.title'.tr(),
+      'tickets.title'.tr(),
+    ];
   }
 
   void _loadHomePage() {
@@ -130,11 +136,11 @@ class _HomePageState extends State<HomePage> {
           items: [
             BottomNavigationBarItem(
               icon: Icon(Icons.home_rounded, size: 40),
-              label: 'Home',
+              label: 'home.title'.tr(),
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.search_rounded, size: 40),
-              label: 'search',
+              label: 'search.title'.tr(),
             ),
             BottomNavigationBarItem(
               icon: Icon(
@@ -146,11 +152,11 @@ class _HomePageState extends State<HomePage> {
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.calendar_today_rounded, size: 40),
-              label: 'my events',
+              label: 'myEvents.title'.tr(),
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.confirmation_num, size: 40),
-              label: 'my tickets',
+              label: 'tickets.title'.tr(),
             ),
           ],
         ),

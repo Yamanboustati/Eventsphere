@@ -1,0 +1,160 @@
+{
+  "app": {
+    "title": "EventSphere",
+    "welcome": "مرحباً بك في EventSphere"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "signup": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "newToEventSphere": "جديد في EventSphere؟ ",
+    "loggedIn": "تم تسجيل الدخول بنجاح!"
+  },
+  "home": {
+    "title": "الرئيسية"
+  },
+  "search": {
+    "title": "البحث",
+    "hintText": "البحث عن اسم الحدث...",
+    "minimumCharacters": "يرجى إدخال حرفين على الأقل للبحث"
+  },
+  "events": {
+    "title": "الأحداث",
+    "eventDetails": "تفاصيل الحدث",
+    "aboutEvent": "حول الحدث:"
+  },
+  "favorites": {
+    "title": "المفضلة",
+    "events": "الأحداث",
+    "services": "الخدمات",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "empty": "لا توجد عناصر في المفضلة",
+    "retry": "إعادة المحاولة"
+  },
+  "friends": {
+    "title": "الأصدقاء",
+    "searchFriends": "البحث عن الأصدقاء",
+    "searchHint": "البحث عن اسم المستخدم...",
+    "startTypingToFindUsers": "ابدأ بالكتابة للعثور على المستخدمين",
+    "users": "المستخدمين",
+    "noUsersFound": "لم يتم العثور على مستخدمين",
+    "myFriends": "أصدقائي",
+    "friendsInvitations": "دعوات الأصدقاء",
+    "friends": "الأصدقاء"
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "changeLanguage": "تغيير اللغة",
+    "changePassword": "تغيير كلمة المرور",
+    "deleteAccount": "حذف الحساب",
+    "language": "اللغة",
+    "location": "الموقع",
+    "selectLanguage": "اختر اللغة",
+    "languageNote": "سيتم تطبيق التغيير فوراً",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "phone": "رقم الهاتف"
+  },
+  "services": {
+    "title": "الخدمات",
+    "addService": "إضافة خدمة",
+    "editService": "تعديل الخدمة",
+    "serviceAdded": "تم إضافة الخدمة بنجاح!",
+    "serviceUpdated": "تم تحديث الخدمة بنجاح!",
+    "enterServiceInfo": "الآن يرجى إدخال معلومات الخدمة:",
+    "serviceName": "اسم الخدمة",
+    "description": "الوصف",
+    "selectLocation": "اختر الموقع على الخريطة",
+    "locationSelected": "تم اختيار الموقع",
+    "pickPhoto": "اختر صورة",
+    "photoSelected": "تم اختيار الصورة",
+    "categorySelectionDescription": "اختر الخدمة التي تريد تقديمها لمنشئي الأحداث:"
+  },
+  "products": {
+    "title": "المنتجات",
+    "myProducts": "منتجاتي",
+    "products": "المنتجات",
+    "myProductInformation": "معلومات منتجي:",
+    "productRemoved": "تم حذف المنتج بنجاح!",
+    "noProductInformation": "لا توجد معلومات عن المنتج"
+  },
+  "tickets": {
+    "title": "التذاكر",
+    "ticketDetails": "تفاصيل التذكرة",
+    "price": "تفاصيل السعر:",
+    "ticketPrice": "سعر التذكرة",
+    "serviceFee": "رسوم الخدمة",
+    "tax": "الضريبة",
+    "total": "المجموع",
+    "buyTicket": "شراء تذكرة",
+    "noTicketsAvailable": "لا توجد تذاكر متاحة لهذا الحدث"
+  },
+  "wallet": {
+    "title": "محفظة EventSphere",
+    "balance": "الرصيد: ",
+    "loyaltyPoints": "نقاط الولاء: "
+  },
+  "myEvents": {
+    "title": "أحداثي",
+    "addEvent": "إنشاء حدث",
+    "myEventDetails": "تفاصيل حدثي:",
+    "eventRemoved": "تم حذف الحدث بنجاح!",
+    "noEventInformation": "لا توجد معلومات عن الحدث"
+  },
+  "orders": {
+    "title": "طلباتي"
+  },
+  "reservations": {
+    "title": "الحجوزات",
+    "rejected": "الحجوزات المرفوضة",
+    "myServiceName": "اسم خدمتي: ",
+    "cost": "التكلفة: ",
+    "phoneNumber": "رقم الهاتف: "
+  },
+  "common": {
+    "retry": "إعادة المحاولة",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجح",
+    "noData": "لا توجد بيانات",
+    "noWifiConnection": "لا يوجد اتصال بالواي فاي",
+    "noEventsToDisplay": "لا توجد أحداث لعرضها",
+    "serverError": "خطأ في الخادم"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "search": "البحث",
+    "favorites": "المفضلة",
+    "profile": "الملف الشخصي"
+  },
+  "actions": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة"
+  },
+  "status": {
+    "pending": "قيد الانتظار",
+    "approved": "موافق عليه",
+    "rejected": "مرفوض",
+    "completed": "مكتمل"
+  },
+  "messages": {
+    "success": "تم بنجاح",
+    "error": "حدث خطأ",
+    "warning": "تحذير",
+    "info": "معلومات"
+  },
+  "validation": {
+    "nameRequired": "الاسم مطلوب",
+    "emailRequired": "البريد الإلكتروني مطلوب",
+    "enterValidEmail": "أدخل بريد إلكتروني صحيح",
+    "passwordRequired": "كلمة المرور مطلوبة",
+    "passwordMinLength": "كلمة المرور يجب أن تكون 6 أحرف على الأقل"
+  }
+}

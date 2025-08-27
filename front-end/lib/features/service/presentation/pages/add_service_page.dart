@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/util/app_context.dart';
@@ -74,16 +75,16 @@ class _AddServicePageState extends State<AddServicePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarWidget(
-        title: 'Add Service:',
+        title: 'services.addService'.tr(),
         onBackPressed: () => context.pop(),
       ),
       body: BlocListener<ServiceDetailsBloc, ServiceDetailsState>(
         listener: (context, state) {
           if (state is ServiceAdded) {
             setState(() => isLoading = false);
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Service Added!')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('services.serviceAdded'.tr())),
+            );
             context.pop(true);
           } else if (state is ServiceDetailsLoading) {
             setState(() => isLoading = true);

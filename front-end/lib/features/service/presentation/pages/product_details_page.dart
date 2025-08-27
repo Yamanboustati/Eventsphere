@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/util/app_context.dart';
@@ -68,14 +69,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarWidget(
-        title: "My Product Information:",
+        title: 'products.myProductInformation'.tr(),
         onBackPressed: () => context.pop(true),
       ),
       body: BlocConsumer<ProductDetailsBloc, ProductDetailsState>(
         listener: (context, state) {
           if (state is ProductDeleted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('The Product has been removed!')),
+              SnackBar(content: Text('products.productRemoved'.tr())),
             );
             context.pop(true);
           } else if (state is ProductDetailsError) {
@@ -97,7 +98,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           } else if (state is ProductDetailsError) {
             return Center(child: Text(state.message));
           }
-          return const Center(child: Text("No product information available"));
+          return Center(child: Text('products.noProductInformation'.tr()));
         },
       ),
     );

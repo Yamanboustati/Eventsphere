@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../bloc/home_bloc.dart';
 import '../bloc/home_event.dart';
@@ -44,7 +45,7 @@ class AddTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("Add Page"));
+    return Center(child: Text('myEvents.addEvent'.tr()));
   }
 }
 
@@ -53,6 +54,6 @@ class TicketTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("tickets Page"));
+    return Center(child: Text('tickets.title'.tr()));
   }
 }

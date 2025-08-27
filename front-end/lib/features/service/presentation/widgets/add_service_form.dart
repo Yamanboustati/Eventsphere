@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_button.dart';
 import '../../../../core/util/app_context.dart';
@@ -41,7 +42,7 @@ class AddServiceForm extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
             Text(
-              "Now please enter the service information:",
+              'services.enterServiceInfo'.tr(),
               style: context.textTheme.bodyMedium!.copyWith(
                 color: context.colors.onSecondaryContainer,
               ),
@@ -49,10 +50,13 @@ class AddServiceForm extends StatelessWidget {
             const SizedBox(height: 36),
             TextFormField(
               controller: nameController,
-              decoration: _inputDecoration(context, hintText: 'Service Name'),
+              decoration: _inputDecoration(
+                context,
+                hintText: 'services.serviceName'.tr(),
+              ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Name is required';
+                  return 'validation.nameRequired'.tr();
                 }
                 return null;
               },
@@ -69,8 +73,8 @@ class AddServiceForm extends StatelessWidget {
                 icon: const Icon(Icons.location_on),
                 label: Text(
                   (latitude != null && longitude != null)
-                      ? 'Location Selected'
-                      : 'Select Location on Map',
+                      ? 'services.locationSelected'.tr()
+                      : 'services.selectLocation'.tr(),
                 ),
                 onPressed: onPickLocation,
               ),
@@ -86,7 +90,9 @@ class AddServiceForm extends StatelessWidget {
                 ),
                 icon: const Icon(Icons.photo),
                 label: Text(
-                  (pickedImage != null) ? 'Photo Selected' : 'Pick a Photo',
+                  (pickedImage != null)
+                      ? 'services.photoSelected'.tr()
+                      : 'services.pickPhoto'.tr(),
                 ),
                 onPressed: onPickImage,
               ),
@@ -94,14 +100,17 @@ class AddServiceForm extends StatelessWidget {
             const SizedBox(height: 35),
             TextFormField(
               controller: descController,
-              decoration: _inputDecoration(context, hintText: 'Description'),
+              decoration: _inputDecoration(
+                context,
+                hintText: 'services.description'.tr(),
+              ),
               maxLines: 7,
             ),
             const SizedBox(height: 44),
             AppButton(
               onPressed: onSubmit,
               isLoading: isLoading,
-              text: 'Add Service',
+              text: 'services.addService'.tr(),
             ),
           ],
         ),

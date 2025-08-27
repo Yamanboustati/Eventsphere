@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/empty_list_view.dart';
 import '../../../../core/util/app_context.dart';
@@ -48,10 +49,14 @@ class _FriendsPageState extends State<FriendsPage>
       child: Scaffold(
         backgroundColor: context.colors.onSurface,
         appBar: FriendsTapAppBar(
-          title: "My Friends:",
+          title: 'friends.myFriends'.tr(),
           onBackPressed: () => context.pop(true),
           tabController: _tabController,
           onSearchPressed: _navigateToSearchUserPage,
+          tabTitles: [
+            'friends.myFriends'.tr(),
+            'friends.friendsInvitations'.tr(),
+          ],
         ),
         body: BlocListener<FriendsBloc, FriendsState>(
           listener: (context, state) {
@@ -76,7 +81,7 @@ class _FriendsPageState extends State<FriendsPage>
                   controller: _tabController,
                   children: [
                     friends.isEmpty
-                        ? EmptyListView(name: "Friends")
+                        ? EmptyListView(name: 'friends.friends'.tr())
                         : ListView.builder(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 20,
@@ -88,7 +93,7 @@ class _FriendsPageState extends State<FriendsPage>
                                   FriendListItem(user: friends[index]),
                         ),
                     requests.isEmpty
-                        ? EmptyListView(name: "Friends invitations")
+                        ? EmptyListView(name: 'friends.friendsInvitations'.tr())
                         : ListView.builder(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,

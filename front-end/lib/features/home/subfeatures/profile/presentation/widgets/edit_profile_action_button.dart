@@ -17,20 +17,23 @@ class EditProfileActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          '$label:',
-          style: context.textTheme.bodyMedium?.copyWith(
-            color: context.colors.primary,
-            fontWeight: FontWeight.w700,
+        Expanded(
+          flex: 2,
+          child: Text(
+            '$label:',
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: context.colors.primary,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         const SizedBox(width: 16),
-        SizedBox(
-          height: 50,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 0),
+        Expanded(
+          flex: 3,
+          child: SizedBox(
+            height: 50,
             child: ElevatedButton(
               onPressed: onPressed,
               style: ButtonStyle(
@@ -44,6 +47,8 @@ class EditProfileActionButton extends StatelessWidget {
                   color: context.colors.onPrimary,
                   fontWeight: FontWeight.normal,
                 ),
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ),

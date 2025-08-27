@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/constants/res.dart';
 import '../../../../core/util/app_context.dart';
@@ -23,7 +24,7 @@ class MessageDisplayWidget extends StatelessWidget {
             const Spacer(),
             Image.asset(Res.noConnection(context), width: 300, height: 300),
             Text(
-              "No Wifi Connection",
+              'common.noWifiConnection'.tr(),
               textAlign: TextAlign.center,
               style: context.textTheme.titleLarge,
             ),
@@ -39,7 +40,7 @@ class MessageDisplayWidget extends StatelessWidget {
             const Spacer(),
             Image.asset(Res.search(context), width: 300, height: 300),
             Text(
-              "There is no Events to display",
+              'common.noEventsToDisplay'.tr(),
               textAlign: TextAlign.center,
               style: context.textTheme.titleLarge,
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/util/app_context.dart';
@@ -25,7 +26,7 @@ class TicketDetailsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.colors.onSurface,
       appBar: AppBarWidget(
-        title: "Event Details",
+        title: 'tickets.ticketDetails'.tr(),
         onBackPressed: () => context.pop(true),
       ),
       body: SingleChildScrollView(
@@ -134,17 +135,30 @@ class TicketDetailsPage extends StatelessWidget {
                     ),
                     Divider(height: 48, color: context.colors.onSecondary),
                     Text(
-                      "Price Details:",
+                      'tickets.price'.tr(),
                       style: context.textTheme.headlineMedium?.copyWith(
                         color: context.colors.onSecondaryContainer,
                       ),
                     ),
                     const SizedBox(height: 16),
-                    _buildPriceRow(context, 'Ticket Price', ticket.price),
-                    _buildPriceRow(context, 'Service Fee', serviceFee),
-                    _buildPriceRow(context, 'Tax', tax),
+                    _buildPriceRow(
+                      context,
+                      'tickets.ticketPrice'.tr(),
+                      ticket.price,
+                    ),
+                    _buildPriceRow(
+                      context,
+                      'tickets.serviceFee'.tr(),
+                      serviceFee,
+                    ),
+                    _buildPriceRow(context, 'tickets.tax'.tr(), tax),
                     Divider(height: 48, color: context.colors.onSecondary),
-                    _buildPriceRow(context, 'Total', total, isTotal: true),
+                    _buildPriceRow(
+                      context,
+                      'tickets.total'.tr(),
+                      total,
+                      isTotal: true,
+                    ),
                   ],
                 ),
               ),

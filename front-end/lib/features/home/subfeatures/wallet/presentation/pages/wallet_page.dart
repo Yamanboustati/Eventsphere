@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../../../core/components/skeleton.dart';
 import '../../../../../../core/util/app_context.dart';
@@ -43,7 +44,7 @@ class _WalletPageState extends State<WalletPage> {
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
-              'My Wallet',
+              'wallet.title'.tr(),
               style: context.textTheme.titleLarge!.copyWith(
                 color: context.colors.onSecondaryContainer,
               ),
@@ -89,7 +90,7 @@ class _WalletPageState extends State<WalletPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "EventSphere wallet",
+                            'wallet.title'.tr(),
                             style: context.textTheme.headlineLarge,
                           ),
                           Icon(
@@ -102,7 +103,7 @@ class _WalletPageState extends State<WalletPage> {
                       Row(
                         children: [
                           Text(
-                            "balance:  ",
+                            'wallet.balance'.tr(),
                             style: context.textTheme.headlineMedium,
                           ),
                           Text(
@@ -115,7 +116,7 @@ class _WalletPageState extends State<WalletPage> {
                       Row(
                         children: [
                           Text(
-                            "loyalty points:  ",
+                            'wallet.loyaltyPoints'.tr(),
                             style: context.textTheme.headlineMedium,
                           ),
                           Text(
@@ -135,7 +136,7 @@ class _WalletPageState extends State<WalletPage> {
                   borderRadius: BorderRadius.circular(20),
                   color: context.colors.tertiary,
                 ),
-                child: Center(child: Text("Server Error")),
+                child: Center(child: Text('common.serverError'.tr())),
               );
             } else {
               return const SizedBox();

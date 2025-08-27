@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_button.dart';
 import '../../../../core/components/app_input.dart';
@@ -35,7 +36,7 @@ class _LoginFormState extends State<LoginForm> {
         if (state is AuthAuthenticated) {
           ScaffoldMessenger.of(
             ctx,
-          ).showSnackBar(const SnackBar(content: Text('Logged in!')));
+          ).showSnackBar(SnackBar(content: Text('auth.loggedIn'.tr())));
           context.pushReplacement(HomePage());
         }
         if (state is AuthError) {
@@ -53,22 +54,23 @@ class _LoginFormState extends State<LoginForm> {
           children: [
             AppInput(
               isEnabled: true,
-              hint: 'Email',
+              hint: 'auth.email'.tr(),
               prefixIcon: Icon(Icons.email),
               controller: _emailCtrl,
               validator: (value) {
-                if (value == null || value.isEmpty) return 'Email is required';
+                if (value == null || value.isEmpty)
+                  return 'validation.emailRequired'.tr();
                 if (!RegExp(
                   r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
                 ).hasMatch(value)) {
-                  return 'Enter a valid email';
+                  return 'validation.enterValidEmail'.tr();
                 }
                 return null;
               },
             ),
             const SizedBox(height: 18),
             AppInput(
-              hint: 'Password',
+              hint: 'auth.password'.tr(),
               prefixIcon: Icon(Icons.lock),
               obscureText: _obscureText,
               controller: _passwordCtrl,
@@ -77,10 +79,10 @@ class _LoginFormState extends State<LoginForm> {
               isEnabled: true,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Password is required';
+                  return 'validation.passwordRequired'.tr();
                 }
                 if (value.length < 6) {
-                  return 'Password must be at least 6 characters';
+                  return 'validation.passwordMinLength'.tr();
                 }
                 return null;
               },
@@ -98,20 +100,22 @@ class _LoginFormState extends State<LoginForm> {
                 }
               },
               isLoading: isLoading,
-              text: 'Login',
+              text: 'auth.login'.tr(),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 TextButton(
-                  onPressed: () => context.pushReplacement(PasswordResetRequestedPage()),
+                  onPressed:
+                      () =>
+                          context.pushReplacement(PasswordResetRequestedPage()),
                   style: TextButton.styleFrom(
                     minimumSize: Size.zero,
                     padding: EdgeInsets.all(8),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   child: Text(
-                    'Forget password?',
+                    'auth.forgotPassword'.tr(),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
@@ -125,11 +129,11 @@ class _LoginFormState extends State<LoginForm> {
                   ),
                   child: RichText(
                     text: TextSpan(
-                      text: 'New to EventSphere ? ',
+                      text: 'auth.newToEventSphere'.tr(),
                       style: Theme.of(context).textTheme.labelSmall,
                       children: [
                         TextSpan(
-                          text: 'Signup',
+                          text: 'auth.signup'.tr(),
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],

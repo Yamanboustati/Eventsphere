@@ -1,3 +1,5 @@
+import 'package:eventsphere/features/favorite/presentation/pages/favorite_page.dart';
+
 import '../widgets/drawer_header_section.dart';
 import '../widgets/drawer_menu_item.dart';
 import 'package:flutter/material.dart';
@@ -80,6 +82,11 @@ class _AppDrawerState extends State<AppDrawer> {
           icon: Icons.calendar_today_rounded,
           title: 'Recent events',
           onTap: () {},
+        ),
+        DrawerMenuItem(
+          icon: Icons.favorite,
+          title: 'My favorite',
+          onTap: () => context.push(const FavoritePage()),
         ),
       ],
     );

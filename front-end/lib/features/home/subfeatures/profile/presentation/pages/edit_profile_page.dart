@@ -2,9 +2,14 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../../../core/components/app_bar_widget.dart';
 import '../../../../../../core/components/app_input.dart';
+import '../widgets/danger_action_button.dart';
+import '../widgets/edit_profile_action_button.dart';
+import '../widgets/edit_profile_header.dart';
 import '../../../../../../core/util/app_context.dart';
 import '../../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../../../auth/presentation/bloc/auth_event.dart';
@@ -12,13 +17,11 @@ import '../../../../../auth/presentation/pages/login_page.dart';
 import '../../../../../auth/presentation/pages/password_reset_requested_page.dart';
 import '../../../../../auth/presentation/pages/register_page.dart';
 import '../../../../presentation/pages/home_page.dart';
-import '../../domain/entities/profile.dart';
 import '../bloc/profile_bloc.dart';
 import '../bloc/profile_event.dart';
 import '../bloc/profile_state.dart';
-import '../widgets/danger_action_button.dart';
-import '../widgets/edit_profile_action_button.dart';
-import '../widgets/edit_profile_header.dart';
+import '../../domain/entities/profile.dart';
+import 'change_language_page.dart';
 import 'map_page.dart';
 
 class EditProfilePage extends StatefulWidget {
@@ -73,56 +76,63 @@ class _EditProfilePageState extends State<EditProfilePage> {
         onPickImage: _pickAndUploadImage,
         onSave: _onSave,
       ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 16),
-        children: [
-          const SizedBox(height: 37),
-          EditProfileActionButton(
-            label: 'password',
-            actionText: 'Change password',
-            onPressed:
-                () =>
-                    context.pushReplacement(const PasswordResetRequestedPage()),
-          ),
-          const SizedBox(height: 16),
-          EditProfileActionButton(
-            label: 'language',
-            actionText: 'Change language',
-            onPressed: _showLanguageNotImplementedDialog,
-          ),
-          const SizedBox(height: 16),
-          EditProfileActionButton(
-            label: 'location',
-            actionText: 'Change location',
-            onPressed: _pickLocation,
-          ),
-          const SizedBox(height: 32),
-          AppInput(
-            isEnabled: !_isLoading,
-            controller: _firstNameCtrl,
-            hint: profile.firstname,
-          ),
-          const SizedBox(height: 19),
-          AppInput(
-            isEnabled: !_isLoading,
-            controller: _lastNameCtrl,
-            hint: profile.lastname,
-          ),
-          const SizedBox(height: 19),
-          AppInput(
-            isEnabled: !_isLoading,
-            controller: _phoneCtrl,
-            hint: "0${profile.phone}",
-            keyboardType: TextInputType.phone,
-          ),
-          const SizedBox(height: 60),
-          DangerActionButton(text: 'Logout', onPressed: _handleLogout),
-          const SizedBox(height: 16),
-          DangerActionButton(
-            text: 'Delete account',
-            onPressed: _handleDeleteAccount,
-          ),
-        ],
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            EditProfileActionButton(
+              label: 'profile.password'.tr(),
+              actionText: 'profile.changePassword'.tr(),
+              onPressed:
+                  () => context.pushReplacement(
+                    const PasswordResetRequestedPage(),
+                  ),
+            ),
+            const SizedBox(height: 16),
+            EditProfileActionButton(
+              label: 'profile.language'.tr(),
+              actionText: 'profile.changeLanguage'.tr(),
+              onPressed: () => context.push(const ChangeLanguagePage()),
+            ),
+            const SizedBox(height: 16),
+            EditProfileActionButton(
+              label: 'profile.location'.tr(),
+              actionText: 'profile.changeLocation'.tr(),
+              onPressed: _pickLocation,
+            ),
+            const SizedBox(height: 24),
+            AppInput(
+              isEnabled: !_isLoading,
+              controller: _firstNameCtrl,
+              hint: 'profile.firstName'.tr(),
+            ),
+            const SizedBox(height: 16),
+            AppInput(
+              isEnabled: !_isLoading,
+              controller: _lastNameCtrl,
+              hint: 'profile.lastName'.tr(),
+            ),
+            const SizedBox(height: 16),
+            AppInput(
+              isEnabled: !_isLoading,
+              controller: _phoneCtrl,
+              hint: 'profile.phone'.tr(),
+              keyboardType: TextInputType.phone,
+            ),
+            const SizedBox(height: 40),
+            DangerActionButton(
+              text: 'auth.logout'.tr(),
+              onPressed: _handleLogout,
+            ),
+            const SizedBox(height: 16),
+            DangerActionButton(
+              text: 'profile.deleteAccount'.tr(),
+              onPressed: _handleDeleteAccount,
+            ),
+            const SizedBox(height: 20),
+          ],
+        ),
       ),
     );
   }
@@ -134,7 +144,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text("Profile updated")));
+      ).showSnackBar(SnackBar(content: Text('profile.profileUpdated'.tr())));
       context.pushReplacement(const HomePage());
     } else if (state is ProfileError) {
       ScaffoldMessenger.of(
@@ -157,9 +167,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
     showDialog(
       context: context,
       builder:
-          (_) => const AlertDialog(
-            content: Text('Language change not implemented.'),
-          ),
+          (_) =>
+              AlertDialog(content: Text('profile.languageNotImplemented'.tr())),
     );
   }
 
@@ -205,7 +214,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final state = context.read<ProfileBloc>().state;
     final profile = (state as ProfileLoaded).profile;
     dynamic result;
-    if (profile.latitude != null && profile.latitude != null) {
+    if (profile.latitude != null && profile.longitude != null) {
       result = await context.push(
         MapPage(initialLat: profile.latitude!, initialLng: profile.longitude!),
       );

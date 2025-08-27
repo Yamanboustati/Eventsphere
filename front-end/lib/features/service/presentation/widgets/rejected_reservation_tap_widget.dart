@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/empty_list_view.dart';
 import '../../../../core/util/app_context.dart';
@@ -26,7 +27,7 @@ class RejectedReservationTapWidget extends StatelessWidget {
         } else if (state is RejectedTabLoaded) {
           final List<Orders> orders = state.order;
           return state.order.isEmpty
-              ? EmptyListView(name: "Rejected Reservation")
+              ? EmptyListView(name: 'reservations.rejected'.tr())
               : ListView.separated(
                 padding: EdgeInsets.all(20),
                 itemCount: orders.length,
@@ -55,7 +56,7 @@ class RejectedReservationTapWidget extends StatelessWidget {
                           Row(
                             children: [
                               Text(
-                                "my service name: ",
+                                'reservations.myServiceName'.tr(),
                                 style: context.textTheme.labelSmall!.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -69,7 +70,7 @@ class RejectedReservationTapWidget extends StatelessWidget {
                           Row(
                             children: [
                               Text(
-                                "cost: ",
+                                'reservations.cost'.tr(),
                                 style: context.textTheme.labelSmall!.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -83,7 +84,7 @@ class RejectedReservationTapWidget extends StatelessWidget {
                           Row(
                             children: [
                               Text(
-                                "phone number: ",
+                                'reservations.phoneNumber'.tr(),
                                 style: context.textTheme.labelSmall!.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -125,7 +126,7 @@ class RejectedReservationTapWidget extends StatelessWidget {
         } else if (state is ServiceDetailsError) {
           return Center(child: Text(state.message));
         }
-        return const Center(child: Text(""));
+        return Center(child: Text('common.noData'.tr()));
       },
     );
   }

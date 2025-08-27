@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/components/empty_list_view.dart';
@@ -63,7 +64,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarWidget(
-        title: 'My Products:',
+        title: 'products.myProducts'.tr(),
         onBackPressed: () => context.pop(true),
         actions: [
           IconButton(
@@ -79,7 +80,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
             return const Center(child: CircularProgressIndicator());
           } else if (state is ProductsLoaded) {
             return state.products.isEmpty
-                ? EmptyListView(name: "Products")
+                ? EmptyListView(name: 'products.products'.tr())
                 : MyProductsForm(
                   products: state.products,
                   onProductTap: _navigateToProductDetails,
@@ -87,7 +88,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
           } else if (state is ProductError) {
             return Center(child: Text(state.message));
           }
-          return EmptyListView(name: "Products");
+          return EmptyListView(name: 'products.products'.tr());
         },
       ),
     );

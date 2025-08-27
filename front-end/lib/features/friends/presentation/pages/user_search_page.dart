@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/components/empty_list_view.dart';
@@ -31,7 +32,7 @@ class _UserSearchPageState extends State<UserSearchPage> {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.onSurface,
       appBar: AppBarWidget(
-        title: 'Search Friends',
+        title: 'friends.searchFriends'.tr(),
         onBackPressed: () => context.pop(true),
       ),
       body: BlocListener<UserSearchBloc, UserSearchState>(
@@ -40,7 +41,9 @@ class _UserSearchPageState extends State<UserSearchPage> {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
               ..showSnackBar(
-                SnackBar(content: Text('Error: ${state.message}')),
+                SnackBar(
+                  content: Text('${'common.error'.tr()}: ${state.message}'),
+                ),
               );
           }
         },
@@ -76,7 +79,7 @@ class _UserSearchPageState extends State<UserSearchPage> {
                         disabledBorder: InputBorder.none,
                         enabledBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
-                        hintText: "Search event name...",
+                        hintText: 'friends.searchHint'.tr(),
                         hintStyle: TextStyle(color: context.colors.onTertiary),
                         filled: true,
                         fillColor: Colors.transparent,
@@ -100,7 +103,7 @@ class _UserSearchPageState extends State<UserSearchPage> {
                 builder: (context, state) {
                   if (state is UserSearchInitial) {
                     return _buildInfoView(
-                      message: 'Start typing to find users.',
+                      message: 'friends.startTypingToFindUsers'.tr(),
                     );
                   }
                   if (state is UserSearchLoading) {
@@ -111,7 +114,7 @@ class _UserSearchPageState extends State<UserSearchPage> {
                   }
                   if (state is UserSearchLoaded) {
                     if (state.users.isEmpty) {
-                      return EmptyListView(name: "Users");
+                      return EmptyListView(name: 'friends.users'.tr());
                     }
                     return ListView.builder(
                       padding: const EdgeInsets.symmetric(

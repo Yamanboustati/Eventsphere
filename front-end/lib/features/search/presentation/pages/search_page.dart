@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/empty_list_view.dart';
 import '../../../../core/util/app_context.dart';
@@ -64,7 +65,7 @@ class _SearchPageState extends State<SearchPage> {
                     disabledBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,
-                    hintText: "Search event name...",
+                    hintText: 'search.hintText'.tr(),
                     hintStyle: TextStyle(color: context.colors.onTertiary),
                     filled: true,
                     fillColor: Colors.transparent,
@@ -92,15 +93,15 @@ class _SearchPageState extends State<SearchPage> {
               }
               if (_lastQuery.trim().length < 2 &&
                   _lastQuery.trim().isNotEmpty) {
-                return const Center(
+                return Center(
                   child: Text(
-                    "Please enter at least 2 characters to search",
-                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                    'search.minimumCharacters'.tr(),
+                    style: const TextStyle(fontSize: 16, color: Colors.grey),
                   ),
                 );
               }
               if (state is SearchEmpty) {
-                return EmptyListView(name: "Events");
+                return EmptyListView(name: 'events.title'.tr());
               }
               if (state is SearchError) {
                 return MessageDisplayWidget(

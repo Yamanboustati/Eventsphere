@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/util/app_context.dart';
@@ -72,16 +73,16 @@ class _EditServicePageState extends State<EditServicePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarWidget(
-        title: 'Edit Service:',
+        title: 'services.editService'.tr(),
         onBackPressed: () => Navigator.pop(context),
       ),
       body: BlocListener<ServiceDetailsBloc, ServiceDetailsState>(
         listener: (context, state) {
           if (state is ServiceUpdated) {
             setState(() => isLoading = false);
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Service Updated!')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('services.serviceUpdated'.tr())),
+            );
             context.pop(true);
           } else if (state is ServiceDetailsLoading) {
             setState(() => isLoading = true);

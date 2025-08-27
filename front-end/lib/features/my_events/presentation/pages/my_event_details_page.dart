@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/util/app_context.dart';
@@ -55,7 +56,7 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarWidget(
-        title: "My Event Details:",
+        title: 'myEvents.myEventDetails'.tr(),
         onBackPressed: () => context.pop(true),
         actions: [
           IconButton(
@@ -69,7 +70,7 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
         listener: (context, state) {
           if (state is MyEventDeleted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('The Event has been removed!')),
+              SnackBar(content: Text('myEvents.eventRemoved'.tr())),
             );
             context.pop(true);
           } else if (state is MyEventDetailsError) {
@@ -91,7 +92,7 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
           } else if (state is MyEventDetailsError) {
             return Center(child: Text(state.message));
           }
-          return const Center(child: Text("No event information available"));
+          return Center(child: Text('myEvents.noEventInformation'.tr()));
         },
       ),
     );

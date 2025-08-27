@@ -23,6 +23,8 @@ import '../../features/event_details/domain/repositories/event_details_repositor
 import '../../features/event_details/domain/usecases/get_event_details.dart';
 import '../../features/event_details/domain/usecases/get_event_tickets.dart';
 import '../../features/event_details/presentation/bloc/event_details_bloc.dart';
+import '../../features/favorite/presentation/bloc/favorite_action_bloc/favorite_action_bloc.dart';
+import '../../features/favorite/presentation/bloc/favorite_bloc/favorite_bloc.dart';
 import '../../features/friends/data/datasource/friends_remote_data_source.dart';
 import '../../features/friends/data/repositories/friends_repository_impl.dart';
 import '../../features/friends/domain/repositories/friends_repository.dart';
@@ -96,6 +98,14 @@ import '../../features/service/presentation/bloc/service_details_bloc/service_de
 import '../../features/service/presentation/bloc/services_bloc/services_bloc.dart';
 import '../network/network_info.dart';
 import 'app_config.dart';
+
+/* ----- FAVORITE FEATURE IMPORTS ----- */
+import '../../features/favorite/data/datasources/favorite_remote_data_source.dart';
+import '../../features/favorite/data/repositories/favorite_repository_impl.dart';
+import '../../features/favorite/domain/repositories/favorite_repository.dart';
+import '../../features/favorite/domain/usecases/get_favorites.dart';
+import '../../features/favorite/domain/usecases/add_favorite.dart';
+import '../../features/favorite/domain/usecases/remove_favorite.dart';
 
 final getIt = GetIt.instance;
 
@@ -332,6 +342,43 @@ Future<void> init() async {
       baseUrl: AppConfig.baseUrl,
     ),
   );
+
+  /* ----- FAVORITE FEATURE REGISTRATION ----- */
+  //! Features - Favorite
+  // bloc
+  // ... other imports
+
+  // ... inside the init() function
+
+  //! Features - Favorites
+  // BLoCs
+  getIt.registerFactory(() => FavoriteBloc(getFavorites: getIt()));
+  getIt.registerFactory(
+    () => FavoriteActionBloc(addFavorite: getIt(), removeFavorite: getIt()),
+  );
+
+  // Use Cases
+  getIt.registerLazySingleton(() => GetFavorites(getIt()));
+  getIt.registerLazySingleton(() => AddFavorite(getIt()));
+  getIt.registerLazySingleton(() => RemoveFavorite(getIt()));
+
+  // Repository
+  getIt.registerLazySingleton<FavoriteRepository>(
+    () =>
+        FavoriteRepositoryImpl(remoteDataSource: getIt(), networkInfo: getIt()),
+  );
+
+  // Data Source
+  getIt.registerLazySingleton<FavoriteRemoteDataSource>(
+    () => FavoriteRemoteDataSourceImpl(
+      client: getIt(),
+      baseUrl: AppConfig.baseUrl,
+      authLocalDataSource: getIt(),
+    ),
+  );
+
+  // ... rest of the init() function
+  // ... other registrations ...
 
   //! Features - MyEvent
   // blocs

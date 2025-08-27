@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../../core/util/app_context.dart';
 
 class FriendsTapAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -7,6 +6,7 @@ class FriendsTapAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onBackPressed;
   final VoidCallback onSearchPressed;
   final TabController tabController;
+  final List<String> tabTitles; // ✨ جديد
 
   const FriendsTapAppBar({
     super.key,
@@ -14,7 +14,8 @@ class FriendsTapAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.onBackPressed,
     required this.onSearchPressed,
     required this.tabController,
-  });
+    required this.tabTitles, // ✨ جديد
+  }) : assert(tabTitles.length > 0);
 
   @override
   Size get preferredSize => const Size.fromHeight(124);
@@ -32,6 +33,8 @@ class FriendsTapAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       child: AppBar(
         toolbarHeight: 124,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
@@ -82,7 +85,8 @@ class FriendsTapAppBar extends StatelessWidget implements PreferredSizeWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final tabBarWidth = constraints.maxWidth;
-                final indicatorWidth = tabBarWidth / 2;
+                final indicatorWidth =
+                    tabBarWidth / tabTitles.length; // ✨ ديناميكي
                 return TabBar(
                   controller: tabController,
                   indicator: CustomTabIndicator(
@@ -103,10 +107,8 @@ class FriendsTapAppBar extends StatelessWidget implements PreferredSizeWidget {
                   unselectedLabelStyle: context.textTheme.titleMedium?.copyWith(
                     fontSize: 14,
                   ),
-                  tabs: const [
-                    Tab(text: 'My Friends'),
-                    Tab(text: 'Friends Invitations'),
-                  ],
+                  // ✨ توليد التابات ديناميكياً
+                  tabs: tabTitles.map((t) => Tab(text: t)).toList(),
                 );
               },
             ),
@@ -127,7 +129,6 @@ class CustomTabIndicator extends Decoration {
     required this.height,
     required this.colors,
   });
-
   @override
   BoxPainter createBoxPainter([VoidCallback? onChanged]) {
     return _CustomIndicatorPainter(width, height, colors);
@@ -147,7 +148,7 @@ class _CustomIndicatorPainter extends BoxPainter {
     final double dy = configuration.size!.height - height;
 
     final Rect rect = Rect.fromLTWH(dx, dy, width, height);
-    final RRect rRect = RRect.fromRectAndRadius(rect, Radius.circular(0));
+    final RRect rRect = RRect.fromRectAndRadius(rect, const Radius.circular(0));
 
     final Paint paint =
         Paint()

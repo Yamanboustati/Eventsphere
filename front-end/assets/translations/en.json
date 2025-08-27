@@ -1,0 +1,160 @@
+{
+  "app": {
+    "title": "EventSphere",
+    "welcome": "Welcome to EventSphere"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "signup": "Signup",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "newToEventSphere": "New to EventSphere? ",
+    "loggedIn": "Successfully logged in!"
+  },
+  "home": {
+    "title": "Home"
+  },
+  "search": {
+    "title": "Search",
+    "hintText": "Search event name...",
+    "minimumCharacters": "Please enter at least 2 characters to search"
+  },
+  "events": {
+    "title": "Events",
+    "eventDetails": "Event Details",
+    "aboutEvent": "About Event:"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "events": "Events",
+    "services": "Services",
+    "loading": "Loading...",
+    "error": "Error occurred",
+    "empty": "No items in favorites",
+    "retry": "Retry"
+  },
+  "friends": {
+    "title": "Friends",
+    "searchFriends": "Search Friends",
+    "searchHint": "Search username...",
+    "startTypingToFindUsers": "Start typing to find users",
+    "users": "Users",
+    "noUsersFound": "No users found",
+    "myFriends": "My Friends",
+    "friendsInvitations": "Friends Invitations",
+    "friends": "Friends"
+  },
+  "profile": {
+    "title": "Profile",
+    "changeLanguage": "Change Language",
+    "changePassword": "Change Password",
+    "deleteAccount": "Delete Account",
+    "language": "Language",
+    "location": "Location",
+    "selectLanguage": "Select Language",
+    "languageNote": "Changes will be applied immediately",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "Phone Number"
+  },
+  "services": {
+    "title": "Services",
+    "addService": "Add Service",
+    "editService": "Edit Service",
+    "serviceAdded": "Service added successfully!",
+    "serviceUpdated": "Service updated successfully!",
+    "enterServiceInfo": "Now please enter the service information:",
+    "serviceName": "Service Name",
+    "description": "Description",
+    "selectLocation": "Select Location on Map",
+    "locationSelected": "Location Selected",
+    "pickPhoto": "Pick a Photo",
+    "photoSelected": "Photo Selected",
+    "categorySelectionDescription": "Choose the service you want to serve event creators with:"
+  },
+  "products": {
+    "title": "Products",
+    "myProducts": "My Products",
+    "products": "Products",
+    "myProductInformation": "My Product Information:",
+    "productRemoved": "Product removed successfully!",
+    "noProductInformation": "No product information available"
+  },
+  "tickets": {
+    "title": "Tickets",
+    "ticketDetails": "Ticket Details",
+    "price": "Price Details:",
+    "ticketPrice": "Ticket Price",
+    "serviceFee": "Service Fee",
+    "tax": "Tax",
+    "total": "Total",
+    "buyTicket": "Buy Ticket",
+    "noTicketsAvailable": "No tickets available for this event"
+  },
+  "wallet": {
+    "title": "EventSphere Wallet",
+    "balance": "Balance: ",
+    "loyaltyPoints": "Loyalty Points: "
+  },
+  "myEvents": {
+    "title": "My Events",
+    "addEvent": "Create Event",
+    "myEventDetails": "My Event Details:",
+    "eventRemoved": "Event removed successfully!",
+    "noEventInformation": "No event information available"
+  },
+  "orders": {
+    "title": "My Orders"
+  },
+  "reservations": {
+    "title": "Reservations",
+    "rejected": "Rejected Reservations",
+    "myServiceName": "My service name: ",
+    "cost": "Cost: ",
+    "phoneNumber": "Phone number: "
+  },
+  "common": {
+    "retry": "Retry",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "noData": "No data available",
+    "noWifiConnection": "No WiFi Connection",
+    "noEventsToDisplay": "There are no events to display",
+    "serverError": "Server Error"
+  },
+  "navigation": {
+    "home": "Home",
+    "search": "Search",
+    "favorites": "Favorites",
+    "profile": "Profile"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add"
+  },
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "completed": "Completed"
+  },
+  "messages": {
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information"
+  },
+  "validation": {
+    "nameRequired": "Name is required",
+    "emailRequired": "Email is required",
+    "enterValidEmail": "Enter a valid email",
+    "passwordRequired": "Password is required",
+    "passwordMinLength": "Password must be at least 6 characters"
+  }
+}
