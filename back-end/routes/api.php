@@ -76,6 +76,14 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         Route::get('tickets/{id}', [TicketController::class, 'show']);
         Route::delete('tickets/{id}', [TicketController::class, 'destroy']);
 
+
+        //ads 
+        Route::get('/ads',  [AdController::class, 'index']);
+        Route::post('/ads/create', [AdController::class, 'store']);
+        Route::get('/ads/{ad}',  [AdController::class, 'show']);
+        Route::post('/ads/update/{ad}', [AdController::class, 'update']);
+        Route::delete('/ads/delete/{ad}', [AdController::class, 'destroy']);
+
         // --- Services & products ---
          Route::get('/services/search', [ServiceController::class, 'searchService']);
         Route::apiResource('services', ServiceController::class)->except(['update']);
