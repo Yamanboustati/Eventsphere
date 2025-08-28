@@ -42,7 +42,7 @@ class AppTheme {
 
   static AppBarTheme _appBarTheme(ColorScheme colors) {
     return AppBarTheme(
-      backgroundColor: colors.secondary,
+      backgroundColor: Colors.transparent,
       shadowColor: colors.shadow,
       iconTheme: IconThemeData(size: 35, color: colors.onSecondaryContainer),
       titleTextStyle: _textTheme(colors).titleLarge,
@@ -110,26 +110,31 @@ class AppTheme {
     return TextTheme(
       displayLarge: GoogleFonts.poppins(
         fontSize: 20,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w700,
         height: 46 / 40,
         color: colors.onSecondary,
       ),
       displayMedium: GoogleFonts.poppins(
         fontSize: 17,
+        fontWeight: FontWeight.w700,
+        height: 28 / 32,
+        color: colors.onSecondary,
+      ),
+      displaySmall: GoogleFonts.poppins(
+        fontSize: 15,
         fontWeight: FontWeight.w400,
         height: 28 / 32,
         color: colors.onSecondary,
       ),
-      displaySmall: null,
       headlineLarge: GoogleFonts.poppins(
         fontSize: 20,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w700,
         height: 34 / 28,
         color: colors.onSecondaryContainer,
       ),
       headlineMedium: GoogleFonts.poppins(
         fontSize: 17,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w700,
         height: 30 / 24,
         color: colors.onSecondaryContainer,
       ),
@@ -161,7 +166,7 @@ class AppTheme {
         fontSize: 20,
         fontWeight: FontWeight.w400,
         height: 28 / 22,
-        color: colors.onSecondary,
+        color: colors.onSecondaryContainer,
       ),
       bodyMedium: GoogleFonts.poppins(
         fontSize: 17,
@@ -188,7 +193,7 @@ class AppTheme {
         color: colors.onSecondary,
       ),
       labelSmall: GoogleFonts.poppins(
-        fontSize: 9,
+        fontSize: 12,
         fontWeight: FontWeight.w400,
         height: 20 / 12,
         color: colors.onSecondaryContainer,

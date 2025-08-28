@@ -13,6 +13,8 @@ class Res {
       _getAsset(context, 'page view 3.png');
   static String search(BuildContext context) =>
       _getAsset(context, 'search.png');
+  static String noConnection(BuildContext context) =>
+      _getAsset(context, 'error connection.png');
 
   static String _getAsset(BuildContext context, String fileName) {
     final brightness = Theme.of(context).brightness;

@@ -34,7 +34,7 @@ class User extends Authenticatable
         'is_verified',
     ];
 
-    protected $appends = ['name', 'permissions'];
+    protected $appends = ['name'];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -66,10 +66,10 @@ class User extends Authenticatable
         return $this->first_name . ' ' . $this->last_name;
     }
 
-    public function getPermissionsAttribute()
-    {
-        return $this->permissions()->pluck('name') ?? 'no-permissions';
-    }
+//    public function getPermissionsAttribute()
+//    {
+//        return $this->permissions()->pluck('name') ?? 'no-permissions';
+//    }
 
     public function wallet()
     {
