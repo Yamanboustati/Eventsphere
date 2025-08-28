@@ -72,4 +72,15 @@ public function getAverageRatingAttribute()
 {
     return round($this->reviews()->avg('rating'), 2) ?? 0;
 }
+ public function orders()
+    {
+        return $this->hasManyThrough(
+            Order::class,
+            EventService::class,
+            'event_id', 
+            'id',    
+            'id',       
+            'order_id'   
+        );
+    }
 }

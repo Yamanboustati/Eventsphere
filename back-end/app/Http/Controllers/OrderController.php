@@ -139,10 +139,17 @@ public function indexProviderOrder()
     'orders' => $orders]);
 }
 
-    public function indexOwnerOrder()
-    {    $status = request()->query('status'); 
-        $orders = $this->orderService->listOwnerOrders(Auth::id(),$status);
-        return response()->json([  'message' => __('messages.owner_orders_listed'),
-        'orders' => $orders]);
-    }
+  public function indexOwnerOrder()
+{
+    $eventId = request()->query('event_id');
+    $status = request()->query('status');
+
+    $orders = $this->orderService->listOwnerOrdersByEvent(Auth::id(), $eventId, $status);
+
+    return response()->json([
+        'message' => __('messages.owner_orders_listed'),
+        'orders' => $orders
+    ]);
+}
+
 }

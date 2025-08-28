@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Event;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\EventService;
@@ -148,14 +149,18 @@ $order->products()->create([
     return $query->get();
 }
 
-    public function listOwnerOrders(int $ownerId,?string $status=null)
+     public function listOwnerOrdersByEvent(int $ownerId, int $eventId, ?string $status = null)
     {
-       $query= Order::with(['service', 'products.product', 'owner'])
-            ->where('owner_id', $ownerId);
-            if ($status) {
-        $query->where('status', $status);
-    }
+        $event = Event::findOrFail($eventId);
 
-    return $query->get();
+        $ordersQuery = $event->orders()
+            ->where('owner_id', $ownerId)
+            ->with(['service', 'owner', 'products']);
+
+        if ($status) {
+            $ordersQuery->where('status', $status);
+        }
+
+        return $ordersQuery->get();
     }
 }
