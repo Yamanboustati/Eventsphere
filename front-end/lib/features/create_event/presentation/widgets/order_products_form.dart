@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/res.dart';
-import '../../domain/usecases/create_order.dart';
-import '../../../service/domain/entities/product.dart';
-
 import '../../../../core/util/app_context.dart';
+import '../../../service/domain/entities/product.dart';
+import '../../domain/usecases/create_order.dart';
 
 class OrderProductsForm extends StatefulWidget {
   final List<Product> products;

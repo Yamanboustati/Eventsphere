@@ -14,6 +14,13 @@ class CreateEventInitial extends CreateEventState {}
 
 class CreateEventLoading extends CreateEventState {}
 
+class PermissionSent extends CreateEventState {
+  final String message;
+  const PermissionSent(this.message);
+  @override
+  List<Object?> get props => [message];
+}
+
 class EventCategoriesLoaded extends CreateEventState {
   final List<EventCategory> categories;
   const EventCategoriesLoaded(this.categories);

@@ -10,6 +10,7 @@ import 'create_event_page.dart';
 
 // ignore: must_be_immutable
 class EventCategorySelectionPage extends StatefulWidget {
+  final bool isVenueSelected;
   final String type;
   late int? serviceId;
   late int? productId;
@@ -17,6 +18,7 @@ class EventCategorySelectionPage extends StatefulWidget {
   EventCategorySelectionPage({
     super.key,
     required this.type,
+    required this.isVenueSelected,
     this.serviceId,
     this.productId,
   });
@@ -86,6 +88,7 @@ class _EventCategorySelectionPageState
                                   type: widget.type,
                                   serviceId: widget.serviceId,
                                   productId: widget.productId,
+                                  isVenueSelected: widget.isVenueSelected,
                                 ),
                               );
                               if (result == true) {

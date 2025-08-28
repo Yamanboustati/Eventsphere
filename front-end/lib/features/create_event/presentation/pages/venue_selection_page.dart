@@ -51,7 +51,12 @@ class VenueSelectionPage extends StatelessWidget {
                 ),
               ),
               onPressed: () {
-                context.push(EventCategorySelectionPage(type: type));
+                context.push(
+                  EventCategorySelectionPage(
+                    type: type,
+                    isVenueSelected: false,
+                  ),
+                );
               },
               child: Text(
                 "yes, I have a venue",

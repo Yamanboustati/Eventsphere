@@ -20,6 +20,13 @@ class ServicesLoaded extends ServicesState {
   List<Object?> get props => [services];
 }
 
+class PermissionSent extends ServicesState {
+  final String message;
+  const PermissionSent(this.message);
+  @override
+  List<Object?> get props => [message];
+}
+
 class ServicesError extends ServicesState {
   final String message;
   const ServicesError(this.message);

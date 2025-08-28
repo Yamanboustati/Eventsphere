@@ -1,24 +1,26 @@
-import 'invitation_page.dart';
-
-import 'create_tickets_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/components/app_button.dart';
 import '../../../../core/util/app_context.dart';
+import '../../../home/presentation/pages/home_page.dart';
 import '../../../service/presentation/bloc/service_details_bloc/service_details_bloc.dart';
 import '../../../service/presentation/bloc/service_details_bloc/service_details_event.dart';
 import '../../../service/presentation/bloc/service_details_bloc/service_details_state.dart';
+import 'create_tickets_page.dart';
+import 'invitation_page.dart';
 import 'orders_services_page.dart';
 
 class OrdersCategoriesPage extends StatefulWidget {
   final int eventId;
   final String type;
+  final bool isFromMyEvent;
 
   const OrdersCategoriesPage({
     super.key,
     required this.eventId,
     required this.type,
+    required this.isFromMyEvent,
   });
 
   @override
@@ -96,6 +98,7 @@ class _OrdersCategoriesPageState extends State<OrdersCategoriesPage> {
                                   categoryId: category.id,
                                   type: widget.type,
                                   eventId: widget.eventId,
+                                  isFromMyEvent: widget.isFromMyEvent,
                                 ),
                               );
                             },
@@ -107,7 +110,9 @@ class _OrdersCategoriesPageState extends State<OrdersCategoriesPage> {
                   ),
                   AppButton(
                     onPressed: () {
-                      if (widget.type == "public") {
+                      if (widget.isFromMyEvent == true) {
+                        context.pushReplacement(HomePage());
+                      } else if (widget.type == "public") {
                         context.pushReplacement(
                           CreateTicketsPage(eventId: widget.eventId),
                         );

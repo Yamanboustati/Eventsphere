@@ -1,6 +1,4 @@
 import 'package:dartz/dartz.dart';
-import '../usecases/send_invitation_in.dart';
-import '../usecases/send_invitation_out.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../event_details/domain/entities/ticket.dart';
@@ -13,6 +11,9 @@ import '../usecases/delete_ticket.dart';
 import '../usecases/edit_ticket.dart';
 import '../usecases/get_services.dart';
 import '../usecases/get_tickets_owner.dart';
+import '../usecases/send_invitation_in.dart';
+import '../usecases/send_invitation_out.dart';
+import '../usecases/send_permission.dart';
 
 abstract class CreateEventRepository {
   Future<Either<Failure, String>> createEvent(CreateEventParams params);
@@ -40,4 +41,6 @@ abstract class CreateEventRepository {
   Future<Either<Failure, String>> sendInvitationOut(
     SendInvitationOutParams params,
   );
+
+  Future<Either<Failure, String>> sendPermission(SendPermissionParams params);
 }

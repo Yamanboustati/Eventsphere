@@ -1,10 +1,11 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/usecases/usecase.dart';
+import '../../../friends/domain/usecases/get_friends.dart';
 import '../../domain/usecases/send_invitation_in.dart';
 import '../../domain/usecases/send_invitation_out.dart';
 import 'invite_event.dart';
 import 'invite_state.dart';
-import '../../../friends/domain/usecases/get_friends.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class InviteBloc extends Bloc<InviteEvent, InviteState> {
   final SendInvitationOutUseCase inviteByEmail;

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../friends/domain/entities/friend.dart';
 
 abstract class InviteState extends Equatable {

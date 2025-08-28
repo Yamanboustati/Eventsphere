@@ -6,6 +6,7 @@ import '../../../../core/components/app_button.dart';
 import '../../../../core/util/app_context.dart';
 
 class CreateEventForm extends StatelessWidget {
+  final bool isVenueSelected;
   final GlobalKey<FormState> formKey;
   final TextEditingController titleController;
   final TextEditingController descController;
@@ -23,6 +24,7 @@ class CreateEventForm extends StatelessWidget {
 
   const CreateEventForm({
     super.key,
+    required this.isVenueSelected,
     required this.formKey,
     required this.titleController,
     required this.descController,
@@ -68,24 +70,25 @@ class CreateEventForm extends StatelessWidget {
                 return null;
               },
             ),
-            const SizedBox(height: 15),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  fixedSize: const Size(320, 50),
-                  backgroundColor: context.colors.tertiary,
-                  foregroundColor: context.colors.onSecondaryContainer,
+            if (isVenueSelected == false) const SizedBox(height: 15),
+            if (isVenueSelected == false)
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    fixedSize: const Size(320, 50),
+                    backgroundColor: context.colors.tertiary,
+                    foregroundColor: context.colors.onSecondaryContainer,
+                  ),
+                  icon: const Icon(Icons.location_on),
+                  label: Text(
+                    (latitude != null && longitude != null)
+                        ? 'Location Selected'
+                        : 'Select Location on Map',
+                  ),
+                  onPressed: onPickLocation,
                 ),
-                icon: const Icon(Icons.location_on),
-                label: Text(
-                  (latitude != null && longitude != null)
-                      ? 'Location Selected'
-                      : 'Select Location on Map',
-                ),
-                onPressed: onPickLocation,
               ),
-            ),
             const SizedBox(height: 15),
             SizedBox(
               width: double.infinity,
@@ -115,7 +118,7 @@ class CreateEventForm extends StatelessWidget {
                 label: Text(
                   (pickedStartDateTime != null)
                       ? 'Date & Time Selected: ${pickedStartDateTime!.toLocal()}'
-                      : 'Select Date & Time',
+                      : 'Select Start Date & Time',
                 ),
                 onPressed: onPickStartDateTime,
               ),
@@ -133,7 +136,7 @@ class CreateEventForm extends StatelessWidget {
                 label: Text(
                   (pickedEndDateTime != null)
                       ? 'Date & Time Selected: ${pickedEndDateTime!.toLocal()}'
-                      : 'Select Date & Time',
+                      : 'Select End Date & Time',
                 ),
                 onPressed: onPickEndDateTime,
               ),

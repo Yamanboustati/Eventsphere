@@ -17,6 +17,7 @@ import 'orders_categories_page.dart';
 
 // ignore: must_be_immutable
 class CreateEventPage extends StatefulWidget {
+  final bool isVenueSelected;
   final int categoryId;
   final String type;
   late int? serviceId;
@@ -24,6 +25,7 @@ class CreateEventPage extends StatefulWidget {
 
   CreateEventPage({
     super.key,
+    required this.isVenueSelected,
     required this.categoryId,
     required this.type,
     this.serviceId,
@@ -203,13 +205,21 @@ class _CreateEventPageState extends State<CreateEventPage> {
             } else {
               setState(() => isLoading = false);
               context.pushReplacement(
-                OrdersCategoriesPage(eventId: eventId!, type: widget.type),
+                OrdersCategoriesPage(
+                  eventId: eventId!,
+                  type: widget.type,
+                  isFromMyEvent: false,
+                ),
               );
             }
           } else if (state is OrderCreated) {
             setState(() => isLoading = false);
             context.pushReplacement(
-              OrdersCategoriesPage(eventId: eventId!, type: widget.type),
+              OrdersCategoriesPage(
+                eventId: eventId!,
+                type: widget.type,
+                isFromMyEvent: false,
+              ),
             );
           } else if (state is CreateEventLoading) {
             setState(() => isLoading = true);
@@ -235,6 +245,7 @@ class _CreateEventPageState extends State<CreateEventPage> {
           onSubmit: _submit,
           onPickStartDateTime: () => _pickDateTime(isStart: true),
           onPickEndDateTime: () => _pickDateTime(isStart: false),
+          isVenueSelected: widget.isVenueSelected,
         ),
       ),
     );

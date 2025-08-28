@@ -7,7 +7,7 @@ import '../../domain/entities/event.dart';
 
 class MyEventDetailsForm extends StatelessWidget {
   final Event event;
-  final Function(String eventId) onMyOrdersPressed;
+  final Function(String eventId, String type) onMyOrdersPressed;
   final Function(String eventId) onDeletePressed;
 
   const MyEventDetailsForm({
@@ -128,7 +128,7 @@ class MyEventDetailsForm extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 0),
               child: ElevatedButton(
-                onPressed: () => onMyOrdersPressed(event.id),
+                onPressed: () => onMyOrdersPressed(event.id, event.type),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: context.colors.primary,
                   padding: const EdgeInsets.symmetric(vertical: 14),

@@ -1,6 +1,4 @@
 import 'package:dartz/dartz.dart';
-import '../../domain/usecases/send_invitation_in.dart';
-import '../../domain/usecases/send_invitation_out.dart';
 
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
@@ -16,6 +14,9 @@ import '../../domain/usecases/delete_ticket.dart';
 import '../../domain/usecases/edit_ticket.dart';
 import '../../domain/usecases/get_services.dart';
 import '../../domain/usecases/get_tickets_owner.dart';
+import '../../domain/usecases/send_invitation_in.dart';
+import '../../domain/usecases/send_invitation_out.dart';
+import '../../domain/usecases/send_permission.dart';
 import '../datasources/create_event_remote_data_source.dart';
 
 class CreateEventRepositoryImpl implements CreateEventRepository {
@@ -150,6 +151,19 @@ class CreateEventRepositoryImpl implements CreateEventRepository {
         token!,
       );
       return Right(remoteSendInvitationOut);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> sendPermission(
+    SendPermissionParams params,
+  ) async {
+    try {
+      final token = await localDataSource.getToken();
+      final remoteSendPermission = await remote.sendPermission(params, token!);
+      return Right(remoteSendPermission);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     }

@@ -13,8 +13,10 @@ class EditEventForm extends StatelessWidget {
   final double? longitude;
   final File? pickedImage;
   final bool isLoading;
-  final DateTime? pickedDateTime;
-  final VoidCallback onPickDateTime;
+  final DateTime? pickedStartDateTime;
+  final DateTime? pickedEndDateTime;
+  final VoidCallback onPickStartDateTime;
+  final VoidCallback onPickEndDateTime;
   final VoidCallback onPickLocation;
   final VoidCallback onPickImage;
   final VoidCallback onSubmit;
@@ -29,9 +31,11 @@ class EditEventForm extends StatelessWidget {
     required this.pickedImage,
     required this.isLoading,
     required this.onPickLocation,
-    required this.onPickDateTime,
+    required this.onPickStartDateTime,
+    required this.onPickEndDateTime,
     required this.onPickImage,
-    required this.pickedDateTime,
+    required this.pickedStartDateTime,
+    required this.pickedEndDateTime,
     required this.onSubmit,
   });
 
@@ -55,7 +59,7 @@ class EditEventForm extends StatelessWidget {
               controller: titleController,
               decoration: _inputDecoration(context, hintText: 'Event Name'),
             ),
-            const SizedBox(height: 25),
+            const SizedBox(height: 15),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
@@ -73,7 +77,7 @@ class EditEventForm extends StatelessWidget {
                 onPressed: onPickLocation,
               ),
             ),
-            const SizedBox(height: 25),
+            const SizedBox(height: 15),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
@@ -89,7 +93,7 @@ class EditEventForm extends StatelessWidget {
                 onPressed: onPickImage,
               ),
             ),
-            const SizedBox(height: 25),
+            const SizedBox(height: 15),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
@@ -100,14 +104,32 @@ class EditEventForm extends StatelessWidget {
                 ),
                 icon: const Icon(Icons.calendar_today),
                 label: Text(
-                  (pickedDateTime != null)
-                      ? 'Date & Time Selected: ${pickedDateTime!.toLocal()}'
+                  (pickedStartDateTime != null)
+                      ? 'Date & Time Selected: ${pickedStartDateTime!.toLocal()}'
                       : 'Select Date & Time',
                 ),
-                onPressed: onPickDateTime,
+                onPressed: onPickStartDateTime,
               ),
             ),
-            const SizedBox(height: 25),
+            const SizedBox(height: 15),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  fixedSize: const Size(320, 50),
+                  backgroundColor: context.colors.tertiary,
+                  foregroundColor: context.colors.onSecondaryContainer,
+                ),
+                icon: const Icon(Icons.calendar_today),
+                label: Text(
+                  (pickedEndDateTime != null)
+                      ? 'Date & Time Selected: ${pickedEndDateTime!.toLocal()}'
+                      : 'Select Date & Time',
+                ),
+                onPressed: onPickEndDateTime,
+              ),
+            ),
+            const SizedBox(height: 15),
             TextFormField(
               controller: descController,
               decoration: _inputDecoration(context, hintText: 'Description'),
@@ -117,7 +139,7 @@ class EditEventForm extends StatelessWidget {
             AppButton(
               onPressed: onSubmit,
               isLoading: isLoading,
-              text: 'Edit Service',
+              text: 'Edit Event',
             ),
           ],
         ),

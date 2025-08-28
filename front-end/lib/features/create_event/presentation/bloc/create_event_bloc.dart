@@ -6,6 +6,7 @@ import '../../domain/usecases/create_event.dart';
 import '../../domain/usecases/create_order.dart';
 import '../../domain/usecases/get_event_categories.dart';
 import '../../domain/usecases/get_services.dart';
+import '../../domain/usecases/send_permission.dart';
 import 'create_event_event.dart';
 import 'create_event_state.dart';
 
@@ -14,18 +15,21 @@ class CreateEventBloc extends Bloc<CreateEventEvent, CreateEventState> {
   final CreateEventUseCase createEvent;
   final CreateOrderUseCase createOrder;
   final GetServicesUseCase getServices;
+  final SendPermissionUseCase sendPermission;
 
   CreateEventBloc({
     required this.getEventCategories,
     required this.createEvent,
     required this.createOrder,
     required this.getServices,
+    required this.sendPermission,
   }) : super(CreateEventInitial()) {
     on<GetEventCategoriesEvent>(_onGetEventCategoriesEvent);
     on<CreateOneEventEvent>(_onCreateOneEventEvent);
     on<CreateOrderEvent>(_onCreateOrderEvent);
     on<GetServicesEvent>(_onGetServicesEvent);
     on<ResetCreateEvent>(_onResetCreateEvent);
+    on<SendPermissionEvent>(_onSendPermissionEvent);
   }
 
   Future<void> _onResetCreateEvent(
@@ -80,6 +84,18 @@ class CreateEventBloc extends Bloc<CreateEventEvent, CreateEventState> {
     result.fold(
       (failure) => emit(CreateEventError(_mapFailureToMessage(failure))),
       (services) => emit(ServicesFetched(services)),
+    );
+  }
+
+  Future<void> _onSendPermissionEvent(
+    SendPermissionEvent event,
+    Emitter<CreateEventState> emit,
+  ) async {
+    emit(CreateEventLoading());
+    final result = await sendPermission(params: event.params);
+    result.fold(
+      (failure) => emit(CreateEventError(_mapFailureToMessage(failure))),
+      (message) => emit(PermissionSent(message)),
     );
   }
 

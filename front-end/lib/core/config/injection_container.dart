@@ -1,7 +1,4 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
-import '../../features/create_event/domain/usecases/send_invitation_in.dart';
-import '../../features/create_event/domain/usecases/send_invitation_out.dart';
-import '../../features/create_event/presentation/bloc/invite_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,7 +28,11 @@ import '../../features/create_event/domain/usecases/edit_ticket.dart';
 import '../../features/create_event/domain/usecases/get_event_categories.dart';
 import '../../features/create_event/domain/usecases/get_services.dart';
 import '../../features/create_event/domain/usecases/get_tickets_owner.dart';
+import '../../features/create_event/domain/usecases/send_invitation_in.dart';
+import '../../features/create_event/domain/usecases/send_invitation_out.dart';
+import '../../features/create_event/domain/usecases/send_permission.dart';
 import '../../features/create_event/presentation/bloc/create_event_bloc.dart';
+import '../../features/create_event/presentation/bloc/invite_bloc.dart';
 import '../../features/create_event/presentation/bloc/ticket_owner_bloc.dart';
 import '../../features/event_details/data/datasource/event_details_remote_data_source.dart';
 import '../../features/event_details/data/repositories/event_details_repository_impl.dart';
@@ -299,7 +300,9 @@ Future<void> init() async {
 
   //! Features - Service
   // blocs
-  getIt.registerFactory(() => ServicesBloc(getServices: getIt()));
+  getIt.registerFactory(
+    () => ServicesBloc(getServices: getIt(), sendPermission: getIt()),
+  );
   getIt.registerFactory(
     () => ServiceDetailsBloc(
       getOneService: getIt(),
@@ -411,6 +414,7 @@ Future<void> init() async {
       createEvent: getIt(),
       createOrder: getIt(),
       getServices: getIt(),
+      sendPermission: getIt(),
     ),
   );
   getIt.registerFactory(
@@ -447,6 +451,7 @@ Future<void> init() async {
   getIt.registerLazySingleton(
     () => SendInvitationOutUseCase(repository: getIt()),
   );
+  getIt.registerLazySingleton(() => SendPermissionUseCase(repository: getIt()));
   // Repository
   getIt.registerLazySingleton<CreateEventRepository>(
     () => CreateEventRepositoryImpl(remote: getIt(), localDataSource: getIt()),

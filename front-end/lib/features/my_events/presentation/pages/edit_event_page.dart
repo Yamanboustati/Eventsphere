@@ -31,9 +31,10 @@ class _EditEventPageState extends State<EditEventPage> {
   double? _latitude;
   double? _longitude;
   File? _pickedImage;
-  DateTime? _pickedDateTime;
+  DateTime? _pickedStartDateTime;
+  DateTime? _pickedEndDateTime;
 
-  Future<void> _pickDateTime() async {
+  Future<void> _pickDateTime({required bool isStart}) async {
     final DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
@@ -98,7 +99,11 @@ class _EditEventPageState extends State<EditEventPage> {
         );
 
         setState(() {
-          _pickedDateTime = combinedDateTime;
+          if (isStart) {
+            _pickedStartDateTime = combinedDateTime;
+          } else {
+            _pickedEndDateTime = combinedDateTime;
+          }
         });
       }
     }
@@ -135,8 +140,9 @@ class _EditEventPageState extends State<EditEventPage> {
               : _descController.text.trim(),
       latitude: _latitude,
       longitude: _longitude,
-      photo: _pickedImage?.path,
-      date: _pickedDateTime?.toIso8601String(),
+      bannerImage: _pickedImage?.path,
+      startDatetime: _pickedStartDateTime?.toIso8601String(),
+      endDatetime: _pickedEndDateTime?.toIso8601String(),
     );
     context.read<MyEventDetailsBloc>().add(UpdateMyEventEvent(params: params));
   }
@@ -173,11 +179,13 @@ class _EditEventPageState extends State<EditEventPage> {
           longitude: _longitude,
           pickedImage: _pickedImage,
           isLoading: isLoading,
-          pickedDateTime: _pickedDateTime,
+          pickedStartDateTime: _pickedStartDateTime,
+          pickedEndDateTime: _pickedEndDateTime,
           onPickLocation: _pickLocation,
           onPickImage: _pickImage,
           onSubmit: _submit,
-          onPickDateTime: _pickDateTime,
+          onPickStartDateTime: () => _pickDateTime(isStart: true),
+          onPickEndDateTime: () => _pickDateTime(isStart: false),
         ),
       ),
     );

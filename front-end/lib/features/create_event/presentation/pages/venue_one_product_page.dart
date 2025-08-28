@@ -54,6 +54,7 @@ class _VenueOneProductPageState extends State<VenueOneProductPage> {
         type: type,
         serviceId: int.tryParse(serviceId),
         productId: int.tryParse(productId),
+        isVenueSelected: true,
       ),
     );
     if (result == true) {

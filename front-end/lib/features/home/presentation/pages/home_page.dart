@@ -1,3 +1,4 @@
+import '../../../create_event/presentation/pages/event_permission_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -148,7 +149,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                     onPressed: () {
                       setState(() => _showEventButtons = false);
-                      context.push(VenueSelectionPage(type: 'public'));
+                      context.push(EventPermissionPage(type: 'public'));
                     },
                     label: Text(
                       "Public",

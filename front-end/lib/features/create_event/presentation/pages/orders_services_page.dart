@@ -15,12 +15,14 @@ class OrdersServicesPage extends StatefulWidget {
   final String type;
   final int eventId;
   final int categoryId;
+  final bool isFromMyEvent;
 
   const OrdersServicesPage({
     super.key,
     required this.type,
     required this.eventId,
     required this.categoryId,
+    required this.isFromMyEvent,
   });
 
   @override
@@ -52,6 +54,7 @@ class _OrdersServicesPageState extends State<OrdersServicesPage> {
         type: type,
         serviceId: int.tryParse(serviceId)!,
         eventId: int.tryParse(eventId)!,
+        isFromMyEvent: widget.isFromMyEvent,
       ),
     );
     if (result == true) {

@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../domain/usecases/send_invitation_in.dart';
-import '../../domain/usecases/send_invitation_out.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
@@ -18,6 +16,9 @@ import '../../domain/usecases/delete_ticket.dart';
 import '../../domain/usecases/edit_ticket.dart';
 import '../../domain/usecases/get_services.dart';
 import '../../domain/usecases/get_tickets_owner.dart';
+import '../../domain/usecases/send_invitation_in.dart';
+import '../../domain/usecases/send_invitation_out.dart';
+import '../../domain/usecases/send_permission.dart';
 
 abstract class CreateEventRemoteDataSource {
   Future<List<EventCategoryModel>> getEventCategories(String token);
@@ -44,7 +45,12 @@ abstract class CreateEventRemoteDataSource {
 
   Future<String> sendInvitationIn(SendInvitationInParams params, String token);
 
-  Future<String> sendInvitationOut(SendInvitationOutParams params, String token);
+  Future<String> sendInvitationOut(
+    SendInvitationOutParams params,
+    String token,
+  );
+
+  Future<String> sendPermission(SendPermissionParams params, String token);
 }
 
 class CreateEventRemoteDataSourceImpl implements CreateEventRemoteDataSource {
@@ -316,9 +322,12 @@ class CreateEventRemoteDataSourceImpl implements CreateEventRemoteDataSource {
       );
     }
   }
-  
+
   @override
-  Future<String> sendInvitationOut(SendInvitationOutParams params, String token) async {
+  Future<String> sendInvitationOut(
+    SendInvitationOutParams params,
+    String token,
+  ) async {
     final uri = Uri.parse('$baseUrl/api/invitations/send');
 
     final request = http.MultipartRequest('POST', uri);
@@ -338,6 +347,57 @@ class CreateEventRemoteDataSourceImpl implements CreateEventRemoteDataSource {
       throw ServerException(
         message:
             jsonDecode(response.body)['message'] ?? 'failed to send invitation',
+      );
+    }
+  }
+
+  @override
+  Future<String> sendPermission(
+    SendPermissionParams params,
+    String token,
+  ) async {
+    final uri = Uri.parse('$baseUrl/api/account/promotion');
+
+    final request = http.MultipartRequest('POST', uri);
+
+    request.headers['Authorization'] = 'Bearer $token';
+
+    request.fields['permission'] = params.permissionType;
+
+    final file = File(params.personalIdentityCard);
+    final ext = file.path.split('.').last.toLowerCase();
+
+    MediaType contentType;
+
+    if (ext == 'pdf') {
+      contentType = MediaType('application', 'pdf');
+    } else if (['jpg', 'jpeg'].contains(ext)) {
+      contentType = MediaType('image', 'jpeg');
+    } else if (ext == 'png') {
+      contentType = MediaType('image', 'png');
+    } else {
+      contentType = MediaType('application', 'octet-stream');
+    }
+
+    request.files.add(
+      await http.MultipartFile.fromPath(
+        'personal_identity_card',
+        file.path,
+        contentType: contentType,
+      ),
+    );
+
+    final streamedResponse = await request.send();
+    final response = await http.Response.fromStream(streamedResponse);
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      return data['message'];
+    } else {
+      throw ServerException(
+        message:
+            jsonDecode(response.body)['message'] ??
+            'failed to send permissions',
       );
     }
   }

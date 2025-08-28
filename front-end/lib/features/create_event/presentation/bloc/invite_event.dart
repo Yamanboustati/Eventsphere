@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../domain/usecases/send_invitation_in.dart';
 import '../../domain/usecases/send_invitation_out.dart';
 
