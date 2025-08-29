@@ -30,8 +30,7 @@ use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\NotificationController;
 use App\Services\FcmService;
 
-Route::post('devices/register', [DeviceController::class, 'register']);
-Route::post('devices/unregister', [DeviceController::class, 'unregister']);
+
 Route::middleware(Localization::class)->group(function () {
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
@@ -43,6 +42,8 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 });
 Route::middleware(['auth:sanctum', Localization::class])->group(function () {
 
+Route::post('devices/register', [DeviceController::class, 'register']);
+Route::post('devices/unregister', [DeviceController::class, 'unregister']);
     // Routes For Users
     Route::middleware('role:user')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Service extends Model
 {
@@ -21,7 +22,15 @@ class Service extends Model
 
         'is_available' => 'boolean',
     ];
-    protected $appends = ['average_rating'];
+    protected $appends = ['average_rating','is_favorited'];
+     public function getIsFavoritedAttribute()
+    {
+        if (Auth::check()) {
+            return $this->favorites()->where('user_id', Auth::id())->exists();
+        }
+        return false;
+    }
+       
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');

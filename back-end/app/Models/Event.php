@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Event extends Model
 {
@@ -28,7 +29,16 @@ class Event extends Model
         'is_charity' => 'boolean',
     ];
 
-      protected $appends = ['average_rating'];
+      protected $appends = ['average_rating','is_favorited'];
+     public function getIsFavoritedAttribute()
+    {
+        if (Auth::check()) {
+            return $this->favorites()->where('user_id', Auth::id())->exists();
+        }
+        return false;
+    }
+        
+       
     public function category (){
         return $this -> belongsTo(Category::class,'category_id');
 
