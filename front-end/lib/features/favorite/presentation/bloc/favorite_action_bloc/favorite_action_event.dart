@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../domain/usecases/add_favorite.dart';
 
 abstract class FavoriteActionEvent extends Equatable {

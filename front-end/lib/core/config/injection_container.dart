@@ -1,4 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
+import '../../features/my_events/domain/usecases/event_analytics_private.dart';
+import '../../features/my_events/domain/usecases/event_analytics_public.dart';
 import '../../features/favorite/data/datasources/favorite_remote_data_source.dart';
 import '../../features/favorite/data/repositories/favorite_repository_impl.dart';
 import '../../features/favorite/domain/repositories/favorite_repository.dart';
@@ -383,6 +385,8 @@ Future<void> init() async {
       getMyEvent: getIt(),
       updateMyEvent: getIt(),
       deleteMyEvent: getIt(),
+      eventAnalyticsPublic: getIt(),
+      eventAnalyticsPrivate: getIt(),
     ),
   );
   getIt.registerFactory(
@@ -410,6 +414,12 @@ Future<void> init() async {
     () => GetRejectedOrdersUseCase(repository: getIt()),
   );
   getIt.registerLazySingleton(() => CheckInUseCase(repository: getIt()));
+  getIt.registerLazySingleton(
+    () => EventAnalyticsPublicUseCase(repository: getIt()),
+  );
+  getIt.registerLazySingleton(
+    () => EventAnalyticsPrivateUseCase(repository: getIt()),
+  );
   // Repository
   getIt.registerLazySingleton<MyEventRepository>(
     () => MyEventRepositoryImpl(remote: getIt(), localDataSource: getIt()),

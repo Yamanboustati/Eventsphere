@@ -1,4 +1,7 @@
 import 'package:dartz/dartz.dart';
+import '../../domain/entities/event_analytics_private.dart';
+import '../../domain/entities/event_analytics_public.dart';
+import '../../domain/usecases/event_analytics_public.dart';
 import '../../domain/usecases/check_in.dart';
 
 import '../../../../core/error/exceptions.dart';
@@ -112,6 +115,38 @@ class MyEventRepositoryImpl implements MyEventRepository {
       final token = await localDataSource.getToken();
       final remoteCheckIn = await remote.checkIn(params, token!);
       return Right(remoteCheckIn);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, EventAnalyticsPrivate>> eventAnalyticsPrivate(
+    EventAnalyticsParams params,
+  ) async {
+    try {
+      final token = await localDataSource.getToken();
+      final remoteEventAnalyticsPrivate = await remote.eventAnalyticsPrivate(
+        params,
+        token!,
+      );
+      return Right(remoteEventAnalyticsPrivate);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, EventAnalyticsPublic>> eventAnalyticsPublic(
+    EventAnalyticsParams params,
+  ) async {
+    try {
+      final token = await localDataSource.getToken();
+      final remoteEventAnalyticsPublic = await remote.eventAnalyticsPublic(
+        params,
+        token!,
+      );
+      return Right(remoteEventAnalyticsPublic);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     }

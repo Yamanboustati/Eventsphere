@@ -1,8 +1,8 @@
-import '../../../favorite/presentation/pages/favorite_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/util/app_context.dart';
+import '../../../favorite/presentation/pages/favorite_page.dart';
 import '../../../friends/presentation/pages/friends_page.dart';
 import '../../../service/presentation/pages/service_permission_page.dart';
 import '../../subfeatures/profile/presentation/bloc/profile_bloc.dart';

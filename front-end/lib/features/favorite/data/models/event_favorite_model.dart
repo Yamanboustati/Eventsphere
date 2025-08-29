@@ -1,5 +1,4 @@
 import '../../../../core/config/app_config.dart';
-
 import '../../domain/entities/event_favorite.dart';
 
 class EventFavoriteModel extends EventFavorite {

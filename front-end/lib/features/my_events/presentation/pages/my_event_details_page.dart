@@ -1,4 +1,5 @@
-import 'package:eventsphere/features/my_events/presentation/pages/qr_scanner_page.dart';
+import 'event_analytics_public_page.dart';
+import 'qr_scanner_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -70,6 +71,14 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
     context.read<MyEventDetailsBloc>().add(DeleteMyEventEvent(params: params));
   }
 
+  void _navigateToEventAnalyticsPage(String eventId, String type) {
+    if (type == "public") {
+      context.push(EventAnalyticsPublicPage(eventId: int.tryParse(eventId)!));
+    } else if (type == "private") {
+      context.push(InvitationPage(eventId: int.tryParse(eventId)!));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -115,6 +124,7 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
               onMyOrdersPressed: _navigateToMyOrders,
               onDeletePressed: _deleteProduct,
               onTicketOrInvitationPressed: _navigateToMyTicketsOrMyInvitations,
+              onEventDetailsPressed: _navigateToEventAnalyticsPage,
             );
           } else if (state is MyEventDetailsError) {
             return Center(child: Text(state.message));

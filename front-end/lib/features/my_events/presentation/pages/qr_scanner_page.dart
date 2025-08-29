@@ -1,4 +1,4 @@
-import 'package:eventsphere/core/config/app_config.dart';
+import '../../../../core/config/app_config.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
 import '../../domain/usecases/check_in.dart';

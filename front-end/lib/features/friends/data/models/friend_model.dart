@@ -1,5 +1,4 @@
 import '../../../../core/config/app_config.dart';
-
 import '../../domain/entities/friend.dart';
 
 // ignore: must_be_immutable

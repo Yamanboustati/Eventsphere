@@ -1,4 +1,7 @@
 import 'package:dartz/dartz.dart';
+import '../entities/event_analytics_private.dart';
+import '../entities/event_analytics_public.dart';
+import '../usecases/event_analytics_public.dart';
 import '../usecases/check_in.dart';
 
 import '../../../../core/error/failures.dart';
@@ -35,4 +38,12 @@ abstract class MyEventRepository {
   );
 
   Future<Either<Failure, String>> checkIn(CheckInParams params);
+
+  Future<Either<Failure, EventAnalyticsPublic>> eventAnalyticsPublic(
+    EventAnalyticsParams params,
+  );
+
+  Future<Either<Failure, EventAnalyticsPrivate>> eventAnalyticsPrivate(
+    EventAnalyticsParams params,
+  );
 }

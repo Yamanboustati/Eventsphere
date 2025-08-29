@@ -10,6 +10,7 @@ class MyEventDetailsForm extends StatelessWidget {
   final Function(String eventId, String type) onMyOrdersPressed;
   final Function(String eventId) onDeletePressed;
   final Function(String eventId, String type) onTicketOrInvitationPressed;
+  final Function(String eventId, String type) onEventDetailsPressed;
 
   const MyEventDetailsForm({
     super.key,
@@ -17,6 +18,7 @@ class MyEventDetailsForm extends StatelessWidget {
     required this.onMyOrdersPressed,
     required this.onDeletePressed,
     required this.onTicketOrInvitationPressed,
+    required this.onEventDetailsPressed,
   });
 
   @override
@@ -206,8 +208,7 @@ class MyEventDetailsForm extends StatelessWidget {
                 height: 100,
                 width: 80,
                 child: ElevatedButton(
-                  onPressed:
-                      () => onTicketOrInvitationPressed(event.id, event.type),
+                  onPressed: () => onEventDetailsPressed(event.id, event.type),
                   style: ButtonStyle(
                     elevation: WidgetStateProperty.all(5),
                     backgroundColor: WidgetStateProperty.all(

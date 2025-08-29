@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import '../../domain/entities/event_analytics_private.dart';
+import '../../domain/entities/event_analytics_public.dart';
 
 import '../../domain/entities/event.dart';
 
@@ -32,6 +34,22 @@ class MyEventDeleted extends MyEventDetailsState {
   const MyEventDeleted(this.message);
   @override
   List<Object?> get props => [message];
+}
+
+class EventAnalyticsPublicLoaded extends MyEventDetailsState {
+  final EventAnalyticsPublic analytics;
+  const EventAnalyticsPublicLoaded(this.analytics);
+
+  @override
+  List<Object?> get props => [analytics];
+}
+
+class EventAnalyticsPrivateLoaded extends MyEventDetailsState {
+  final EventAnalyticsPrivate analytics;
+  const EventAnalyticsPrivateLoaded(this.analytics);
+
+  @override
+  List<Object?> get props => [analytics];
 }
 
 class MyEventDetailsError extends MyEventDetailsState {

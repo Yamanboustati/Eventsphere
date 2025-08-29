@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import '../../../../../../core/notifications/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../../../core/components/app_input.dart';
+import '../../../../../../core/notifications/notification_service.dart';
 import '../../../../../../core/util/app_context.dart';
 import '../../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../../../auth/presentation/bloc/auth_event.dart';

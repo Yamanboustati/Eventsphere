@@ -1,6 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import '../models/event_analytics_private_model.dart';
+import '../models/event_analytics_public_model.dart';
+import '../../domain/usecases/event_analytics_public.dart';
+
 import '../../domain/usecases/check_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
@@ -43,6 +47,16 @@ abstract class MyEventRemoteDataSource {
   );
 
   Future<String> checkIn(CheckInParams params, String token);
+
+  Future<EventAnalyticsPublicModel> eventAnalyticsPublic(
+    EventAnalyticsParams params,
+    String token,
+  );
+
+  Future<EventAnalyticsPrivateModel> eventAnalyticsPrivate(
+    EventAnalyticsParams params,
+    String token,
+  );
 }
 
 class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
@@ -258,8 +272,6 @@ class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
 
     request.headers['Authorization'] = 'Bearer $token';
 
-    print("$token--------------------------");
-
     request.fields['token'] = params.token;
 
     final streamedResponse = await request.send();
@@ -268,6 +280,54 @@ class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
     if (response.statusCode == 200) {
       final body = jsonDecode(response.body);
       return body['message'];
+    } else {
+      throw ServerException(
+        message: jsonDecode(response.body)['message'] ?? 'Unknown error',
+      );
+    }
+  }
+
+  @override
+  Future<EventAnalyticsPrivateModel> eventAnalyticsPrivate(
+    EventAnalyticsParams params,
+    String token,
+  ) async {
+    final uri = Uri.parse('$baseUrl/api/events/${params.eventId}/analytics');
+
+    final request = http.MultipartRequest('GET', uri);
+
+    request.headers['Authorization'] = 'Bearer $token';
+
+    final streamedResponse = await request.send();
+    final response = await http.Response.fromStream(streamedResponse);
+
+    if (response.statusCode == 200) {
+      final body = jsonDecode(response.body);
+      return EventAnalyticsPrivateModel.fromJson(body['data']);
+    } else {
+      throw ServerException(
+        message: jsonDecode(response.body)['message'] ?? 'Unknown error',
+      );
+    }
+  }
+
+  @override
+  Future<EventAnalyticsPublicModel> eventAnalyticsPublic(
+    EventAnalyticsParams params,
+    String token,
+  ) async {
+    final uri = Uri.parse('$baseUrl/api/events/${params.eventId}/analytics');
+
+    final request = http.MultipartRequest('GET', uri);
+
+    request.headers['Authorization'] = 'Bearer $token';
+
+    final streamedResponse = await request.send();
+    final response = await http.Response.fromStream(streamedResponse);
+
+    if (response.statusCode == 200) {
+      final body = jsonDecode(response.body);
+      return EventAnalyticsPublicModel.fromJson(body['data']);
     } else {
       throw ServerException(
         message: jsonDecode(response.body)['message'] ?? 'Unknown error',

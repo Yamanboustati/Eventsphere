@@ -1,12 +1,13 @@
 import 'package:dartz/dartz.dart';
-import '../../../auth/data/datasources/auth_local_data_source.dart';
-import '../../domain/usecases/add_favorite.dart';
-import '../../domain/usecases/get_favorites.dart';
+
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/network/network_info.dart';
+import '../../../auth/data/datasources/auth_local_data_source.dart';
 import '../../domain/entities/favorite.dart';
 import '../../domain/repositories/favorite_repository.dart';
+import '../../domain/usecases/add_favorite.dart';
+import '../../domain/usecases/get_favorites.dart';
 import '../datasources/favorite_remote_data_source.dart';
 
 class FavoriteRepositoryImpl implements FavoriteRepository {
