@@ -1,9 +1,12 @@
+import '../../../create_event/presentation/pages/event_permission_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/util/app_context.dart';
+import '../../../create_event/presentation/pages/venue_selection_page.dart';
 import '../../../my_events/presentation/pages/my_events_page.dart';
+import '../../../my_tickets/presentation/pages/my_tickets_page.dart';
 import '../../../search/presentation/pages/search_page.dart';
 import '../bloc/home_bloc.dart';
 import '../bloc/home_event.dart';
@@ -19,13 +22,14 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
+  bool _showEventButtons = false;
 
   final List<Widget> _pages = [
     HomeTab(),
     SearchPage(),
-    AddTab(),
+    Container(),
     MyEventsPage(),
-    TicketTab(),
+    MyTicketsPage(),
   ];
 
   late List<String> _titles;
@@ -100,7 +104,74 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
       drawer: const AppDrawer(),
-      body: _pages[_currentIndex],
+      body: Stack(
+        alignment: Alignment.center,
+        children: [
+          _pages[_currentIndex],
+          if (_showEventButtons) ...[
+            Positioned.fill(
+              child: GestureDetector(
+                onTap: () {
+                  setState(() => _showEventButtons = false);
+                },
+                child: Container(color: context.colors.primaryContainer),
+              ),
+            ),
+            Positioned(
+              bottom: 20,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FloatingActionButton.extended(
+                    heroTag: "privateBtn",
+                    backgroundColor: context.colors.onSurface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100),
+                      side: BorderSide(
+                        color: context.colors.primary,
+                        width: 2, // border width
+                      ),
+                    ),
+                    onPressed: () {
+                      setState(() => _showEventButtons = false);
+                      context.push(VenueSelectionPage(type: 'private'));
+                    },
+                    label: Text(
+                      "Private",
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: context.colors.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  FloatingActionButton.extended(
+                    heroTag: "publicBtn",
+                    backgroundColor: context.colors.onSurface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100),
+                      side: BorderSide(color: context.colors.primary, width: 2),
+                    ),
+                    onPressed: () {
+                      setState(() => _showEventButtons = false);
+                      context.push(EventPermissionPage(type: 'public'));
+                    },
+                    label: Text(
+                      "Public",
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: context.colors.primary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -115,12 +186,19 @@ class _HomePageState extends State<HomePage> {
           backgroundColor: Colors.transparent,
           currentIndex: _currentIndex,
           onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-              if (index == 0) {
-                _loadHomePage();
-              }
-            });
+            if (index == 2) {
+              setState(() {
+                _showEventButtons = !_showEventButtons;
+              });
+            } else {
+              setState(() {
+                _currentIndex = index;
+                _showEventButtons = false;
+                if (index == 0) {
+                  _loadHomePage();
+                }
+              });
+            }
           },
           selectedItemColor: context.colors.onSecondary,
           unselectedItemColor: context.colors.onSecondaryContainer,

@@ -1,18 +1,16 @@
-import 'package:eventsphere/features/favorite/presentation/pages/favorite_page.dart';
-
-import '../widgets/drawer_header_section.dart';
-import '../widgets/drawer_menu_item.dart';
+import '../../../service/presentation/pages/service_permission_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/util/app_context.dart';
 import '../../../friends/presentation/pages/friends_page.dart';
-import '../../../service/presentation/pages/my_services_page.dart';
 import '../../subfeatures/profile/presentation/bloc/profile_bloc.dart';
 import '../../subfeatures/profile/presentation/bloc/profile_event.dart';
 import '../../subfeatures/profile/presentation/bloc/profile_state.dart';
 import '../../subfeatures/profile/presentation/pages/profile_page.dart';
 import '../../subfeatures/wallet/presentation/pages/wallet_page.dart';
+import '../widgets/drawer_header_section.dart';
+import '../widgets/drawer_menu_item.dart';
 
 class AppDrawer extends StatefulWidget {
   const AppDrawer({super.key});
@@ -56,7 +54,7 @@ class _AppDrawerState extends State<AppDrawer> {
         DrawerMenuItem(
           icon: Icons.real_estate_agent,
           title: 'My services',
-          onTap: () => context.push(const MyServicesPage()),
+          onTap: () => context.push(const ServicePermissionPage()),
         ),
         DrawerMenuItem(
           icon: Icons.people,
@@ -70,7 +68,7 @@ class _AppDrawerState extends State<AppDrawer> {
         ),
         DrawerMenuItem(
           icon: Icons.bookmark_outlined,
-          title: 'Saved events',
+          title: 'Favourites',
           onTap: () {},
         ),
         DrawerMenuItem(
@@ -82,11 +80,6 @@ class _AppDrawerState extends State<AppDrawer> {
           icon: Icons.calendar_today_rounded,
           title: 'Recent events',
           onTap: () {},
-        ),
-        DrawerMenuItem(
-          icon: Icons.favorite,
-          title: 'My favorite',
-          onTap: () => context.push(const FavoritePage()),
         ),
       ],
     );

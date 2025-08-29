@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Event;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\EventService;
@@ -104,16 +105,16 @@ $order->products()->create([
         $order = Order::with('service', 'owner.wallet')->findOrFail($orderId);
 
         if ($order->status === 'accepted' || $order->payment_status === 'paid') {
-            throw new \RuntimeException('Order already accepted or paid.');
+            throw new RuntimeException('Order already accepted or paid.');
         }
 
         Auth::setUser($order->owner);
-        $paymentResponse = app(\App\Http\Controllers\PaymentController::class)
+        $paymentResponse = app(PaymentController::class)
             ->payForOrder(new Request(['order_id' => $order->id]));
 
         if ($paymentResponse->getStatusCode() !== 200) {
             Auth::setUser($provider);
-            throw new \RuntimeException('Payment failed.');
+            throw new RuntimeException('Payment failed.');
         }
 
         Auth::setUser($provider);
@@ -126,7 +127,7 @@ $order->products()->create([
     {
         $order = Order::with('service')->findOrFail($orderId);
         if ($order->status === 'accepted' || $order->payment_status === 'paid') {
-            throw new \RuntimeException('Cannot reject paid or accepted order.');
+            throw new RuntimeException('Cannot reject paid or accepted order.');
         }
 
         $order->update(['status' => 'rejected']);
@@ -148,14 +149,18 @@ $order->products()->create([
     return $query->get();
 }
 
-    public function listOwnerOrders(int $ownerId,?string $status=null)
+     public function listOwnerOrdersByEvent(int $ownerId, int $eventId, ?string $status = null)
     {
-       $query= Order::with(['service', 'products.product', 'owner'])
-            ->where('owner_id', $ownerId);
-            if ($status) {
-        $query->where('status', $status);
-    }
+        $event = Event::findOrFail($eventId);
 
-    return $query->get();
+        $ordersQuery = $event->orders()
+            ->where('owner_id', $ownerId)
+            ->with(['service', 'owner', 'products']);
+
+        if ($status) {
+            $ordersQuery->where('status', $status);
+        }
+
+        return $ordersQuery->get();
     }
 }

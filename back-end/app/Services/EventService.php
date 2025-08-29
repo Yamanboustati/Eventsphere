@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\CheckIn;
 use App\Models\Event;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
@@ -118,5 +119,63 @@ public function search($query)
 
 }
 
+public function getEventAnalytics(int $eventId, int $ownerId)
+{
+    $event = Event::with(['bookings.bookingTickets', 'invitations'])->findOrFail($eventId);
+
+    if ($event->owner_id !== $ownerId) {
+        throw new \Exception("You are not the owner of this event.");
+    }
+
+    $stats = [
+        'event_id' => $event->id,
+        'title' => $event->title,
+        'type' => $event->type,
+    ];
+
+    if ($event->type === 'public') {
+        
+        $totalTickets = $event->bookings()
+            ->with('bookingTickets')
+            ->where('payment_status', 'paid')
+            ->get()
+            ->flatMap->bookingTickets
+            ->sum('quantity');
+
+         
+        $totalRevenue = $event->bookings()
+            ->where('payment_status', 'paid')
+            ->sum('cost');
+
+         
+        $totalCheckIns = CheckIn::where('event_id', $event->id)->count();
+
+        $stats['total_tickets_sold'] = $totalTickets;
+        $stats['total_revenue'] = $totalRevenue;
+        $stats['total_checkins'] = $totalCheckIns;
+        $stats['attendance_rate'] = $totalTickets > 0 
+            ? round(($totalCheckIns / $totalTickets) * 100, 2) . '%' 
+            : '0%';
+        $stats['remaining_capacity'] = $event->capacity - $totalTickets;
+
+    } else {
+      
+        $totalInvitations = $event->invitations()->count();
+        $acceptedInvitations = $event->invitations()->where('status', 'accepted')->count();
+
+       
+        $totalCheckIns = CheckIn::where('event_id', $event->id)->count();
+
+        $stats['total_invitations_sent'] = $totalInvitations;
+        $stats['total_invitations_accepted'] = $acceptedInvitations;
+        $stats['total_checkins'] = $totalCheckIns;
+        $stats['attendance_rate'] = $acceptedInvitations > 0
+            ? round(($totalCheckIns / $acceptedInvitations) * 100, 2) . '%'
+            : '0%';
+        $stats['no_shows'] = $acceptedInvitations - $totalCheckIns;
+    }
+
+    return $stats;
+}
 
 }

@@ -1,6 +1,7 @@
 <?php 
 namespace App\Services;
 
+use Exception;
 use App\Models\Friendship;
 use App\Models\User;
 
@@ -16,7 +17,7 @@ class FriendshipService {
         ->where('friend_id',$userId);
      })->first();
      if ($existingFriendship) {
-        throw new \Exception('Friend request already sent or already friends.');
+        throw new Exception('Friend request already sent or already friends.');
     }
       Friendship::create([
         'user_id' => $userId,
@@ -30,7 +31,7 @@ class FriendshipService {
         ->where('friend_id',$userId)
         ->where('status','pending')->first();
           if (!$friendship) {
-            throw new \Exception('Friend request not found.');
+            throw new Exception('Friend request not found.');
         }
         $friendship->status='accepted';
         $friendship->save();
@@ -40,7 +41,7 @@ class FriendshipService {
         ->where('friend_id',$userId)
         ->where('status','pending')->first();
           if (!$friendship) {
-            throw new \Exception('Friend request not found.');
+            throw new Exception('Friend request not found.');
         }
        
         $friendship->delete();

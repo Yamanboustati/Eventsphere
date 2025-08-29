@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\VerifyOtpRequest;
 use App\Http\Requests\LoginRequest;
@@ -9,8 +10,10 @@ use App\Http\Requests\ResendOtpRequest;
 use App\Http\Requests\RequestPasswordResetRequest;
 use App\Http\Requests\VerifyResetOtpRequest;
 use App\Http\Requests\ResetPasswordRequest;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Services\AuthService;
+use App\Services\FcmService;
 
 class AuthController extends Controller
 {
@@ -21,18 +24,48 @@ class AuthController extends Controller
         $this->authService = $authService;
     }
 
-    public function register(RegisterRequest $request)
-    {
-        try {
-            $user = $this->authService->register($request->validated());
+    public function register(RegisterRequest $request, FcmService $fcm)
+{
+    try {
+        $user = $this->authService->register($request->validated());
 
-            return response()->json([ 'message' => __('messages.otp_sent'), 'user' => $user], 200);
-        } catch (\Exception $e) {
-           return response()->json([
-                'error' => __('messages.error_registration', ['error' => $e->getMessage()])
-            ], 500);}
+        $lang = $request->header('Accept-Language') ?? 'en';
+
+        $title_en = 'Welcome!';
+        $message_en = 'Thanks for registering with us.';
+        $title_ar = 'مرحبا!';
+        $message_ar = 'شكراً لتسجيلك معنا.';
+
+       
+        Notification::create([
+            'user_id' => $user->id,
+            'title_en' => $title_en,
+            'title_ar' => $title_ar,
+            'message_en' => $message_en,
+            'message_ar' => $message_ar,
+            'seen' => false,
+        ]);
+
+       
+        if ($user->device) {
+            $fcm->sendToToken(
+                $user->device->token,
+                $lang === 'ar' ? $title_ar : $title_en,
+                $lang === 'ar' ? $message_ar : $message_en
+            );
+        }
+
+        return response()->json([
+            'message' => __('messages.otp_sent'),
+            'user' => $user
+        ], 200);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => __('messages.error_registration', ['error' => $e->getMessage()])
+        ], 500);
     }
-
+}
     public function verifyOtp(VerifyOtpRequest $request)
     {
         try {

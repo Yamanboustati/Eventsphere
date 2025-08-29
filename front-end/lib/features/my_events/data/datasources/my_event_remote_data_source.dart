@@ -105,14 +105,16 @@ class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
     if (params.latitude != null) {
       request.fields['latitude'] = params.latitude.toString();
     }
-    if (params.date != null) {
-      request.fields['start_datetime'] = params.date!;
-      request.fields['end_datetime'] = params.date!;
+    if (params.startDatetime != null) {
+      request.fields['start_datetime'] = params.startDatetime!;
     }
-    if (params.photo != null &&
-        params.photo!.isNotEmpty &&
-        !params.photo!.startsWith('http')) {
-      final file = File(params.photo!);
+    if (params.endDatetime != null) {
+      request.fields['start_datetime'] = params.endDatetime!;
+    }
+    if (params.bannerImage != null &&
+        params.bannerImage!.isNotEmpty &&
+        !params.bannerImage!.startsWith('http')) {
+      final file = File(params.bannerImage!);
       if (await file.exists()) {
         request.files.add(
           await http.MultipartFile.fromPath(
@@ -163,13 +165,13 @@ class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
     GetPendingOrdersParams params,
     String token,
   ) async {
-    final uri = Uri.parse('$baseUrl/api/orders/owner?status=pending');
+    final uri = Uri.parse(
+      '$baseUrl/api/orders/owner?status=pending&event_id=${params.eventId}',
+    );
 
     final request = http.MultipartRequest('GET', uri);
 
     request.headers['Authorization'] = 'Bearer $token';
-
-    request.fields['event_id'] = params.eventId.toString();
 
     final streamedResponse = await request.send();
     final response = await http.Response.fromStream(streamedResponse);
@@ -192,13 +194,13 @@ class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
     GetAcceptedOrdersParams params,
     String token,
   ) async {
-    final uri = Uri.parse('$baseUrl/api/orders/owner?status=accepted');
+    final uri = Uri.parse(
+      '$baseUrl/api/orders/owner?status=accepted&event_id=${params.eventId}',
+    );
 
     final request = http.MultipartRequest('GET', uri);
 
     request.headers['Authorization'] = 'Bearer $token';
-
-    request.fields['event_id'] = params.eventId.toString();
 
     final streamedResponse = await request.send();
     final response = await http.Response.fromStream(streamedResponse);
@@ -221,13 +223,13 @@ class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
     GetRejectedOrdersParams params,
     String token,
   ) async {
-    final uri = Uri.parse('$baseUrl/api/orders/owner?status=rejected');
+    final uri = Uri.parse(
+      '$baseUrl/api/orders/owner?status=rejected&event_id=${params.eventId}',
+    );
 
     final request = http.MultipartRequest('GET', uri);
 
     request.headers['Authorization'] = 'Bearer $token';
-
-    request.fields['event_id'] = params.eventId.toString();
 
     final streamedResponse = await request.send();
     final response = await http.Response.fromStream(streamedResponse);

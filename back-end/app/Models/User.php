@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\UserFactory;
 use Laravel\Sanctum\HasApiTokens;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +12,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, HasApiTokens, HasRoles;
 
     /**
@@ -34,7 +35,7 @@ class User extends Authenticatable
         'is_verified',
     ];
 
-    protected $appends = ['name'];
+    protected $appends = ['name', 'permissions'];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -66,35 +67,40 @@ class User extends Authenticatable
         return $this->first_name . ' ' . $this->last_name;
     }
 
-//    public function getPermissionsAttribute()
-//    {
-//        return $this->permissions()->pluck('name') ?? 'no-permissions';
-//    }
+    public function getPermissionsAttribute()
+    {
+        return $this->permissions()->pluck('name') ?? 'no-permissions';
+    }
 
     public function wallet()
     {
         return $this->hasOne(Wallet::class);
     }
-    public function services(){
-        return $this->hasMany(Service::class,'provider_id');
+    public function services()
+    {
+        return $this->hasMany(Service::class, 'provider_id');
     }
-    public function events(){
-        return $this ->hasMany(Event::class,'owner_id');
+    public function events()
+    {
+        return $this->hasMany(Event::class, 'owner_id');
     }
 
-    public function friendships(){
-        return $this->hasMany(Friendship::class,'user_id');
+    public function friendships()
+    {
+        return $this->hasMany(Friendship::class, 'user_id');
     }
-    public function friendof(){
-        return $this->hasMany(Friendship::class,'friend_id');
+    public function friendof()
+    {
+        return $this->hasMany(Friendship::class, 'friend_id');
     }
-    public function friends(){
-        return $this->belongsToMany(User::class,'friendships','user_id','friend_id')
-        ->wherePivot('status','accepted');
-        
+    public function friends()
+    {
+        return $this->belongsToMany(User::class, 'friendships', 'user_id', 'friend_id')
+            ->wherePivot('status', 'accepted');
     }
-    public function invitations(){
-        return $this->hasMany(Invitation::class,'guest_id');
+    public function invitations()
+    {
+        return $this->hasMany(Invitation::class, 'guest_id');
     }
     public function favorites(){
         return $this->hasMany(Favorite::class);
@@ -116,4 +122,9 @@ public function favoriteServices()
         ->get()
         ->pluck('favoritable');
 }
+public function notifications()
+{
+    return $this->hasMany(Notification::class)->orderBy('created_at', 'desc');
+}
+
 }

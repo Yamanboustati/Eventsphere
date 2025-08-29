@@ -13,6 +13,7 @@ class UserService
     public function show()
     {
         $user = auth()->user();
+
         return $user;
     }
 

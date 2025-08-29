@@ -7,6 +7,9 @@ class Ticket extends Equatable {
   final int quantity;
   final DateTime availableFrom;
   final DateTime availableUntil;
+  final int? bookingId;
+  final String? bookingStatus;
+  final bool? isPaid;
 
   const Ticket({
     required this.id,
@@ -15,6 +18,9 @@ class Ticket extends Equatable {
     required this.quantity,
     required this.availableFrom,
     required this.availableUntil,
+    this.bookingId,
+    this.bookingStatus,
+    this.isPaid,
   });
 
   @override
@@ -25,5 +31,8 @@ class Ticket extends Equatable {
     quantity,
     availableFrom,
     availableUntil,
+    bookingId,
+    bookingStatus,
+    isPaid,
   ];
 }

@@ -8,7 +8,7 @@ import '../../../my_events/domain/entities/event.dart';
 import '../../domain/entities/ticket.dart';
 import '../../domain/repositories/event_details_repository.dart';
 import '../../domain/usecases/get_event_details.dart';
-import '../../domain/usecases/get_event_tickets.dart';
+import '../../domain/usecases/get_user_event_bookings.dart';
 import '../datasource/event_details_remote_data_source.dart';
 
 class EventDetailsRepositoryImpl implements EventDetailsRepository {
@@ -43,14 +43,17 @@ class EventDetailsRepositoryImpl implements EventDetailsRepository {
   }
 
   @override
-  Future<Either<Failure, List<Ticket>>> getEventTickets(
-    GetEventTicketsParams params,
+  Future<Either<Failure, List<Ticket>>> getUserEventBookings(
+    GetUserEventBookingsParams params,
   ) async {
     final token = await authLocalDataSource.getToken();
     if (await networkInfo.isConnected) {
       try {
-        final tickets = await remoteDataSource.getEventTickets(token!, params);
-        return Right(tickets);
+        final userBookings = await remoteDataSource.getUserEventBookings(
+          token!,
+          params,
+        );
+        return Right(userBookings);
       } on ServerException catch (e) {
         return Left(ServerFailure(message: e.message));
       }

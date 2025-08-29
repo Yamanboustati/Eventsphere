@@ -47,6 +47,11 @@ class Event extends Model
     public function invitations(){
         return $this->hasMany(Invitation::class);
     }
+    public function bookings()
+{
+    return $this->hasMany(Booking::class, 'event_id');
+}
+
    public function getStartDatetimeAttribute($value)
 {
     return $value ? Carbon::parse($value)->format('Y-m-d H:i') : null;
@@ -67,4 +72,15 @@ public function getAverageRatingAttribute()
 {
     return round($this->reviews()->avg('rating'), 2) ?? 0;
 }
+ public function orders()
+    {
+        return $this->hasManyThrough(
+            Order::class,
+            EventService::class,
+            'event_id', 
+            'id',    
+            'id',       
+            'order_id'   
+        );
+    }
 }

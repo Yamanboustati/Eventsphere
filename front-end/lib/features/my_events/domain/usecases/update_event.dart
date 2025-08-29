@@ -21,18 +21,20 @@ class UpdateEventUseCase extends UseCase<String, UpdateEventParams> {
 class UpdateEventParams extends Equatable {
   final String eventId;
   final String? title;
-  final String? date;
+  final String? startDatetime;
+  final String? endDatetime;
   final String? description;
-  final String? photo;
+  final String? bannerImage;
   final double? latitude;
   final double? longitude;
 
   const UpdateEventParams({
     required this.eventId,
     this.title,
-    this.date,
+    this.startDatetime,
+    this.endDatetime,
     this.description,
-    this.photo,
+    this.bannerImage,
     this.latitude,
     this.longitude,
   });
@@ -41,9 +43,10 @@ class UpdateEventParams extends Equatable {
   List<Object?> get props => [
     eventId,
     title,
-    date,
+    startDatetime,
+    endDatetime,
     description,
-    photo,
+    bannerImage,
     latitude,
     longitude,
   ];

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use RuntimeException;
 use App\Models\Event;
 use App\Models\Ticket;
 use Illuminate\Support\Facades\Auth;
@@ -61,7 +62,7 @@ class TicketService
         $ticket = Ticket::withCount('bookingTickets')->findOrFail($id);
 
         if ($ticket->bookingTickets_count > 0) {
-            throw new \RuntimeException('Cannot update ticket with existing bookings');
+            throw new RuntimeException('Cannot update ticket with existing bookings');
         }
 
         $ticket->update($data);
@@ -74,7 +75,7 @@ class TicketService
         $ticket = Ticket::withCount('bookingTickets')->findOrFail($id);
 
         if ($ticket->bookingTickets_count > 0) {
-            throw new \RuntimeException('Cannot delete ticket with existing bookings');
+            throw new RuntimeException('Cannot delete ticket with existing bookings');
         }
 
         $ticket->delete();

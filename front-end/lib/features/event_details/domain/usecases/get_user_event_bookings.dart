@@ -6,23 +6,24 @@ import '../../../../core/usecases/usecase.dart';
 import '../entities/ticket.dart';
 import '../repositories/event_details_repository.dart';
 
-class GetEventTickets extends UseCase<List<Ticket>, GetEventTicketsParams> {
+class GetUserEventBookings
+    extends UseCase<List<Ticket>, GetUserEventBookingsParams> {
   final EventDetailsRepository repository;
 
-  GetEventTickets({required this.repository});
+  GetUserEventBookings({required this.repository});
 
   @override
   Future<Either<Failure, List<Ticket>>> call({
-    required GetEventTicketsParams params,
+    required GetUserEventBookingsParams params,
   }) async {
-    return await repository.getEventTickets(params);
+    return await repository.getUserEventBookings(params);
   }
 }
 
-class GetEventTicketsParams extends Equatable {
+class GetUserEventBookingsParams extends Equatable {
   final int eventId;
 
-  const GetEventTicketsParams({required this.eventId});
+  const GetUserEventBookingsParams({required this.eventId});
 
   @override
   List<Object?> get props => [eventId];

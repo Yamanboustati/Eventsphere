@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use RuntimeException;
 use App\Http\Requests\StoreTicketRequest;
 use App\Http\Requests\UpdateTicketRequest;
 use App\Services\TicketService;

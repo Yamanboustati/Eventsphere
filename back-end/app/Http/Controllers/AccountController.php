@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Http\Requests\AcountPromotionRequest;
 use App\Services\AccountService;
 use Illuminate\Http\Request;
@@ -39,7 +40,7 @@ class AccountController extends Controller
               'message' => __('messages.order_accepted_successfully'),
                 'data' => $order
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
               'error' => __('messages.error_accepting_order', ['error' => $e->getMessage()])
             ], 500);
@@ -55,7 +56,7 @@ class AccountController extends Controller
                'message' => __('messages.order_rejected_successfully'),
                 'data' => $order
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
              'error' => __('messages.error_rejecting_order', ['error' => $e->getMessage()])
             ], 500);
@@ -71,7 +72,7 @@ class AccountController extends Controller
                'message' => __('messages.orders_retrieved_successfully'),
                 'data' => $orders
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                'error' => __('messages.error_retrieving_orders', ['error' => $e->getMessage()])
             ], 500);

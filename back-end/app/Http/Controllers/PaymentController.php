@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use RuntimeException;
+use Exception;
 use App\Models\Booking;
 use App\Models\Order;
 use Illuminate\Http\Request;
@@ -25,9 +27,9 @@ class PaymentController extends Controller
         try {
             $this->paymentService->payForOrder($order);
             return response()->json(['message' => 'Payment successful']);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Payment failed', 'details' => $e->getMessage()], 500);
         }
     }
@@ -40,9 +42,9 @@ class PaymentController extends Controller
         try {
             $this->paymentService->payForBooking($booking);
             return response()->json(['message' => 'Booking payment successful']);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Payment failed', 'details' => $e->getMessage()], 500);
         }
     }
@@ -55,9 +57,9 @@ class PaymentController extends Controller
         try {
             $this->paymentService->refundBooking($booking);
             return response()->json(['message' => 'Booking refunded successfully']);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Refund failed', 'details' => $e->getMessage()], 500);
         }
     }
@@ -67,9 +69,9 @@ class PaymentController extends Controller
         try {
             $this->paymentService->partialPayForBooking($booking, $amount);
             return response()->json(['message' => 'Partial payment successful']);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Partial payment failed', 'details' => $e->getMessage()], 500);
         }
     }
@@ -79,9 +81,9 @@ class PaymentController extends Controller
         try {
             $this->paymentService->partialRefundBooking($booking, $amount);
             return response()->json(['message' => 'Partial refund successful']);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Partial refund failed', 'details' => $e->getMessage()], 500);
         }
     }

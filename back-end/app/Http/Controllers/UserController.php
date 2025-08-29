@@ -3,6 +3,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Http\Requests\UpdateProfileRequest;
 
 use App\Models\User;
@@ -43,7 +44,7 @@ class UserController extends Controller
                   'message' => __('messages.profile_updated_successfully'),
                 'user' => $user
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                  'message' => __('messages.profile_update_failed'),
                 'error' => 'Error updating profile: ' . $e->getMessage()
@@ -58,7 +59,7 @@ class UserController extends Controller
             return response()->json([
                     'message' => __('messages.account_deleted_successfully')
             ], 200);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                  'message' => __('messages.account_delete_failed'),
                 'error' => 'Error deleting account: ' . $e->getMessage()

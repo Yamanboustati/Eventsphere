@@ -17,12 +17,40 @@ import '../../features/auth/domain/usecases/reset_password.dart';
 import '../../features/auth/domain/usecases/verify_otp.dart';
 import '../../features/auth/domain/usecases/verify_reset_otp.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/create_event/data/datasources/create_event_remote_data_source.dart';
+import '../../features/create_event/data/repositories/create_event_repository_impl.dart';
+import '../../features/create_event/domain/repositories/create_event_repository.dart';
+import '../../features/create_event/domain/usecases/create_event.dart';
+import '../../features/create_event/domain/usecases/create_order.dart';
+import '../../features/create_event/domain/usecases/create_ticket.dart';
+import '../../features/create_event/domain/usecases/delete_ticket.dart';
+import '../../features/create_event/domain/usecases/edit_ticket.dart';
+import '../../features/create_event/domain/usecases/get_event_categories.dart';
+import '../../features/create_event/domain/usecases/get_services.dart';
+import '../../features/create_event/domain/usecases/get_tickets_owner.dart';
+import '../../features/create_event/domain/usecases/send_invitation_in.dart';
+import '../../features/create_event/domain/usecases/send_invitation_out.dart';
+import '../../features/create_event/domain/usecases/send_permission.dart';
+import '../../features/create_event/presentation/bloc/create_event_bloc.dart';
+import '../../features/create_event/presentation/bloc/invite_bloc.dart';
+import '../../features/create_event/presentation/bloc/ticket_owner_bloc.dart';
 import '../../features/event_details/data/datasource/event_details_remote_data_source.dart';
 import '../../features/event_details/data/repositories/event_details_repository_impl.dart';
 import '../../features/event_details/domain/repositories/event_details_repository.dart';
 import '../../features/event_details/domain/usecases/get_event_details.dart';
-import '../../features/event_details/domain/usecases/get_event_tickets.dart';
+import '../../features/event_details/domain/usecases/get_user_event_bookings.dart';
 import '../../features/event_details/presentation/bloc/event_details_bloc.dart';
+import '../../features/review/data/datasources/review_remote_data_source.dart';
+import '../../features/review/data/repositories/review_repository_impl.dart';
+import '../../features/review/domain/repositories/review_repository.dart';
+import '../../features/review/domain/usecases/add_review_usecase.dart';
+import '../../features/review/domain/usecases/add_reply_usecase.dart';
+import '../../features/review/domain/usecases/delete_reply_usecase.dart';
+import '../../features/review/domain/usecases/delete_review_part_usecase.dart';
+import '../../features/review/domain/usecases/edit_reply_usecase.dart';
+import '../../features/review/domain/usecases/get_comments_usecase.dart';
+import '../../features/review/domain/usecases/get_replies_usecase.dart';
+import '../../features/review/presentation/bloc/review_bloc.dart';
 import '../../features/favorite/presentation/bloc/favorite_action_bloc/favorite_action_bloc.dart';
 import '../../features/favorite/presentation/bloc/favorite_bloc/favorite_bloc.dart';
 import '../../features/friends/data/datasource/friends_remote_data_source.dart';
@@ -68,6 +96,15 @@ import '../../features/my_events/domain/usecases/update_event.dart';
 import '../../features/my_events/presentation/bloc/my_event_details_bloc.dart';
 import '../../features/my_events/presentation/bloc/my_events_bloc.dart';
 import '../../features/my_events/presentation/bloc/my_order_bloc.dart';
+import '../../features/my_tickets/data/datasources/my_tickets_remote_data_source.dart';
+import '../../features/my_tickets/data/repositories/my_tickets_repository_impl.dart';
+import '../../features/my_tickets/domain/repositories/my_ticket_repository.dart';
+import '../../features/my_tickets/domain/usecases/create_booking.dart';
+import '../../features/my_tickets/domain/usecases/get_booking_details.dart';
+import '../../features/my_tickets/domain/usecases/get_my_bookings.dart';
+import '../../features/my_tickets/presentation/bloc/my_tickets_bloc/my_tickets_bloc.dart';
+import '../../features/my_tickets/presentation/bloc/ticket_details_bloc/ticket_details_bloc.dart';
+import '../../features/my_tickets/presentation/bloc/ticket_purchase_bloc/tickets_purchase_bloc.dart';
 import '../../features/search/data/datasource/search_remote_data_source.dart';
 import '../../features/search/data/repositories/search_repository_impl.dart';
 import '../../features/search/domain/repositories/search_repository.dart';
@@ -240,11 +277,14 @@ Future<void> init() async {
   //! Features - Event Details
   // blocs
   getIt.registerFactory(
-    () => EventDetailsBloc(getEventDetails: getIt(), getEventTickets: getIt()),
+    () => EventDetailsBloc(
+      getEventDetails: getIt(),
+      getUserEventBookings: getIt(),
+    ),
   );
   // Use cases
   getIt.registerLazySingleton(() => GetEventDetails(repository: getIt()));
-  getIt.registerLazySingleton(() => GetEventTickets(repository: getIt()));
+  getIt.registerLazySingleton(() => GetUserEventBookings(repository: getIt()));
   // Repository
   getIt.registerLazySingleton<EventDetailsRepository>(
     () => EventDetailsRepositoryImpl(
@@ -284,7 +324,9 @@ Future<void> init() async {
 
   //! Features - Service
   // blocs
-  getIt.registerFactory(() => ServicesBloc(getServices: getIt()));
+  getIt.registerFactory(
+    () => ServicesBloc(getServices: getIt(), sendPermission: getIt()),
+  );
   getIt.registerFactory(
     () => ServiceDetailsBloc(
       getOneService: getIt(),
@@ -312,7 +354,7 @@ Future<void> init() async {
   getIt.registerLazySingleton(() => GetCategoriesUseCase(repository: getIt()));
   getIt.registerLazySingleton(() => AddServiceUseCase(repository: getIt()));
   getIt.registerLazySingleton(() => AddProductUseCase(repository: getIt()));
-  getIt.registerLazySingleton(() => GetServicesUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => GetMyServicesUseCase(repository: getIt()));
   getIt.registerLazySingleton(() => GetOneServiceUseCase(repository: getIt()));
   getIt.registerLazySingleton(
     () => GetPendingReservationUseCase(repository: getIt()),
@@ -425,6 +467,91 @@ Future<void> init() async {
     ),
   );
 
+  //! Features - Create Event
+  // blocs
+  getIt.registerFactory(
+    () => CreateEventBloc(
+      getEventCategories: getIt(),
+      createEvent: getIt(),
+      createOrder: getIt(),
+      getServices: getIt(),
+      sendPermission: getIt(),
+    ),
+  );
+  getIt.registerFactory(
+    () => TicketOwnerBloc(
+      createTicket: getIt(),
+      getTicketsOwner: getIt(),
+      editTicket: getIt(),
+      deleteTicket: getIt(),
+    ),
+  );
+  getIt.registerFactory(
+    () => InviteBloc(
+      inviteByEmail: getIt(),
+      inviteById: getIt(),
+      getFriends: getIt(),
+    ),
+  );
+  // Use cases
+  getIt.registerLazySingleton(
+    () => GetEventCategoriesUseCase(repository: getIt()),
+  );
+  getIt.registerLazySingleton(() => CreateEventUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => CreateOrderUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => GetServicesUseCase(repository: getIt()));
+  getIt.registerLazySingleton(
+    () => GetTicketsOwnerUseCase(repository: getIt()),
+  );
+  getIt.registerLazySingleton(() => CreateTicketUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => EditTicketUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => DeleteTicketUseCase(repository: getIt()));
+  getIt.registerLazySingleton(
+    () => SendInvitationInUseCase(repository: getIt()),
+  );
+  getIt.registerLazySingleton(
+    () => SendInvitationOutUseCase(repository: getIt()),
+  );
+  getIt.registerLazySingleton(() => SendPermissionUseCase(repository: getIt()));
+  // Repository
+  getIt.registerLazySingleton<CreateEventRepository>(
+    () => CreateEventRepositoryImpl(remote: getIt(), localDataSource: getIt()),
+  );
+  // Data source
+  getIt.registerLazySingleton<CreateEventRemoteDataSource>(
+    () => CreateEventRemoteDataSourceImpl(
+      client: getIt(),
+      baseUrl: AppConfig.baseUrl,
+    ),
+  );
+
+  //! Features - MyTicket
+  // blocs
+  getIt.registerFactory(() => MyTicketsBloc(getMyBookings: getIt()));
+  getIt.registerFactory(() => TicketDetailsBloc(getBookingDetails: getIt()));
+  getIt.registerFactory(() => TicketPurchaseBloc(createBooking: getIt()));
+  // Use cases
+  getIt.registerLazySingleton(() => GetMyBookingsUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => CreateBookingUseCase(repository: getIt()));
+  getIt.registerLazySingleton(
+    () => GetBookingDetailsUseCase(repository: getIt()),
+  );
+  // Repository
+  getIt.registerLazySingleton<MyTicketsRepository>(
+    () => MyTicketsRepositoryImpl(
+      remoteDataSource: getIt(),
+      localDataSource: getIt(),
+      networkInfo: getIt(),
+    ),
+  );
+  // Data source
+  getIt.registerLazySingleton<MyTicketsRemoteDataSource>(
+    () => MyTicketsRemoteDataSourceImpl(
+      client: getIt(),
+      baseUrl: AppConfig.baseUrl,
+    ),
+  );
+
   //! Features - Friends
   // blocs
   getIt.registerFactory(
@@ -466,6 +593,41 @@ Future<void> init() async {
     () => FriendsRemoteDataSourceImpl(
       client: getIt(),
       baseUrl: AppConfig.baseUrl,
+    ),
+  );
+
+  //! Features - Review
+  // blocs
+  getIt.registerFactory(
+    () => ReviewBloc(
+      getComments: getIt(),
+      addReview: getIt(),
+      addReply: getIt(),
+      getReplies: getIt(),
+      editReply: getIt(),
+      deleteReply: getIt(),
+      deleteReviewPart: getIt(),
+    ),
+  );
+  // Use cases
+  getIt.registerLazySingleton(() => GetCommentsUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => AddReviewUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => AddReplyUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => GetRepliesUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => EditReplyUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => DeleteReplyUseCase(repository: getIt()));
+  getIt.registerLazySingleton(
+    () => DeleteReviewPartUseCase(repository: getIt()),
+  );
+  // Repository
+  getIt.registerLazySingleton<ReviewRepository>(
+    () => ReviewRepositoryImpl(remoteDataSource: getIt(), networkInfo: getIt()),
+  );
+  // Data source
+  getIt.registerLazySingleton<ReviewRemoteDataSource>(
+    () => ReviewRemoteDataSourceImpl(
+      client: getIt(),
+      authLocalDataSource: getIt(),
     ),
   );
 }

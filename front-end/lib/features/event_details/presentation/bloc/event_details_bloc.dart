@@ -1,17 +1,17 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/usecases/get_event_details.dart';
-import '../../domain/usecases/get_event_tickets.dart';
+import '../../domain/usecases/get_user_event_bookings.dart';
 import 'event_details_event.dart';
 import 'event_details_state.dart';
 
 class EventDetailsBloc extends Bloc<EventDetailsEvent, EventDetailsState> {
   final GetEventDetails getEventDetails;
-  final GetEventTickets getEventTickets;
+  final GetUserEventBookings getUserEventBookings;
 
   EventDetailsBloc({
     required this.getEventDetails,
-    required this.getEventTickets,
+    required this.getUserEventBookings,
   }) : super(EventDetailsInitial()) {
     on<FetchEventDetails>((event, emit) async {
       emit(EventDetailsLoading());
@@ -25,16 +25,18 @@ class EventDetailsBloc extends Bloc<EventDetailsEvent, EventDetailsState> {
           emit(EventDetailsError(message: failure.message));
         },
         (eventDetails) async {
-          final ticketsResult = await getEventTickets(
-            params: GetEventTicketsParams(eventId: event.params.eventId),
+          final userBookingsResult = await getUserEventBookings(
+            params: GetUserEventBookingsParams(eventId: event.params.eventId),
           );
 
-          ticketsResult.fold(
+          userBookingsResult.fold(
             (failure) {
               emit(EventDetailsError(message: failure.message));
             },
-            (tickets) {
-              emit(EventDetailsLoaded(event: eventDetails, tickets: tickets));
+            (userBookings) {
+              emit(
+                EventDetailsLoaded(event: eventDetails, tickets: userBookings),
+              );
             },
           );
         },

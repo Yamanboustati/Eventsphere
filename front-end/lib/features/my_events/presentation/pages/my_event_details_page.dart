@@ -43,8 +43,8 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
     }
   }
 
-  void _navigateToMyOrders(String eventId) {
-    context.push(MyOrdersPage(eventId: eventId));
+  void _navigateToMyOrders(String eventId, String type) {
+    context.push(MyOrdersPage(eventId: eventId, type: type));
   }
 
   void _deleteProduct(String eventId) {

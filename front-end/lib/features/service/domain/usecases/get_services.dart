@@ -5,10 +5,10 @@ import '../../../../core/usecases/usecase.dart';
 import '../entities/service.dart';
 import '../repositories/service_repository.dart';
 
-class GetServicesUseCase extends UseCase<List<Service>, UseCaseNoParams> {
+class GetMyServicesUseCase extends UseCase<List<Service>, UseCaseNoParams> {
   final ServiceRepository repository;
 
-  GetServicesUseCase({required this.repository});
+  GetMyServicesUseCase({required this.repository});
 
   @override
   Future<Either<Failure, List<Service>>> call({

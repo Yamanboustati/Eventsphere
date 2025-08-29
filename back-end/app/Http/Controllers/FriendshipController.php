@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use App\Services\FriendshipService;
 use Illuminate\Http\Request;

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Models\Ad;
 use App\Http\Requests\StoreAdRequest;
 use App\Http\Requests\UpdateAdRequest;
@@ -26,7 +27,7 @@ class AdController extends Controller
                 'message' => 'Success.',
                 'data' => $ads
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                 'error' => 'Error : ' . $e->getMessage()
             ], 500);
@@ -45,7 +46,7 @@ class AdController extends Controller
                 'message' => 'Ad added successfully, we will contact with you.',
                 'data' => $ad
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                 'error' => 'Error Adding ad: ' . $e->getMessage()
             ], 500);
@@ -64,7 +65,7 @@ class AdController extends Controller
                 'message' => 'Success.',
                 'data' => $ad
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                 'error' => 'Error : ' . $e->getMessage()
             ], 500);
@@ -83,7 +84,7 @@ class AdController extends Controller
                 'message' => 'Ad updated successfully.',
                 'data' => $ad
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                 'error' => 'Error updating ad: ' . $e->getMessage()
             ], 500);
@@ -102,7 +103,7 @@ class AdController extends Controller
                 'message' => 'Ad deleted successfully.',
                 'data' => ''
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                 'error' => 'Error deleting ad: ' . $e->getMessage()
             ], 500);

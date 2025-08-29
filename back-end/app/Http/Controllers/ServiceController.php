@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreServiceRequest;
@@ -8,7 +9,7 @@ use App\Http\Requests\UpdateServiceRequest;
 use App\Models\Service;
 use App\Services\ServiceService;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Http\Request;
 class ServiceController extends Controller
 {
     protected $serviceService;
@@ -101,6 +102,20 @@ class ServiceController extends Controller
         return response()->json([
             'message' => __('messages.provider_services_listed'),
             'services' => $services,
+        ]);
+    }
+    public function searchService(Request $request)
+    {
+        $request->validate([
+            'query' => 'required|string|min:1',
+        ]);
+
+        $query = $request->input('query');
+
+        $services = $this->serviceService->search($query);
+
+        return response()->json([
+            'data' => $services,
         ]);
     }
 }
