@@ -9,9 +9,9 @@ import 'profile_event.dart';
 import 'profile_state.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
-  final GetProfile getProfile;
-  final UpdateProfile updateProfile;
-  final DeleteProfile deleteProfile;
+  final GetProfileUseCase getProfile;
+  final UpdateProfileUseCase updateProfile;
+  final DeleteProfileUseCase deleteProfile;
   final Logout logout;
 
   ProfileBloc({

@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import '../../domain/usecases/check_in.dart';
 
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
@@ -100,6 +101,17 @@ class MyEventRepositoryImpl implements MyEventRepository {
       final token = await localDataSource.getToken();
       final remoteOrders = await remote.getRejectedOrders(params, token!);
       return Right(remoteOrders);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> checkIn(CheckInParams params) async {
+    try {
+      final token = await localDataSource.getToken();
+      final remoteCheckIn = await remote.checkIn(params, token!);
+      return Right(remoteCheckIn);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     }

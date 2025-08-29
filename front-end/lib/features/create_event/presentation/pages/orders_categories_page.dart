@@ -114,7 +114,9 @@ class _OrdersCategoriesPageState extends State<OrdersCategoriesPage> {
                         context.pushReplacement(HomePage());
                       } else if (widget.type == "public") {
                         context.pushReplacement(
-                          CreateTicketsPage(eventId: widget.eventId),
+                          CreateTicketsPage(
+                            eventId: widget.eventId,
+                          ),
                         );
                       } else if (widget.type == "private") {
                         context.pushReplacement(

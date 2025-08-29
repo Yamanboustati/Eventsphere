@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import '../../domain/usecases/check_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
@@ -40,6 +41,8 @@ abstract class MyEventRemoteDataSource {
     GetRejectedOrdersParams params,
     String token,
   );
+
+  Future<String> checkIn(CheckInParams params, String token);
 }
 
 class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
@@ -240,6 +243,31 @@ class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
       return jsonList
           .map((jsonItem) => OrdersModel.fromJson(jsonItem))
           .toList();
+    } else {
+      throw ServerException(
+        message: jsonDecode(response.body)['message'] ?? 'Unknown error',
+      );
+    }
+  }
+
+  @override
+  Future<String> checkIn(CheckInParams params, String token) async {
+    final uri = Uri.parse('$baseUrl/api/check-in');
+
+    final request = http.MultipartRequest('POST', uri);
+
+    request.headers['Authorization'] = 'Bearer $token';
+
+    print("$token--------------------------");
+
+    request.fields['token'] = params.token;
+
+    final streamedResponse = await request.send();
+    final response = await http.Response.fromStream(streamedResponse);
+
+    if (response.statusCode == 200) {
+      final body = jsonDecode(response.body);
+      return body['message'];
     } else {
       throw ServerException(
         message: jsonDecode(response.body)['message'] ?? 'Unknown error',

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../../../home/subfeatures/profile/domain/usecases/get_profile.dart';
 import '../../domain/usecases/create_event.dart';
 import '../../domain/usecases/create_order.dart';
 import '../../domain/usecases/get_event_categories.dart';
@@ -16,6 +17,7 @@ class CreateEventBloc extends Bloc<CreateEventEvent, CreateEventState> {
   final CreateOrderUseCase createOrder;
   final GetServicesUseCase getServices;
   final SendPermissionUseCase sendPermission;
+  final GetProfileUseCase getProfile;
 
   CreateEventBloc({
     required this.getEventCategories,
@@ -23,6 +25,7 @@ class CreateEventBloc extends Bloc<CreateEventEvent, CreateEventState> {
     required this.createOrder,
     required this.getServices,
     required this.sendPermission,
+    required this.getProfile,
   }) : super(CreateEventInitial()) {
     on<GetEventCategoriesEvent>(_onGetEventCategoriesEvent);
     on<CreateOneEventEvent>(_onCreateOneEventEvent);
@@ -30,6 +33,7 @@ class CreateEventBloc extends Bloc<CreateEventEvent, CreateEventState> {
     on<GetServicesEvent>(_onGetServicesEvent);
     on<ResetCreateEvent>(_onResetCreateEvent);
     on<SendPermissionEvent>(_onSendPermissionEvent);
+    on<GetProfileEvent>(_onGetProfileEvent);
   }
 
   Future<void> _onResetCreateEvent(
@@ -96,6 +100,18 @@ class CreateEventBloc extends Bloc<CreateEventEvent, CreateEventState> {
     result.fold(
       (failure) => emit(CreateEventError(_mapFailureToMessage(failure))),
       (message) => emit(PermissionSent(message)),
+    );
+  }
+
+  Future<void> _onGetProfileEvent(
+    GetProfileEvent event,
+    Emitter<CreateEventState> emit,
+  ) async {
+    emit(ProfileChecking());
+    final result = await getProfile(params: UseCaseNoParams());
+    result.fold(
+      (failure) => emit(CreateEventError(_mapFailureToMessage(failure))),
+      (profile) => emit(ProfileLoaded(profile)),
     );
   }
 

@@ -5,6 +5,9 @@ import 'package:intl/intl.dart';
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/constants/res.dart';
 import '../../../../core/util/app_context.dart';
+import '../../../favorite/domain/usecases/add_favorite.dart';
+import '../../../favorite/presentation/bloc/favorite_action_bloc/favorite_action_bloc.dart';
+import '../../../favorite/presentation/bloc/favorite_action_bloc/favorite_action_event.dart';
 import '../../domain/usecases/get_event_details.dart';
 import '../bloc/event_details_bloc.dart';
 import '../bloc/event_details_event.dart';
@@ -42,8 +45,13 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
               Icons.bookmark_border,
               color: context.colors.onSecondaryContainer,
             ),
-            //TODO: call the event (I should make) to call the api that save the event.
-            onPressed: () {},
+            onPressed: () {
+              context.read<FavoriteActionBloc>().add(
+                AddItemToFavorite(
+                  params: FavoriteParams(type: "event", itemId: widget.eventId),
+                ),
+              );
+            },
           ),
         ],
       ),

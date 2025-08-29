@@ -9,6 +9,8 @@ class Profile extends Equatable {
   final String? photo;
   final double? latitude;
   final double? longitude;
+  final bool canAddEvents;
+  final bool canAddServices;
 
   const Profile({
     required this.id,
@@ -19,6 +21,8 @@ class Profile extends Equatable {
     this.photo,
     this.latitude,
     this.longitude,
+    this.canAddEvents = false,
+    this.canAddServices = false,
   });
 
   @override
@@ -31,5 +35,7 @@ class Profile extends Equatable {
     latitude,
     longitude,
     photo,
+    canAddEvents,
+    canAddServices,
   ];
 }

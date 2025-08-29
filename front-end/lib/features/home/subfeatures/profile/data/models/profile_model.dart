@@ -11,6 +11,8 @@ class ProfileModel extends Profile {
     super.photo,
     super.latitude,
     super.longitude,
+    required super.canAddEvents,
+    required super.canAddServices,
   });
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -25,7 +27,15 @@ class ProfileModel extends Profile {
               ? photoPath
               : '${AppConfig.baseUrl}/storage/$photoPath';
     }
-    
+
+    final permissions =
+        (user['permissions'] as List<dynamic>? ?? [])
+            .map((p) => p.toString())
+            .toList();
+
+    final canAddEvents = permissions.contains("events-add");
+    final canAddServices = permissions.contains("services-add");
+
     return ProfileModel(
       id: user['id'].toString(),
       firstname: user['first_name'] ?? '',
@@ -35,6 +45,8 @@ class ProfileModel extends Profile {
       photo: fullPhotoUrl,
       latitude: double.tryParse(user['latitude']?.toString() ?? ''),
       longitude: double.tryParse(user['longitude']?.toString() ?? ''),
+      canAddEvents: canAddEvents,
+      canAddServices: canAddServices,
     );
   }
 

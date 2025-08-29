@@ -16,7 +16,10 @@ import '../bloc/ticket_owner_state.dart';
 class CreateTicketsPage extends StatefulWidget {
   final int eventId;
 
-  const CreateTicketsPage({super.key, required this.eventId});
+  const CreateTicketsPage({
+    super.key,
+    required this.eventId,
+  });
 
   @override
   State<CreateTicketsPage> createState() => _CreateTicketsPageState();

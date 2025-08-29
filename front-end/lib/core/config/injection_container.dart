@@ -1,4 +1,14 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
+import '../../features/favorite/data/datasources/favorite_remote_data_source.dart';
+import '../../features/favorite/data/repositories/favorite_repository_impl.dart';
+import '../../features/favorite/domain/repositories/favorite_repository.dart';
+import '../../features/favorite/domain/usecases/add_favorite.dart';
+import '../../features/favorite/domain/usecases/get_favorites.dart';
+import '../../features/favorite/domain/usecases/remove_favorite.dart';
+import '../../features/favorite/presentation/bloc/favorite_action_bloc/favorite_action_bloc.dart';
+import '../../features/favorite/presentation/bloc/favorite_bloc/favorite_bloc.dart';
+import '../../features/my_events/domain/usecases/check_in.dart';
+import '../../features/my_events/presentation/bloc/qr_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -209,9 +219,9 @@ Future<void> init() async {
     ),
   );
   // Use cases
-  getIt.registerLazySingleton(() => GetProfile(repository: getIt()));
-  getIt.registerLazySingleton(() => UpdateProfile(repository: getIt()));
-  getIt.registerLazySingleton(() => DeleteProfile(repository: getIt()));
+  getIt.registerLazySingleton(() => GetProfileUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => UpdateProfileUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => DeleteProfileUseCase(repository: getIt()));
   // Repository
   getIt.registerLazySingleton<ProfileRepository>(
     () => ProfileRepositoryImpl(
@@ -301,7 +311,11 @@ Future<void> init() async {
   //! Features - Service
   // blocs
   getIt.registerFactory(
-    () => ServicesBloc(getServices: getIt(), sendPermission: getIt()),
+    () => ServicesBloc(
+      getServices: getIt(),
+      sendPermission: getIt(),
+      getProfile: getIt(),
+    ),
   );
   getIt.registerFactory(
     () => ServiceDetailsBloc(
@@ -378,6 +392,7 @@ Future<void> init() async {
       getRejectedOrders: getIt(),
     ),
   );
+  getIt.registerFactory(() => QrBloc(checkIn: getIt()));
   // Use cases
   getIt.registerLazySingleton(() => GetMyEventsUseCase(repository: getIt()));
   getIt.registerLazySingleton(
@@ -394,6 +409,7 @@ Future<void> init() async {
   getIt.registerLazySingleton(
     () => GetRejectedOrdersUseCase(repository: getIt()),
   );
+  getIt.registerLazySingleton(() => CheckInUseCase(repository: getIt()));
   // Repository
   getIt.registerLazySingleton<MyEventRepository>(
     () => MyEventRepositoryImpl(remote: getIt(), localDataSource: getIt()),
@@ -415,6 +431,7 @@ Future<void> init() async {
       createOrder: getIt(),
       getServices: getIt(),
       sendPermission: getIt(),
+      getProfile: getIt(),
     ),
   );
   getIt.registerFactory(
@@ -486,6 +503,32 @@ Future<void> init() async {
   // Data source
   getIt.registerLazySingleton<MyTicketsRemoteDataSource>(
     () => MyTicketsRemoteDataSourceImpl(
+      client: getIt(),
+      baseUrl: AppConfig.baseUrl,
+    ),
+  );
+
+  //! Features - Favorite
+  // blocs
+  getIt.registerFactory(() => FavoriteBloc(getFavorites: getIt()));
+  getIt.registerFactory(
+    () => FavoriteActionBloc(addFavorite: getIt(), removeFavorite: getIt()),
+  );
+  // Use cases
+  getIt.registerLazySingleton(() => GetFavoritesUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => AddFavoriteUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => RemoveFavoriteUseCase(repository: getIt()));
+  // Repository
+  getIt.registerLazySingleton<FavoriteRepository>(
+    () => FavoriteRepositoryImpl(
+      remoteDataSource: getIt(),
+      authLocalDataSource: getIt(),
+      networkInfo: getIt(),
+    ),
+  );
+  // Data source
+  getIt.registerLazySingleton<FavoriteRemoteDataSource>(
+    () => FavoriteRemoteDataSourceImpl(
       client: getIt(),
       baseUrl: AppConfig.baseUrl,
     ),

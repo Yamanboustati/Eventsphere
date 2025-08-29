@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../../../../../core/notifications/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -163,12 +164,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
     );
   }
 
-  void _handleLogout() {
+  Future<void> _handleLogout() async {
+    await NotificationService.instance.unregisterTokenOnLogout();
     context.read<AuthBloc>().add(AuthLogoutRequested());
     context.pushReplacement(const LoginPage());
   }
 
-  void _handleDeleteAccount() {
+  Future<void> _handleDeleteAccount() async {
+    await NotificationService.instance.unregisterTokenOnLogout();
     context.read<ProfileBloc>().add(DeleteProfileEvent());
     context.pushReplacement(const RegisterPage());
   }

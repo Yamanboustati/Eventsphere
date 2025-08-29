@@ -9,12 +9,14 @@ class MyEventDetailsForm extends StatelessWidget {
   final Event event;
   final Function(String eventId, String type) onMyOrdersPressed;
   final Function(String eventId) onDeletePressed;
+  final Function(String eventId, String type) onTicketOrInvitationPressed;
 
   const MyEventDetailsForm({
     super.key,
     required this.event,
     required this.onMyOrdersPressed,
     required this.onDeletePressed,
+    required this.onTicketOrInvitationPressed,
   });
 
   @override
@@ -122,51 +124,156 @@ class MyEventDetailsForm extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 23),
-          SizedBox(
-            height: 50,
-            width: 200,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 0),
-              child: ElevatedButton(
-                onPressed: () => onMyOrdersPressed(event.id, event.type),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: context.colors.primary,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                child: Text(
-                  "My Orders",
-                  style: context.textTheme.titleMedium!.copyWith(
-                    color: context.colors.onPrimary,
-                    fontWeight: FontWeight.normal,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              SizedBox(
+                height: 100,
+                width: 80,
+                child: ElevatedButton(
+                  onPressed: () => onMyOrdersPressed(event.id, event.type),
+                  style: ButtonStyle(
+                    elevation: WidgetStateProperty.all(5),
+                    backgroundColor: WidgetStateProperty.all(
+                      context.colors.onSurface,
+                    ),
+                    shape: WidgetStateProperty.all(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(color: context.colors.tertiary),
+                      ),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.real_estate_agent,
+                        color: context.colors.onError,
+                      ),
+                      SizedBox(height: 10),
+                      Text(
+                        "Orders",
+                        maxLines: 1,
+                        style: context.textTheme.displaySmall!.copyWith(
+                          color: context.colors.onError,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ),
-          ),
-          const SizedBox(height: 13),
-          SizedBox(
-            height: 50,
-            width: 200,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 0),
-              child: ElevatedButton(
-                onPressed: () => onDeletePressed(event.id),
-                style: ButtonStyle(
-                  backgroundColor: WidgetStateProperty.all(
-                    context.colors.error,
+              SizedBox(
+                height: 100,
+                width: 80,
+                child: ElevatedButton(
+                  onPressed:
+                      () => onTicketOrInvitationPressed(event.id, event.type),
+                  style: ButtonStyle(
+                    elevation: WidgetStateProperty.all(5),
+                    backgroundColor: WidgetStateProperty.all(
+                      context.colors.onSurface,
+                    ),
+                    shape: WidgetStateProperty.all(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(color: context.colors.tertiary),
+                      ),
+                    ),
                   ),
-                ),
-                child: Text(
-                  "Delete Event",
-                  style: context.textTheme.titleMedium!.copyWith(
-                    color: context.colors.onError,
-                    fontWeight: FontWeight.normal,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.confirmation_num,
+                        color: context.colors.onError,
+                      ),
+                      SizedBox(height: 10),
+                      Text(
+                        event.type == "private" ? "Invitations" : "Tickets",
+                        maxLines: 1,
+                        style: context.textTheme.displaySmall!.copyWith(
+                          color: context.colors.onError,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ),
+              SizedBox(
+                height: 100,
+                width: 80,
+                child: ElevatedButton(
+                  onPressed:
+                      () => onTicketOrInvitationPressed(event.id, event.type),
+                  style: ButtonStyle(
+                    elevation: WidgetStateProperty.all(5),
+                    backgroundColor: WidgetStateProperty.all(
+                      context.colors.onSurface,
+                    ),
+                    shape: WidgetStateProperty.all(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(color: context.colors.tertiary),
+                      ),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.menu, color: context.colors.onError),
+                      SizedBox(height: 10),
+                      Text(
+                        "Details",
+                        maxLines: 1,
+                        style: context.textTheme.displaySmall!.copyWith(
+                          color: context.colors.onError,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 100,
+                width: 80,
+                child: ElevatedButton(
+                  onPressed:
+                      () => onTicketOrInvitationPressed(event.id, event.type),
+                  style: ButtonStyle(
+                    elevation: WidgetStateProperty.all(5),
+                    backgroundColor: WidgetStateProperty.all(
+                      context.colors.onSurface,
+                    ),
+                    shape: WidgetStateProperty.all(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(color: context.colors.error),
+                      ),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.delete, color: context.colors.error),
+                      SizedBox(height: 10),
+                      Text(
+                        maxLines: 1,
+                        "Delete Event",
+                        style: context.textTheme.displaySmall!.copyWith(
+                          color: context.colors.error,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 23),
         ],
       ),
     );

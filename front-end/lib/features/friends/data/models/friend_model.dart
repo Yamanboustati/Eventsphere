@@ -1,3 +1,5 @@
+import '../../../../core/config/app_config.dart';
+
 import '../../domain/entities/friend.dart';
 
 // ignore: must_be_immutable
@@ -14,11 +16,19 @@ class FriendModel extends Friend {
         json['name'] ??
         '${json['first_name'] ?? ''} ${json['last_name'] ?? ''}'.trim();
 
+    final String? photoPath = json['profile_photo'];
+    final String fullPhotoUrl =
+        (photoPath != null && photoPath.isNotEmpty)
+            ? photoPath.startsWith('http')
+                ? photoPath
+                : '${AppConfig.baseUrl}/storage/$photoPath'
+            : '';
+
     return FriendModel(
       id: json['id'],
       name: name,
       email: json['email'],
-      profilePhoto: json["profile_photo"] ?? '',
+      profilePhoto: fullPhotoUrl,
     );
   }
 

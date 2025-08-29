@@ -1,8 +1,8 @@
-import '../../../create_event/presentation/pages/event_permission_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/util/app_context.dart';
+import '../../../create_event/presentation/pages/event_permission_page.dart';
 import '../../../create_event/presentation/pages/venue_selection_page.dart';
 import '../../../my_events/presentation/pages/my_events_page.dart';
 import '../../../my_tickets/presentation/pages/my_tickets_page.dart';

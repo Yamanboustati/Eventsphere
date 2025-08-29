@@ -1,3 +1,4 @@
+import '../../../../core/notifications/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -43,11 +44,12 @@ class _VerificationFormFromRegisterState
           ).showSnackBar(const SnackBar(content: Text('OTP has sent again!')));
         }
         if (state is AuthAuthenticated) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
             if (!mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Verification successful!')),
             );
+            await NotificationService.instance.init();
             context.pushReplacement(HomePage());
           });
         }

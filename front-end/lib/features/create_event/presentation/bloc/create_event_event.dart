@@ -13,6 +13,8 @@ abstract class CreateEventEvent extends Equatable {
 
 class ResetCreateEvent extends CreateEventEvent {}
 
+class GetProfileEvent extends CreateEventEvent {}
+
 class SendPermissionEvent extends CreateEventEvent {
   final SendPermissionParams params;
   const SendPermissionEvent({required this.params});

@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../home/domain/entities/event_category.dart';
+import '../../../home/subfeatures/profile/domain/entities/profile.dart';
 import '../../../service/domain/entities/service.dart';
 
 abstract class CreateEventState extends Equatable {
@@ -13,6 +14,16 @@ abstract class CreateEventState extends Equatable {
 class CreateEventInitial extends CreateEventState {}
 
 class CreateEventLoading extends CreateEventState {}
+
+class ProfileLoaded extends CreateEventState {
+  final Profile profile;
+  const ProfileLoaded(this.profile);
+
+  @override
+  List<Object?> get props => [profile];
+}
+
+class ProfileChecking extends CreateEventState {}
 
 class PermissionSent extends CreateEventState {
   final String message;

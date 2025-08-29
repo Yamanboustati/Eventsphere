@@ -6,10 +6,10 @@ import '../../../../../../core/usecases/usecase.dart';
 import '../entities/profile.dart';
 import '../repositories/profile_repository.dart';
 
-class UpdateProfile extends UseCase<Profile, UpdateProfileParams> {
+class UpdateProfileUseCase extends UseCase<Profile, UpdateProfileParams> {
   final ProfileRepository repository;
 
-  UpdateProfile({required this.repository});
+  UpdateProfileUseCase({required this.repository});
 
   @override
   Future<Either<Failure, Profile>> call({

@@ -1,8 +1,11 @@
+import 'package:eventsphere/features/my_events/presentation/pages/qr_scanner_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/util/app_context.dart';
+import '../../../create_event/presentation/pages/create_tickets_page.dart';
+import '../../../create_event/presentation/pages/invitation_page.dart';
 import '../../domain/usecases/delete_event.dart';
 import '../../domain/usecases/get_one_of_my_events.dart';
 import '../bloc/my_event_details_bloc.dart';
@@ -42,8 +45,24 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
     }
   }
 
+  Future<void> _navigateToScanQrCodePage() async {
+    final result = await context.push(QrScannerPage());
+
+    if (result == true) {
+      _loadMyEvent();
+    }
+  }
+
   void _navigateToMyOrders(String eventId, String type) {
     context.push(MyOrdersPage(eventId: eventId, type: type));
+  }
+
+  void _navigateToMyTicketsOrMyInvitations(String eventId, String type) {
+    if (type == "public") {
+      context.push(CreateTicketsPage(eventId: int.tryParse(eventId)!));
+    } else if (type == "private") {
+      context.push(InvitationPage(eventId: int.tryParse(eventId)!));
+    }
   }
 
   void _deleteProduct(String eventId) {
@@ -58,6 +77,14 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
         title: "My Event Details:",
         onBackPressed: () => context.pop(true),
         actions: [
+          IconButton(
+            padding: const EdgeInsets.only(right: 12.0, bottom: 12),
+            icon: Icon(
+              Icons.qr_code,
+              color: context.colors.onSecondaryContainer,
+            ),
+            onPressed: () => _navigateToScanQrCodePage(),
+          ),
           IconButton(
             padding: const EdgeInsets.only(right: 12.0, bottom: 12),
             icon: Icon(Icons.edit, color: context.colors.onSecondaryContainer),
@@ -87,6 +114,7 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
               event: state.event,
               onMyOrdersPressed: _navigateToMyOrders,
               onDeletePressed: _deleteProduct,
+              onTicketOrInvitationPressed: _navigateToMyTicketsOrMyInvitations,
             );
           } else if (state is MyEventDetailsError) {
             return Center(child: Text(state.message));

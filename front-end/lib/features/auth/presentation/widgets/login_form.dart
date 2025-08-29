@@ -1,3 +1,4 @@
+import '../../../../core/notifications/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,7 +27,7 @@ class _LoginFormState extends State<LoginForm> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
-      listener: (ctx, state) {
+      listener: (ctx, state) async {
         if (state is AuthLoading) {
           setState(() {
             isLoading = true;
@@ -36,6 +37,7 @@ class _LoginFormState extends State<LoginForm> {
           ScaffoldMessenger.of(
             ctx,
           ).showSnackBar(const SnackBar(content: Text('Logged in!')));
+          await NotificationService.instance.init();
           context.pushReplacement(HomePage());
         }
         if (state is AuthError) {
@@ -104,7 +106,9 @@ class _LoginFormState extends State<LoginForm> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 TextButton(
-                  onPressed: () => context.pushReplacement(PasswordResetRequestedPage()),
+                  onPressed:
+                      () =>
+                          context.pushReplacement(PasswordResetRequestedPage()),
                   style: TextButton.styleFrom(
                     minimumSize: Size.zero,
                     padding: EdgeInsets.all(8),

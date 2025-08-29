@@ -187,26 +187,32 @@ class _InvitationPageState extends State<InvitationPage> {
                       state is InviteLoading
                           ? null
                           : () {
-                            // Dispatch bloc events
-                            for (final id in selectedFriends) {
-                              context.read<InviteBloc>().add(
-                                InviteByIdEvent(
-                                  params: SendInvitationInParams(
-                                    guestId: id,
-                                    eventId: widget.eventId,
+                            final noFriends = selectedFriends.isEmpty;
+                            final noEmail = emailController.text.trim().isEmpty;
+                            if (noFriends && noEmail) {
+                              context.pushReplacement(HomePage());
+                            } else {
+                              // Dispatch bloc events
+                              for (final id in selectedFriends) {
+                                context.read<InviteBloc>().add(
+                                  InviteByIdEvent(
+                                    params: SendInvitationInParams(
+                                      guestId: id,
+                                      eventId: widget.eventId,
+                                    ),
                                   ),
-                                ),
-                              );
-                            }
-                            if (emailController.text.isNotEmpty) {
-                              context.read<InviteBloc>().add(
-                                InviteByEmailEvent(
-                                  params: SendInvitationOutParams(
-                                    email: emailController.text.trim(),
-                                    eventId: widget.eventId,
+                                );
+                              }
+                              if (emailController.text.isNotEmpty) {
+                                context.read<InviteBloc>().add(
+                                  InviteByEmailEvent(
+                                    params: SendInvitationOutParams(
+                                      email: emailController.text.trim(),
+                                      eventId: widget.eventId,
+                                    ),
                                   ),
-                                ),
-                              );
+                                );
+                              }
                             }
                           },
                   isLoading: state is InviteLoading ? true : false,

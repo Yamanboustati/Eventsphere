@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import '../usecases/check_in.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../service/domain/entities/orders.dart';
@@ -32,4 +33,6 @@ abstract class MyEventRepository {
   Future<Either<Failure, List<Orders>>> getRejectedOrders(
     GetRejectedOrdersParams params,
   );
+
+  Future<Either<Failure, String>> checkIn(CheckInParams params);
 }
