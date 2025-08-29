@@ -6,6 +6,7 @@ use App\Models\Event;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
 use Filament\Actions\BulkActionGroup;
+use Filament\Support\Enums\Alignment;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\Layout\Grid;
@@ -36,12 +37,10 @@ class UpcomingEvents extends TableWidget
                                 ->imageWidth(300)
                                 ->imageHeight(100)
                                 ->extraImgAttributes([
-                                    'class' => 'rounded-md'
-                                ]),
+                                    'class' => 'rounded-lg'
+                                ])
+                                ->grow(false),
                             Stack::make([
-
-                                TextColumn::make('category.name')
-                                    ->icon('heroicon-m-tag'),
                                 TextColumn::make('title')
                                     ->icon('heroicon-o-pencil'),
                                 TextColumn::make('capacity')
@@ -52,13 +51,22 @@ class UpcomingEvents extends TableWidget
                                 TextColumn::make('start_datetime')
                                     ->time()
                                     ->icon('heroicon-o-clock'),
+                                TextColumn::make('category.name')
+                                    ->icon('heroicon-m-tag')
+                                    ->badge(),
                             ])
+                                ->alignment(Alignment::Center)
+                                ->grow(false)
 
                         ]),
 
 
                     ])
 
+            ])
+            ->contentGrid([
+                'md' => 2,
+                'xl' => 1
             ])
             ->defaultPaginationPageOption(5)
             ->defaultSort('start_datetime', 'asc')
