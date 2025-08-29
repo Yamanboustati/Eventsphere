@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources;
 
+use Geocoder;
 use Filament\Forms;
 use Filament\Tables;
-use Geocoder;
 use App\Models\Service;
 use Filament\Tables\Table;
 use Filament\Actions\Action;
@@ -12,6 +12,7 @@ use Filament\Schemas\Schema;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Resources\Resource;
+use Filament\Tables\Columns\Column;
 use Filament\Actions\BulkActionGroup;
 use Filament\Forms\Components\Toggle;
 use Filament\Actions\DeleteBulkAction;
@@ -20,6 +21,8 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\ToggleColumn;
 use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\ServiceResource\Pages;
@@ -69,47 +72,104 @@ class ServiceResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('id')
-                    ->numeric()
-                    ->sortable(),
-                ImageColumn::make('banner_image')
-                    ->disk('public')
-                    ->square(),
-                TextColumn::make('provider_id')
-                    ->toggleable(isToggledHiddenByDefault: true)
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('provider.name'),
-                TextColumn::make('category_id')
-                    ->toggleable(isToggledHiddenByDefault: true)
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('category.name'),
-                TextColumn::make('name')
-                    ->searchable(),
+                Split::make([
+                    ImageColumn::make('photo')
+                        ->disk('public')
+                        ->imageWidth(300)
+                        ->imageHeight(100)
+                        ->columnSpanFull()
+                        ->extraImgAttributes([
+                            'class' => 'rounded-md'
+                        ])
+                        ->grow(false),
+                    Split::make([
+                        Stack::make([
+                            TextColumn::make('name')
+                                ->icon('heroicon-o-pencil')
+                                ->searchable(),
+                            TextColumn::make('provider.name')
+                                ->icon('heroicon-m-user'),
+                            TextColumn::make('category.name')
+                                ->icon('heroicon-m-tag')
+                                ->badge(),
+                        ])
+                            // ->space(1)
+                            ->grow(false),
+                        Stack::make([
+                            TextColumn::make('description')
+                                ->icon('heroicon-m-clock')
+                                ->wrap()
+                                ->lineClamp(3),
+                        ])->grow(false),
+                        Stack::make([
+                            TextColumn::make('longitude')
+                                ->numeric()
+                                ->icon('heroicon-m-map-pin'),
+                            TextColumn::make('latitude')
+                                ->numeric()
+                                ->icon('heroicon-m-map-pin'),
+                        ])->grow(false),
+                        Stack::make([
+                            TextColumn::make('type')
+                                ->badge()
+                                ->color(fn(string $state): string => match ($state) {
+                                    'public' => 'secondary',
+                                    'private' => 'info',
+                                }),
+                        ])->grow(false),
+                        Stack::make([
+                            TextColumn::make('capacity')
+                                ->icon('heroicon-m-users')
+                                ->iconColor('warning')
+                                ->color('warning')
+                                ->numeric()
+                                ->badge()
+                                ->sortable(),
+                        ])->grow(false),
+
+                        Stack::make([
+                            IconColumn::make('is_available')
+                                ->icon(fn($state) => $state
+                                    ? 'heroicon-o-check-badge'
+                                    : 'heroicon-o-exclamation-triangle')
+                                ->color(fn($state) => $state
+                                    ? 'success'
+                                    : 'danger')
+                        ])->grow(false),
+                        // Stack::make([
+                        // iconColumn::make('is_charity')
+                        // ->function()
+                        //         ->badge()
+                        //         ->color('#386641'),
+                        // ])->grow(false),
+
+                    ]),
+                ]),
+                // TextColumn::make('id')
+                //     ->numeric()
+                //     ->sortable(),
+
+                // TextColumn::make('provider_id')
+                //     ->toggleable(isToggledHiddenByDefault: true)
+                //     ->numeric()
+                //     ->sortable(),
+
+
+
+
+                // ->searchable(),
                 // TextColumn::make('photo')
                 //     ->searchable(),
-                TextColumn::make('longitude')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('latitude')
-                    ->numeric()
-                    ->sortable(),
-                IconColumn::make('is_available')
-                    ->icon(fn($state) => $state
-                        ? 'heroicon-o-check-badge'
-                        : 'heroicon-o-exclamation-triangle')
-                    ->color(fn($state) => $state
-                        ? 'success'
-                        : 'danger'),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+
+
+                // TextColumn::make('created_at')
+                //     ->dateTime()
+                //     ->sortable()
+                //     ->toggleable(isToggledHiddenByDefault: true),
+                // TextColumn::make('updated_at')
+                //     ->dateTime()
+                //     ->sortable()
+                //     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

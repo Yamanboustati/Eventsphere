@@ -18,13 +18,14 @@ class CheckInController extends Controller
     public function checkIn(Request $request)
     {
         $request->validate([
-            'token' => 'required|string',
-        ]);
+    'token' => 'required|string',
+    'event_id' => 'required|integer|exists:events,id',
+]);
 
         $ownerId = Auth::id();
 
         try {
-            $checkin = $this->checkinService->checkInByToken($request->token, $ownerId);
+            $checkin = $this->checkinService->checkInByToken($request->token, $ownerId,$request->event_id);
 
             return response()->json([
                 'message' => __('messages.checkin_success'),

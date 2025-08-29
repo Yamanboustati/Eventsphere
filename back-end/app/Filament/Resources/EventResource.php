@@ -16,6 +16,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Tables\Filters\Filter;
 use Filament\Actions\BulkActionGroup;
 use Filament\Forms\Components\Toggle;
+use Filament\Support\Enums\Alignment;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\IconColumn;
@@ -23,7 +24,10 @@ use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\Layout\Grid;
 use Filament\Forms\Components\FileUpload;
+use Filament\Tables\Columns\Layout\Panel;
+use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Illuminate\Database\Eloquent\Builder;
 use Filament\Tables\Enums\ActionsPosition;
@@ -90,64 +94,125 @@ class EventResource extends Resource
     {
         return $table
             ->columns([
+                Split::make([
+                    ImageColumn::make('banner_image')
+                        ->disk('public')
+                        ->imageWidth(300)
+                        ->imageHeight(100)
+                        ->columnSpanFull()
+                        ->extraImgAttributes([
+                            'class' => 'rounded-md'
+                        ])
+                        ->grow(false),
+                    Split::make([
+                        Stack::make([
+                            TextColumn::make('title')
+                                ->icon('heroicon-o-pencil')
+                                ->searchable(),
+                            TextColumn::make('owner.name')
+                                ->icon('heroicon-m-user'),
+                            TextColumn::make('category.name')
+                                ->icon('heroicon-m-tag')
+                                ->badge(),
+                        ])
+                            ->space(1)
+                            ->grow(false),
+                        Stack::make([
+                            TextColumn::make('start_datetime')
+                                ->date()
+                                ->label('date')
+                                ->icon('heroicon-m-calendar-days')
+                                ->sortable(),
+                            TextColumn::make('start_datetime')
+                                ->time()
+                                ->icon('heroicon-m-clock')
+                                ->sortable(),
+                        ])->grow(false),
+                        Stack::make([
+                            TextColumn::make('longitude')
+                                ->numeric()
+                                ->icon('heroicon-m-map-pin'),
+                            TextColumn::make('latitude')
+                                ->numeric()
+                                ->icon('heroicon-m-map-pin'),
+                        ])->grow(false),
+                        Stack::make([
+                            TextColumn::make('type')
+                                ->badge()
+                                ->color(fn(string $state): string => match ($state) {
+                                    'public' => 'secondary',
+                                    'private' => 'info',
+                                }),
+                        ])->grow(false),
+                        Stack::make([
+                            TextColumn::make('capacity')
+                                ->icon('heroicon-m-users')
+                                ->iconColor('warning')
+                                ->color('warning')
+                                ->numeric()
+                                ->badge()
+                                ->sortable(),
+                        ])->grow(false),
 
-                TextColumn::make('id')
-                    ->numeric()
-                    ->sortable(),
-                ImageColumn::make('banner_image')
-                    ->disk('public')
-                    ->square(),
-                TextColumn::make('owner_id')
-                    ->toggleable(isToggledHiddenByDefault: true)
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('owner.name'),
-                TextColumn::make('category_id')
-                    ->toggleable(isToggledHiddenByDefault: true)
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('category.name'),
-                TextColumn::make('title')
-                    ->searchable(),
-                TextColumn::make('start_datetime')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('end_datetime')
-                    ->dateTime()
-                    ->sortable(),
+                        Stack::make([
+                            IconColumn::make('status')
+                                ->icon(fn(string $state): string => match ($state) {
+                                    'active' => 'heroicon-o-check-badge',
+                                    'deactive' => 'heroicon-o-exclamation-triangle',
+                                })
+                                ->color(fn(string $state): string => match ($state) {
+                                    'active' => 'success',
+                                    'deactive' => 'danger',
+                                }),
+                        ])->grow(false),
+                        // Stack::make([
+                        // iconColumn::make('is_charity')
+                        // ->function()
+                        //         ->badge()
+                        //         ->color('#386641'),
+                        // ])->grow(false),
+
+                    ]),
+                ]),
+
+
+
+
+                // TextColumn::make('id')
+                //     ->numeric()
+                //     ->sortable(),
+                // TextColumn::make('owner_id')
+                //     ->toggleable(isToggledHiddenByDefault: true)
+                //     ->numeric()
+                //     ->sortable(),
+
+                // TextColumn::make('category_id')
+                //     ->toggleable(isToggledHiddenByDefault: true)
+                //     ->numeric()
+                //     ->sortable(),
+
+                // TextColumn::make('end_datetime')
+                //     ->dateTime()
+                //     ->sortable(),
                 // TextColumn::make('location')
                 //     ->string(),
-                TextColumn::make('longitude')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('latitude')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('capacity')
-                    ->numeric()
-                    ->sortable(),
-                IconColumn::make('is_charity')
-                    ->boolean()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('type'),
-                IconColumn::make('status')
-                    ->icon(fn(string $state): string => match ($state) {
-                        'active' => 'heroicon-o-check-badge',
-                        'deactive' => 'heroicon-o-exclamation-triangle',
-                    })
-                    ->color(fn(string $state): string => match ($state) {
-                        'active' => 'success',
-                        'deactive' => 'danger',
-                    }),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+
+                // TextColumn::make('created_at')
+                //     ->dateTime()
+                //     ->sortable()
+                //     ->toggleable(isToggledHiddenByDefault: true),
+                // TextColumn::make('updated_at')
+                //     ->dateTime()
+                //     ->sortable()
+                //     ->toggleable(isToggledHiddenByDefault: true),
+
             ])
+            // ->contentGrid([
+            //     'md' => 1,
+            //     'xl' => 2
+            // ])
+            ->defaultSort('id', 'desc')
+
 
             ->filters([
                 Filter::make('is_active')
@@ -168,11 +233,9 @@ class EventResource extends Resource
                     ->query(fn(Builder $query): Builder => $query->where('type', 'private'))
             ])
             ->recordActions([
-                ActionGroup::make([
-                    ViewAction::make(),
-                    EditAction::make(),
-                    DeleteAction::make()
-                ]),
+                ViewAction::make(),
+                EditAction::make(),
+                DeleteAction::make(),
                 // action button to ACTIVE EVENT
                 Action::make('Active')
                     ->action(function (Event $record) {
@@ -195,11 +258,11 @@ class EventResource extends Resource
 
             ])
             ->toolbarActions([
-                BulkActionGroup::make(
-                    [
-                        DeleteBulkAction::make(),
-                    ]
-                )
+                // BulkActionGroup::make(
+                //     [
+                //         DeleteBulkAction::make(),
+                //     ]
+                // )
             ]);
     }
 

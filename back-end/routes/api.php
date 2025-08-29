@@ -30,19 +30,20 @@ use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\NotificationController;
 use App\Services\FcmService;
 
-Route::post('devices/register', [DeviceController::class, 'register']);
-Route::post('devices/unregister', [DeviceController::class, 'unregister']);
+
 Route::middleware(Localization::class)->group(function () {
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/resend-otp', [AuthController::class, 'resendOtp']);
-Route::post('/request-password-reset', [AuthController::class, 'requestPasswordReset']);
-Route::post('/verify-reset-otp', [AuthController::class, 'verifyResetOtp']);
-Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/resend-otp', [AuthController::class, 'resendOtp']);
+    Route::post('/request-password-reset', [AuthController::class, 'requestPasswordReset']);
+    Route::post('/verify-reset-otp', [AuthController::class, 'verifyResetOtp']);
+    Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 });
 Route::middleware(['auth:sanctum', Localization::class])->group(function () {
 
+Route::post('devices/register', [DeviceController::class, 'register']);
+Route::post('devices/unregister', [DeviceController::class, 'unregister']);
     // Routes For Users
     Route::middleware('role:user')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
@@ -55,9 +56,9 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         // Account promotion
         Route::post('/account/promotion', [AccountController::class, 'sendAccountPromotionOrder']);
 
-        
 
-    
+
+
         Route::get('events/search', [EventController::class, 'searchEvent']);
         Route::get('events/filter', [EventController::class, 'filter']);
         Route::get('events/category/{categoryId}', [EventController::class, 'indexByCategory']);
@@ -86,14 +87,14 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         Route::delete('/ads/delete/{ad}', [AdController::class, 'destroy']);
 
         // --- Services & products ---
-         Route::get('/services/search', [ServiceController::class, 'searchService']);
+        Route::get('/services/search', [ServiceController::class, 'searchService']);
         Route::apiResource('services', ServiceController::class)->except(['update']);
         Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
         Route::apiResource('services.products', ProductController::class)->except(['update']);
         Route::post('services/{service}/products/{product}', [ProductController::class, 'update'])->name('products.update');
         Route::get('/myservices', [ServiceController::class, 'showProviderServices']);
         Route::get('/services/category/{categoryId}', [ServiceController::class, 'indexByCategory']);
-       
+
         // --- Orders ---
         Route::post('/orders', [OrderController::class, 'store']);
         Route::post('/orders/{id}', [OrderController::class, 'update']);
@@ -139,26 +140,23 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
 
 
         //favorite
-          Route::get('/favorites', [FavoriteController::class, 'index']);
-          Route::post('/favorites/add', [FavoriteController::class, 'add']);
-          Route::delete('/favorites/remove', [FavoriteController::class, 'remove']);
-          
+        Route::get('/favorites', [FavoriteController::class, 'index']);
+        Route::post('/favorites/add', [FavoriteController::class, 'add']);
+        Route::delete('/favorites/remove', [FavoriteController::class, 'remove']);
 
 
-          //review(Rate&Comment)
-         Route::post('/review', [ReviewController::class, 'store']);//use to create or edit rating or comment
-         Route::delete('/review/delete', [ReviewController::class, 'delete']);//use to rating or comment
-         Route::get('/reviews/comments', [ReviewController::class, 'index']);
-          Route::post('/review/reply', [ReviewController::class, 'reply']);
-          Route::get('/reviews/{reviewId}/replies', [ReviewController::class, 'replies']);
-          Route::post('/replies/{replyId}', [ReviewController::class, 'editReply']);
-         Route::delete('/replies/{replyId}', [ReviewController::class, 'deleteReply']);
 
-         //notification 
-             Route::get('/notifications', [NotificationController::class, 'index']);
+        //review(Rate&Comment)
+        Route::post('/review', [ReviewController::class, 'store']); //use to create or edit rating or comment
+        Route::delete('/review/delete', [ReviewController::class, 'delete']); //use to rating or comment
+        Route::get('/reviews/comments', [ReviewController::class, 'index']);
+        Route::post('/review/reply', [ReviewController::class, 'reply']);
+        Route::get('/reviews/{reviewId}/replies', [ReviewController::class, 'replies']);
+        Route::post('/replies/{replyId}', [ReviewController::class, 'editReply']);
+        Route::delete('/replies/{replyId}', [ReviewController::class, 'deleteReply']);
 
-
-            
+        //notification 
+        Route::get('/notifications', [NotificationController::class, 'index']);
     });
 
 
@@ -171,12 +169,11 @@ Route::middleware(['auth:sanctum', Localization::class])->group(function () {
         Route::post('/account/promotion-reject/{order}', [AccountController::class, 'rejectAccountPromotionOrder']);
         // get all account promotion orders
         Route::get('/account/promotions', [AccountController::class, 'getAccountPromotionOrders']);
-     Route::apiResource('categories', CategoryController::class)->except(['update']);
-Route::post('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
-
+        Route::apiResource('categories', CategoryController::class)->except(['update']);
+        Route::post('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
     });
 
     // Public Routes
     Route::get('/getwallet', [WalletController::class, 'showWallet']);
-    Route::post('/pointsconvert',[WalletController::class,'convertPoints']);
+    Route::post('/pointsconvert', [WalletController::class, 'convertPoints']);
 });

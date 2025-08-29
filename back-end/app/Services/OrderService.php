@@ -2,12 +2,14 @@
 
 namespace App\Services;
 
+use App\Http\Controllers\PaymentController;
 use App\Models\Event;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\EventService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use RuntimeException;
 
 class OrderService
 {
@@ -155,7 +157,7 @@ $order->products()->create([
 
         $ordersQuery = $event->orders()
             ->where('owner_id', $ownerId)
-            ->with(['service', 'owner', 'products']);
+            ->with(['service', 'owner', 'products.product']);
 
         if ($status) {
             $ordersQuery->where('status', $status);
