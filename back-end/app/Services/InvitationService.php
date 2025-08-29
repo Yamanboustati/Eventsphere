@@ -4,8 +4,10 @@ namespace App\Services;
 use Spatie\Browsershot\Browsershot;
 use Illuminate\Support\Facades\File;
 use App\Mail\EventInvitationMail;
+use App\Models\Event;
 use App\Models\Friendship;
 use App\Models\Invitation;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage as FacadesStorage;
@@ -17,7 +19,12 @@ public function sendInvitation(array $data)
 {
 $data['token'] = (string) Str::uuid();
 $data['status'] = 'pending';
-
+$event = Event::findOrFail($data['event_id']);
+   if ($event->type !== 'private') {
+    throw new HttpResponseException(response()->json([
+        'message' => __('messages.invitations_only_private'), 
+    ], 422));
+}
 $invitation = Invitation::create($data);
 
 $token = $data['token'];

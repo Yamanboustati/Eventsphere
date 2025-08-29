@@ -90,11 +90,11 @@ class _WalletPageState extends State<WalletPage> {
                         children: [
                           Text(
                             "EventSphere wallet",
-                            style: context.textTheme.displayLarge,
+                            style: context.textTheme.headlineLarge,
                           ),
                           Icon(
                             Icons.tap_and_play,
-                            color: context.colors.onSecondary,
+                            color: context.colors.onSecondaryContainer,
                           ),
                         ],
                       ),
@@ -103,11 +103,11 @@ class _WalletPageState extends State<WalletPage> {
                         children: [
                           Text(
                             "balance:  ",
-                            style: context.textTheme.displayMedium,
+                            style: context.textTheme.headlineMedium,
                           ),
                           Text(
                             "${state.wallet.balance} \$",
-                            style: context.textTheme.displaySmall,
+                            style: context.textTheme.headlineSmall,
                           ),
                         ],
                       ),
@@ -116,11 +116,11 @@ class _WalletPageState extends State<WalletPage> {
                         children: [
                           Text(
                             "loyalty points:  ",
-                            style: context.textTheme.displayMedium,
+                            style: context.textTheme.headlineMedium,
                           ),
                           Text(
                             "${state.wallet.loyaltyPoints}",
-                            style: context.textTheme.displaySmall,
+                            style: context.textTheme.headlineSmall,
                           ),
                         ],
                       ),

@@ -2,8 +2,7 @@
 
 namespace App\Services;
 
-use RuntimeException;
-use App\Http\Controllers\PaymentController;
+use App\Models\Event;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\EventService;
@@ -135,10 +134,13 @@ $order->products()->create([
         return $order;
     }
 
- public function listProviderOrders(int $providerId, ?string $status = null)
+ public function listProviderOrders(int $providerId,int $serviceId ,?string $status = null)
 {
-    $query = Order::with(['service', 'owner', 'products'])
-        ->whereHas('service', fn($q) => $q->where('provider_id', $providerId));
+   $query = Order::with(['service', 'owner', 'products.product'])
+    ->whereHas('service', function ($q) use ($providerId, $serviceId) {
+        $q->where('provider_id', $providerId)
+          ->where('id', $serviceId); 
+    });
 
     if ($status) {
         $query->where('status', $status);
@@ -147,11 +149,18 @@ $order->products()->create([
     return $query->get();
 }
 
-
-    public function listOwnerOrders(int $ownerId)
+     public function listOwnerOrdersByEvent(int $ownerId, int $eventId, ?string $status = null)
     {
-        return Order::with(['service', 'products', 'eventService.event'])
+        $event = Event::findOrFail($eventId);
+
+        $ordersQuery = $event->orders()
             ->where('owner_id', $ownerId)
-            ->get();
+            ->with(['service', 'owner', 'products']);
+
+        if ($status) {
+            $ordersQuery->where('status', $status);
+        }
+
+        return $ordersQuery->get();
     }
 }

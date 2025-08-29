@@ -102,4 +102,29 @@ class User extends Authenticatable
     {
         return $this->hasMany(Invitation::class, 'guest_id');
     }
+    public function favorites(){
+        return $this->hasMany(Favorite::class);
+    }
+public function favoriteEvents()
+{
+    return $this->favorites()
+        ->where('favoritable_type', Event::class)
+        ->with('favoritable')
+        ->get()
+        ->pluck('favoritable');
+}
+
+public function favoriteServices()
+{
+    return $this->favorites()
+        ->where('favoritable_type', Service::class)
+        ->with('favoritable')
+        ->get()
+        ->pluck('favoritable');
+}
+public function notifications()
+{
+    return $this->hasMany(Notification::class)->orderBy('created_at', 'desc');
+}
+
 }

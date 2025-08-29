@@ -76,4 +76,15 @@ class ServiceService
             Storage::disk('public')->delete($photoPath);
         }
     }
+    public function search(string $query)
+    {
+        return Service::with(['provider', 'category'])
+            ->where('is_available', true)
+            ->where(function ($q) use ($query) {
+                $q->where('name', 'LIKE', "%{$query}%")
+                  ->orWhere('description', 'LIKE', "%{$query}%");
+            })
+            ->latest()
+            ->get();
+    }
 }

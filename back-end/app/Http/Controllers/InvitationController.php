@@ -30,12 +30,12 @@ class InvitationController extends Controller
      
         if (empty($request->input('guest_id')) && empty($request->input('email'))) {
             return response()->json([
-                'message' => 'Either `guest_id` or `email` is required.',
+                'message' => __('messages.invitation_guest_or_email_required'),
             ], 422); 
         }
         if (!empty($request->input('guest_id')) && !empty($request->input('email'))) {
             return response()->json([
-                'message' => 'You cannot provide both `guest_id` and `email`. Please choose one.',
+                  'message' => __('messages.invitation_guest_and_email_conflict'),
             ], 422);
 
         }
@@ -52,7 +52,7 @@ class InvitationController extends Controller
         }     
         $invitation = $this->invitationService->sendInvitation($data);
       return response()->json([
-         'message' => 'Invitation sent successfully.',
+          'message' => __('messages.invitation_sent'),
             'invitation' => $invitation,
         ]);
 
@@ -65,7 +65,7 @@ class InvitationController extends Controller
         $invitation = $this->invitationService->acceptInvitation($id, Auth::id());
 
         return response()->json([
-            'message' => 'Invitation accepted.',
+             'message' => __('messages.invitation_accepted'),
             'invitation' => $invitation,
         ]);
     }
@@ -75,7 +75,7 @@ class InvitationController extends Controller
         $invitation = $this->invitationService->rejectInvitation($id, Auth::id());
 
         return response()->json([
-            'message' => 'Invitation rejected.',
+          'message' => __('messages.invitation_rejected'),
             'invitation' => $invitation,
         ]);
     }
@@ -91,7 +91,7 @@ class InvitationController extends Controller
     $invitation = $this->invitationService->updateInvitation($id, $request->only(['description', 'type']));
 
         return response()->json([
-            'message' => 'Invitation updated.',
+           'message' => __('messages.invitation_updated'),
             'invitation' => $invitation,
         ]);
     }
@@ -100,7 +100,7 @@ class InvitationController extends Controller
     {
         $this->invitationService->deleteInvitation($id);
 
-        return response()->json(['message' => 'Invitation deleted.']);
+        return response()->json([ 'message' => __('messages.invitation_deleted'),]);
     }
 
     public function indexMyInvitations()
@@ -108,7 +108,8 @@ class InvitationController extends Controller
         $userId = Auth::id();
         $invitations = $this->invitationService->indexUserInvitations($userId);
 
-        return response()->json(['invitations' => $invitations]);
+        return response()->json(['message' => __('messages.my_invitations_list'),
+        'invitations' => $invitations]);
     }
 
     public function indexEventInvitations()
@@ -116,13 +117,15 @@ class InvitationController extends Controller
         $userId = Auth::id();
         $invitations = $this->invitationService->indexOwnerInvitations($userId);
 
-        return response()->json(['invitations' => $invitations]);
+        return response()->json([  'message' => __('messages.event_invitations_list'),
+        'invitations' => $invitations]);
     }
 
     public function show($id)
     {
         $invitation = $this->invitationService->showInvitation($id);
 
-        return response()->json(['invitation' => $invitation]);
+        return response()->json(['message' => __('messages.invitation_details'),
+        'invitation' => $invitation]);
     }
 }

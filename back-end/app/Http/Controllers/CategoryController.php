@@ -21,6 +21,7 @@ class CategoryController extends Controller
         $categories = $this->categoryService->indexByType('service');
 
         return response()->json([
+              'message' => __('messages.service_categories_retrieved'),
             'status' => 'success',
             'categories' => $categories
         ]);
@@ -31,6 +32,7 @@ class CategoryController extends Controller
         $categories = $this->categoryService->indexByType('event');
 
         return response()->json([
+            'message' => __('messages.event_categories_retrieved'),
             'status' => 'success',
             'categories' => $categories
         ]);
@@ -44,12 +46,13 @@ class CategoryController extends Controller
         if (isset($result['error'])) {
             return response()->json([
                 'status' => 'error',
-                'message' => $result['error']
+                  'message' => __('messages.category_list_failed') . ': ' . $result['error']
             ], 400);
         }
 
         return response()->json([
             'status' => 'success',
+            'message' => __('messages.category_list_success'),
             'categories' => $result
         ]);
     }
@@ -60,7 +63,7 @@ class CategoryController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Category created successfully.',
+             'message' => __('messages.category_created_successfully'),
             'category' => $category
         ], 201);
     }
@@ -71,6 +74,7 @@ class CategoryController extends Controller
 
         return response()->json([
             'status' => 'success',
+             'message' => __('messages.category_retrieved_successfully'),
             'category' => $category
         ]);
     }
@@ -81,7 +85,7 @@ class CategoryController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Category updated successfully.',
+            'message' => __('messages.category_updated_successfully'),
             'category' => $category,
         ]);
     }
@@ -93,13 +97,13 @@ class CategoryController extends Controller
         if (is_array($result) && isset($result['error'])) {
             return response()->json([
                 'status' => 'error',
-                'message' => $result['error']
+                 'message' => __('messages.category_deletion_failed') . ': ' . $result['error']
             ], 409);
         }
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Category deleted successfully.'
+          'message' => __('messages.category_deleted_successfully')
         ]);
     }
-}
+} 

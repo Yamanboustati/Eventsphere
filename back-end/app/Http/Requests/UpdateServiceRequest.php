@@ -23,7 +23,7 @@ class UpdateServiceRequest extends FormRequest
     public function rules(): array
     {
         return [
-          'name'=>'required|string|max:255',
+          'name'=>'nullable|string|max:255',
             'description'=>'nullable|string',
             'longitude' => 'nullable|numeric|between:-180,180',
             'latitude' => 'nullable|numeric|between:-90,90',

@@ -9,7 +9,7 @@ use App\Http\Requests\UpdateServiceRequest;
 use App\Models\Service;
 use App\Services\ServiceService;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Http\Request;
 class ServiceController extends Controller
 {
     protected $serviceService;
@@ -22,19 +22,28 @@ class ServiceController extends Controller
     public function index()
     {
         $services = $this->serviceService->getAllServices();
-        return response()->json($services);
+        return response()->json([
+            'message' => __('messages.services_listed_successfully'),
+            'services' => $services
+        ]);
     }
 
     public function indexByCategory($categoryId)
     {
         $services = $this->serviceService->getServicesByCategory($categoryId);
-        return response()->json($services);
+        return response()->json([
+            'message' => __('messages.services_listed_successfully'),
+            'services' => $services
+        ]);
     }
 
     public function show($id)
     {
         $service = $this->serviceService->getServiceById($id);
-        return response()->json($service);
+        return response()->json([
+            'message' => __('messages.service_details'),
+            'service' => $service
+        ]);
     }
 
     public function store(StoreServiceRequest $request)
@@ -50,7 +59,10 @@ class ServiceController extends Controller
 
         $service = $this->serviceService->createService($data);
 
-        return response()->json($service, 201);
+        return response()->json([
+            'message' => __('messages.service_created_successfully'),
+            'service' => $service,
+        ], 201);
     }
 
     public function update(UpdateServiceRequest $request, $id)
@@ -63,36 +75,47 @@ class ServiceController extends Controller
             $data['photo'] = $request->file('photo');
         }
 
-        $data['photo'] = $request->file('photo')->store('services', 'public');
+        $updatedService = $this->serviceService->updateService($service, $data);
 
-        $service->update($data);
         return response()->json([
-            'message' => ' the service updated successfully',
-            'service' => $service
+            'message' => __('messages.service_updated_successfully'),
+            'service' => $updatedService
         ]);
     }
 
     public function destroy($id)
     {
-        $user = Auth::user();
         $service = Service::findOrFail($id);
-        if ($service->name) {
-            $folder = 'product/' . Str::slug($service->name);
-            if (Storage::disk('public')->exists($folder)) {
-                Storage::disk('public')->deleteDirectory($folder);
-            }
-        }
-        if ($service->photo) {
-            Storage::disk('public')->delete($service->photo);
-        }
-        $service->delete();
 
-        return response()->json(['message' => 'deleted successfully']);
+        $this->serviceService->deleteService($service);
+
+        return response()->json([
+            'message' => __('messages.service_deleted_successfully')
+        ]);
     }
+
     public function showProviderServices()
     {
         $user = Auth::user();
-        $services = $user->services;
-        return response()->json($services);
+        $services = $this->serviceService->getProviderServices($user->id);
+
+        return response()->json([
+            'message' => __('messages.provider_services_listed'),
+            'services' => $services,
+        ]);
+    }
+    public function searchService(Request $request)
+    {
+        $request->validate([
+            'query' => 'required|string|min:1',
+        ]);
+
+        $query = $request->input('query');
+
+        $services = $this->serviceService->search($query);
+
+        return response()->json([
+            'data' => $services,
+        ]);
     }
 }

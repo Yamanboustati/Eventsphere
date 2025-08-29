@@ -24,7 +24,8 @@ class WalletRemoteDataSourceImpl extends WalletRemoteDataSource {
       headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );
     if (response.statusCode == 200) {
-      return WalletModel.fromJson(jsonDecode(response.body));
+      final data = jsonDecode(response.body);
+      return WalletModel.fromJson(data["wallet"]);
     } else {
       throw ServerException(
         message: jsonDecode(response.body)['message'] ?? 'Unknown server error',

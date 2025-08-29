@@ -10,8 +10,10 @@ use App\Http\Requests\ResendOtpRequest;
 use App\Http\Requests\RequestPasswordResetRequest;
 use App\Http\Requests\VerifyResetOtpRequest;
 use App\Http\Requests\ResetPasswordRequest;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Services\AuthService;
+use App\Services\FcmService;
 
 class AuthController extends Controller
 {
@@ -22,34 +24,67 @@ class AuthController extends Controller
         $this->authService = $authService;
     }
 
-    public function register(RegisterRequest $request)
-    {
-        try {
-            $user = $this->authService->register($request->validated());
+    public function register(RegisterRequest $request, FcmService $fcm)
+{
+    try {
+        $user = $this->authService->register($request->validated());
 
-            return response()->json(['message' => 'OTP sent to your email.', 'user' => $user], 200);
-        } catch (Exception $e) {
-            return response()->json(['error' => 'Error during registration: ' . $e->getMessage()], 500);
+        $lang = $request->header('Accept-Language') ?? 'en';
+
+        $title_en = 'Welcome!';
+        $message_en = 'Thanks for registering with us.';
+        $title_ar = 'مرحبا!';
+        $message_ar = 'شكراً لتسجيلك معنا.';
+
+       
+        Notification::create([
+            'user_id' => $user->id,
+            'title_en' => $title_en,
+            'title_ar' => $title_ar,
+            'message_en' => $message_en,
+            'message_ar' => $message_ar,
+            'seen' => false,
+        ]);
+
+       
+        if ($user->device) {
+            $fcm->sendToToken(
+                $user->device->token,
+                $lang === 'ar' ? $title_ar : $title_en,
+                $lang === 'ar' ? $message_ar : $message_en
+            );
         }
-    }
 
+        return response()->json([
+            'message' => __('messages.otp_sent'),
+            'user' => $user
+        ], 200);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => __('messages.error_registration', ['error' => $e->getMessage()])
+        ], 500);
+    }
+}
     public function verifyOtp(VerifyOtpRequest $request)
     {
         try {
             $result = $this->authService->verifyOtp($request->email, $request->otp_code);
 
             if (!$result) {
-                return response()->json(['message' => 'Invalid or expired OTP.'], 401);
+                  return response()->json(['message' => __('messages.invalid_otp')], 401);
             }
 
             return response()->json([
-                'message' => 'Email verified successfully.',
+                   'message' => __('messages.email_verified'),
                 'access_token' => $result['token'],
                 'token_type' => 'Bearer',
                 'user' => $result['user'],
             ], 200);
-        } catch (Exception $e) {
-            return response()->json(['error' => 'Error during OTP verification: ' . $e->getMessage()], 500);
+        } catch (\Exception $e) {
+              return response()->json([
+                'error' => __('messages.error_otp_verification', ['error' => $e->getMessage()])
+            ], 500);
         }
     }
 
@@ -59,17 +94,19 @@ class AuthController extends Controller
             $result = $this->authService->login($request->email, $request->password);
 
             if (!$result) {
-                return response()->json(['message' => 'Invalid credentials'], 401);
+                 return response()->json(['message' => __('messages.invalid_credentials')], 401);
             }
 
             return response()->json([
-                'message' => 'Login successful',
+                'message' => __('messages.login_successful'),
                 'access_token' => $result['token'],
                 'token_type' => 'Bearer',
                 'user' => $result['user'],
             ]);
-        } catch (Exception $e) {
-            return response()->json(['error' => 'Error during login: ' . $e->getMessage()], 500);
+        } catch (\Exception $e) {
+                return response()->json([
+                'error' => __('messages.error_login', ['error' => $e->getMessage()])
+            ], 500);
         }
     }
 
@@ -79,16 +116,17 @@ class AuthController extends Controller
             $result = $this->authService->resendOtp($request->email);
 
             if ($result === null) {
-                return response()->json(['message' => 'User not found.'], 404);
+               return response()->json(['message' => __('messages.user_not_found')], 404);
             }
             if ($result === 'already_verified') {
-                return response()->json(['message' => 'Email already verified.'], 400);
+                 return response()->json(['message' => __('messages.email_already_verified')], 400);
             }
 
-            return response()->json(['message' => 'New OTP sent to your email.'], 200);
-        } catch (Exception $e) {
-            return response()->json(['error' => 'Error while resending OTP: ' . $e->getMessage()], 500);
-        }
+             return response()->json(['message' => __('messages.new_otp_sent')], 200);
+        } catch (\Exception $e) {
+              return response()->json([
+                'error' => __('messages.error_resending_otp', ['error' => $e->getMessage()])
+            ], 500);}
     }
 
     public function requestPasswordReset(RequestPasswordResetRequest $request)
@@ -97,12 +135,14 @@ class AuthController extends Controller
             $result = $this->authService->requestPasswordReset($request->email);
 
             if (!$result) {
-                return response()->json(['message' => 'User not found.'], 404);
+                 return response()->json(['message' => __('messages.user_not_found')], 404);
             }
 
-            return response()->json(['message' => 'OTP sent to your email for password reset.'], 200);
-        } catch (Exception $e) {
-            return response()->json(['error' => 'Error during password reset request: ' . $e->getMessage()], 500);
+            return response()->json(['message' => __('messages.otp_sent_password_reset')], 200);
+        } catch (\Exception $e) {
+               return response()->json([
+                'error' => __('messages.error_password_reset_request', ['error' => $e->getMessage()])
+            ], 500);
         }
     }
 
@@ -112,13 +152,14 @@ class AuthController extends Controller
             $user = $this->authService->verifyResetOtp($request->email, $request->otp_code);
 
             if (!$user) {
-                return response()->json(['message' => 'Invalid or expired OTP.'], 401);
+                  return response()->json(['message' => __('messages.invalid_otp')], 401);
             }
 
-            return response()->json(['message' => 'OTP verified. You can now reset your password.'], 200);
-        } catch (Exception $e) {
-            return response()->json(['error' => 'Error during OTP verification for password reset: ' . $e->getMessage()], 500);
-        }
+           return response()->json(['message' => __('messages.otp_verified_password_reset')], 200);
+        } catch (\Exception $e) {
+             return response()->json([
+                'error' => __('messages.error_otp_verification_password_reset', ['error' => $e->getMessage()])
+            ], 500);}
     }
 
     public function resetPassword(ResetPasswordRequest $request)
@@ -127,17 +168,19 @@ class AuthController extends Controller
             $result = $this->authService->resetPassword($request->email, $request->otp_code, $request->password);
 
             if (!$result) {
-                return response()->json(['message' => 'Invalid or expired OTP.'], 401);
+                 return response()->json(['message' => __('messages.invalid_otp')], 401);
             }
 
             return response()->json([
-                'message' => 'Password successfully reset.',
+                 'message' => __('messages.password_reset_successful'),
                 'access_token' => $result['token'],
                 'token_type' => 'Bearer',
                 'user' => $result['user'],
             ], 200);
-        } catch (Exception $e) {
-            return response()->json(['error' => 'Error during password reset: ' . $e->getMessage()], 500);
+        } catch (\Exception $e) {
+        return response()->json([
+                'error' => __('messages.error_password_reset', ['error' => $e->getMessage()])
+            ], 500);
         }
     }
 
@@ -145,9 +188,10 @@ class AuthController extends Controller
     {
         try {
             $this->authService->logout($request->user());
-            return response()->json(['message' => 'Logged out successfully.'], 200);
-        } catch (Exception $e) {
-            return response()->json(['error' => 'Error during logout: ' . $e->getMessage()], 500);
-        }
+          return response()->json(['message' => __('messages.logged_out_successfully')], 200);
+        } catch (\Exception $e) {
+           return response()->json([
+                'error' => __('messages.error_logout', ['error' => $e->getMessage()])
+            ], 500);}
     }
 }
