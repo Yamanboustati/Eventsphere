@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Http\Requests\StoreBookingRequest;
 use App\Http\Requests\UpdateBookingRequest;
 use App\Services\BookingService;
@@ -25,7 +26,7 @@ class BookingController extends Controller
                 'message' => 'Booking created and payment successful',
                 'booking' => $booking,
             ], 201);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                 'error' => 'Booking creation failed',
                 'details' => $e->getMessage()
@@ -42,7 +43,7 @@ class BookingController extends Controller
                 'message' => 'Booking updated and payment adjusted successfully',
                 'booking' => $booking,
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                 'error' => 'Booking update failed',
                 'details' => $e->getMessage()
@@ -56,7 +57,7 @@ class BookingController extends Controller
             $this->bookingService->deleteBooking($id);
 
             return response()->json(['message' => 'Booking refunded and deleted successfully']);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json([
                 'error' => 'Refund or deletion failed',
                 'details' => $e->getMessage()

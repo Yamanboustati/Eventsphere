@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use RuntimeException;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequset;
 use App\Services\OrderService;
@@ -46,7 +47,7 @@ class OrderController extends Controller
     {
         try {
             $order = $this->orderService->acceptOrder($id);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
         }
 
@@ -57,7 +58,7 @@ class OrderController extends Controller
     {
         try {
             $order = $this->orderService->rejectOrder($id);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
         }
 

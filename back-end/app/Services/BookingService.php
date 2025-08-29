@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Exception;
 use App\Models\Booking;
 use App\Models\BookingTicket;
 use App\Models\Ticket;
@@ -45,7 +46,7 @@ class BookingService
             $payResponse = $paymentController->payForBooking($payRequest);
 
             if ($payResponse->getStatusCode() !== 200) {
-                throw new \Exception("Payment failed");
+                throw new Exception("Payment failed");
             }
 
             return $booking->refresh()->load('bookingTickets');
@@ -97,13 +98,13 @@ class BookingService
                 $diff = $totalCost - $oldCost;
                 $partialPayResponse = $paymentController->partialPayForBooking($booking, $diff);
                 if ($partialPayResponse->getStatusCode() !== 200) {
-                    throw new \Exception("Partial payment failed");
+                    throw new Exception("Partial payment failed");
                 }
             } elseif ($totalCost < $oldCost) {
                 $diff = $oldCost - $totalCost;
                 $partialRefundResponse = $paymentController->partialRefundBooking($booking, $diff);
                 if ($partialRefundResponse->getStatusCode() !== 200) {
-                    throw new \Exception("Partial refund failed");
+                    throw new Exception("Partial refund failed");
                 }
             }
 
@@ -120,7 +121,7 @@ class BookingService
             $refundResponse = $paymentController->refundBooking(new Request(['booking_id' => $booking->id]));
 
             if ($refundResponse->getStatusCode() !== 200) {
-                throw new \Exception("Refund failed");
+                throw new Exception("Refund failed");
             }
 
             $booking->bookingTickets()->delete();

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use RuntimeException;
 use App\Models\Booking;
 use App\Models\Order;
 use App\Models\Payment;
@@ -17,7 +18,7 @@ class PaymentService
         $provider = $order->service->provider;
 
         if (!$buyer->wallet || $buyer->wallet->balance < $amount) {
-            throw new \RuntimeException('Insufficient wallet balance');
+            throw new RuntimeException('Insufficient wallet balance');
         }
 
         DB::transaction(function () use ($buyer, $provider, $order, $amount) {
@@ -42,7 +43,7 @@ class PaymentService
         $eventOwner = $booking->bookingTickets->first()->ticket->event->owner;
 
         if (!$user->wallet || $user->wallet->balance < $amount) {
-            throw new \RuntimeException('Insufficient wallet balance');
+            throw new RuntimeException('Insufficient wallet balance');
         }
 
         DB::transaction(function () use ($user, $eventOwner, $booking, $amount) {
@@ -70,7 +71,7 @@ class PaymentService
         $amount = $booking->bookingTickets->sum(fn($bt) => $bt->ticket->price * $bt->quantity);
 
         if (!$eventOwner->wallet || $eventOwner->wallet->balance < $amount) {
-            throw new \RuntimeException('Event owner has insufficient wallet balance');
+            throw new RuntimeException('Event owner has insufficient wallet balance');
         }
 
         DB::transaction(function () use ($user, $eventOwner, $booking, $amount) {
@@ -90,7 +91,7 @@ class PaymentService
         $eventOwner = $booking->bookingTickets->first()->ticket->event->owner;
 
         if (!$user->wallet || $user->wallet->balance < $amount) {
-            throw new \RuntimeException('Insufficient wallet balance');
+            throw new RuntimeException('Insufficient wallet balance');
         }
 
         DB::transaction(function () use ($user, $eventOwner, $booking, $amount) {
@@ -117,7 +118,7 @@ class PaymentService
         $eventOwner = $booking->bookingTickets->first()->ticket->event->owner;
 
         if (!$eventOwner->wallet || $eventOwner->wallet->balance < $amount) {
-            throw new \RuntimeException('Event owner has insufficient wallet balance');
+            throw new RuntimeException('Event owner has insufficient wallet balance');
         }
 
         DB::transaction(function () use ($user, $eventOwner, $booking, $amount) {

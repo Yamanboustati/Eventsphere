@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use Illuminate\Mail\Mailables\Attachment;
 use App\Models\Invitation;
 use App\Services\InvitationService;
 use Illuminate\Bus\Queueable;
@@ -72,7 +73,7 @@ return $this->subject('Your Event QR Code')
     /**
      * Get the attachments for the message.
      *
-     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
+     * @return array<int, Attachment>
      */
     public function attachments(): array
     {

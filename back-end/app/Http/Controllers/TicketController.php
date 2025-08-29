@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use RuntimeException;
 use App\Http\Requests\StoreTicketRequest;
 use App\Http\Requests\UpdateTicketRequest;
 use App\Services\TicketService;
@@ -56,7 +57,7 @@ class TicketController extends Controller
                 'message' => 'Ticket updated successfully',
                 'ticket' => $ticket
             ]);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
         }
     }
@@ -67,7 +68,7 @@ class TicketController extends Controller
             $this->ticketService->deleteTicket($id);
 
             return response()->json(['message' => 'Ticket deleted successfully']);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return response()->json(['error' => $e->getMessage()], 400);
         }
     }

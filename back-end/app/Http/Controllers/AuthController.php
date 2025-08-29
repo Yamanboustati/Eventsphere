@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\VerifyOtpRequest;
 use App\Http\Requests\LoginRequest;
@@ -27,7 +28,7 @@ class AuthController extends Controller
             $user = $this->authService->register($request->validated());
 
             return response()->json(['message' => 'OTP sent to your email.', 'user' => $user], 200);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Error during registration: ' . $e->getMessage()], 500);
         }
     }
@@ -47,7 +48,7 @@ class AuthController extends Controller
                 'token_type' => 'Bearer',
                 'user' => $result['user'],
             ], 200);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Error during OTP verification: ' . $e->getMessage()], 500);
         }
     }
@@ -67,7 +68,7 @@ class AuthController extends Controller
                 'token_type' => 'Bearer',
                 'user' => $result['user'],
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Error during login: ' . $e->getMessage()], 500);
         }
     }
@@ -85,7 +86,7 @@ class AuthController extends Controller
             }
 
             return response()->json(['message' => 'New OTP sent to your email.'], 200);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Error while resending OTP: ' . $e->getMessage()], 500);
         }
     }
@@ -100,7 +101,7 @@ class AuthController extends Controller
             }
 
             return response()->json(['message' => 'OTP sent to your email for password reset.'], 200);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Error during password reset request: ' . $e->getMessage()], 500);
         }
     }
@@ -115,7 +116,7 @@ class AuthController extends Controller
             }
 
             return response()->json(['message' => 'OTP verified. You can now reset your password.'], 200);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Error during OTP verification for password reset: ' . $e->getMessage()], 500);
         }
     }
@@ -135,7 +136,7 @@ class AuthController extends Controller
                 'token_type' => 'Bearer',
                 'user' => $result['user'],
             ], 200);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Error during password reset: ' . $e->getMessage()], 500);
         }
     }
@@ -145,7 +146,7 @@ class AuthController extends Controller
         try {
             $this->authService->logout($request->user());
             return response()->json(['message' => 'Logged out successfully.'], 200);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['error' => 'Error during logout: ' . $e->getMessage()], 500);
         }
     }

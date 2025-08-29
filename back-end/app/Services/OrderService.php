@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use RuntimeException;
+use App\Http\Controllers\PaymentController;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\EventService;
@@ -104,16 +106,16 @@ $order->products()->create([
         $order = Order::with('service', 'owner.wallet')->findOrFail($orderId);
 
         if ($order->status === 'accepted' || $order->payment_status === 'paid') {
-            throw new \RuntimeException('Order already accepted or paid.');
+            throw new RuntimeException('Order already accepted or paid.');
         }
 
         Auth::setUser($order->owner);
-        $paymentResponse = app(\App\Http\Controllers\PaymentController::class)
+        $paymentResponse = app(PaymentController::class)
             ->payForOrder(new Request(['order_id' => $order->id]));
 
         if ($paymentResponse->getStatusCode() !== 200) {
             Auth::setUser($provider);
-            throw new \RuntimeException('Payment failed.');
+            throw new RuntimeException('Payment failed.');
         }
 
         Auth::setUser($provider);
@@ -126,7 +128,7 @@ $order->products()->create([
     {
         $order = Order::with('service')->findOrFail($orderId);
         if ($order->status === 'accepted' || $order->payment_status === 'paid') {
-            throw new \RuntimeException('Cannot reject paid or accepted order.');
+            throw new RuntimeException('Cannot reject paid or accepted order.');
         }
 
         $order->update(['status' => 'rejected']);

@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreServiceRequest;
@@ -63,32 +64,35 @@ class ServiceController extends Controller
         }
 
         $data['photo'] = $request->file('photo')->store('services', 'public');
-    }
-        $service->update($data);
-    return response()->json(['message'=>' the service updated successfully',
-    'service'=>$service]);
-}
 
-     public function destroy($id ){
-   $user = Auth::user();
-    $service=Service::findOrFail($id);
-      if ($service->name) {
-        $folder = 'product/' . Str::slug($service->name);
-        if (Storage::disk('public')->exists($folder)) {
-            Storage::disk('public')->deleteDirectory($folder);
-        }
+        $service->update($data);
+        return response()->json([
+            'message' => ' the service updated successfully',
+            'service' => $service
+        ]);
     }
-      if ($service->photo) {
+
+    public function destroy($id)
+    {
+        $user = Auth::user();
+        $service = Service::findOrFail($id);
+        if ($service->name) {
+            $folder = 'product/' . Str::slug($service->name);
+            if (Storage::disk('public')->exists($folder)) {
+                Storage::disk('public')->deleteDirectory($folder);
+            }
+        }
+        if ($service->photo) {
             Storage::disk('public')->delete($service->photo);
         }
-    $service->delete();
-      
-    return response()->json(['message'=>'deleted successfully']);
+        $service->delete();
 
-     }
-     public function showProviderServices(){
-      $user = Auth::user();
-        $services=$user->services;
+        return response()->json(['message' => 'deleted successfully']);
+    }
+    public function showProviderServices()
+    {
+        $user = Auth::user();
+        $services = $user->services;
         return response()->json($services);
     }
 }

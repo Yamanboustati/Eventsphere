@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\AdFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Ad extends Model
 {
-    /** @use HasFactory<\Database\Factories\AdFactory> */
+    /** @use HasFactory<AdFactory> */
     use HasFactory;
 
     protected $fillable = [

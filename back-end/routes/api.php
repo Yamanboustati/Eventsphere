@@ -43,13 +43,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/users/delete', [UserController::class, 'deleteAccount']);
         // send account promotion order
         Route::post('/account/promotion', [AccountController::class, 'sendAccountPromotionOrder']);
-         
-         Route::apiResource('services', ServiceController::class)->except(['update']);
-    Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
- 
-      Route::apiResource('events', EventController::class)->except(['update']);
-    Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
-Route::get('/events/category/{categoryId}', [EventController::class, 'indexByCategory']);
+
+        Route::apiResource('services', ServiceController::class)->except(['update']);
+        Route::post('services/{id}', [ServiceController::class, 'update'])->name('services.update');
+
+        Route::apiResource('events', EventController::class)->except(['update']);
+        Route::post('events/{id}', [EventController::class, 'update'])->name('events.update');
+        Route::get('/events/category/{categoryId}', [EventController::class, 'indexByCategory']);
 
 
         Route::apiResource('services.products', ProductController::class)->except(['update']);
@@ -88,28 +88,28 @@ Route::get('/events/category/{categoryId}', [EventController::class, 'indexByCat
 
 
 
-    Route::get('categories/services',[CategoryController::class,'indexServicesCategorties']);
-     Route::get('categories/events',[CategoryController::class,'indexEventsCategorties']);
+        Route::get('categories/services', [CategoryController::class, 'indexServicesCategorties']);
+        Route::get('categories/events', [CategoryController::class, 'indexEventsCategorties']);
 
 
 
 
-     Route::get('/friends',[FriendshipController::class,'index']);
-     Route::post('/friend-request',[FriendshipController::class,'sendRequest']);
-     Route::post('friend-request/accept/{fromuserid}',[FriendshipController::class,'acceptRequest']);
-     Route::post('friend-request/reject/{fromuserid}',[FriendshipController::class,'rejectRequest']);
-     Route::get('/search-user',[FriendshipController::class,'searchUser']);
+        Route::get('/friends', [FriendshipController::class, 'index']);
+        Route::post('/friend-request', [FriendshipController::class, 'sendRequest']);
+        Route::post('friend-request/accept/{fromuserid}', [FriendshipController::class, 'acceptRequest']);
+        Route::post('friend-request/reject/{fromuserid}', [FriendshipController::class, 'rejectRequest']);
+        Route::get('/search-user', [FriendshipController::class, 'searchUser']);
 
 
-     
-   Route::post('/invitations/send', [InvitationController::class, 'send']);
-    Route::post('/invitations/{invitation}/accept', [InvitationController::class, 'accept']);
-    Route::post('/invitations/{invitation}/reject', [InvitationController::class, 'reject']);
-    Route::post('/invitations/{invitation}', [InvitationController::class, 'update']);
-    Route::delete('/invitations/{invitation}', [InvitationController::class, 'destroy']);
-    Route::get('/invitations/sent', [InvitationController::class, 'indexEventInvitations']);
-    Route::get('/invitations/received', [InvitationController::class, 'indexMyInvitations']);
-    Route::get('/invitations/{invitation}', [InvitationController::class, 'show']);
+
+        Route::post('/invitations/send', [InvitationController::class, 'send']);
+        Route::post('/invitations/{invitation}/accept', [InvitationController::class, 'accept']);
+        Route::post('/invitations/{invitation}/reject', [InvitationController::class, 'reject']);
+        Route::post('/invitations/{invitation}', [InvitationController::class, 'update']);
+        Route::delete('/invitations/{invitation}', [InvitationController::class, 'destroy']);
+        Route::get('/invitations/sent', [InvitationController::class, 'indexEventInvitations']);
+        Route::get('/invitations/received', [InvitationController::class, 'indexMyInvitations']);
+        Route::get('/invitations/{invitation}', [InvitationController::class, 'show']);
     });
 
 
