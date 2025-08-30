@@ -14,14 +14,16 @@ class EventAnalyticsPublicModel extends EventAnalyticsPublic {
 
   factory EventAnalyticsPublicModel.fromJson(Map<String, dynamic> json) {
     return EventAnalyticsPublicModel(
-      eventId: json['event_id'].toString(),
+      eventId: int.tryParse(json['event_id'].toString()) ?? 0,
       title: json['title'] ?? '',
       type: json['type'] ?? '',
-      totalTicketsSold: json['total_tickets_sold'] ?? 0,
-      totalRevenue: json['total_revenue'] ?? 0,
-      totalCheckins: json['total_checkins'] ?? 0,
-      attendanceRate: json['attendance_rate'] ?? '',
-      remainingCapacity: json['remaining_capacity'] ?? 0,
+      totalTicketsSold:
+          int.tryParse(json['total_tickets_sold'].toString()) ?? 0,
+      totalRevenue: int.tryParse(json['total_revenue'].toString()) ?? 0,
+      totalCheckins: int.tryParse(json['total_checkins'].toString()) ?? 0,
+      attendanceRate: json['attendance_rate'].toString(),
+      remainingCapacity:
+          int.tryParse(json['remaining_capacity'].toString()) ?? 0,
     );
   }
 }

@@ -1,8 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/components/app_bar_widget.dart';
 import '../../../../core/util/app_context.dart';
 import '../../domain/usecases/event_analytics_public.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/my_event_details_bloc.dart';
 import '../bloc/my_event_details_event.dart';
 import '../bloc/my_event_details_state.dart';

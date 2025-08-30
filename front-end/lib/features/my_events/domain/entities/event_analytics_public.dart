@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class EventAnalyticsPublic extends Equatable {
-  final String eventId;
+  final int eventId;
   final String title;
   final String type;
   final int totalTicketsSold;

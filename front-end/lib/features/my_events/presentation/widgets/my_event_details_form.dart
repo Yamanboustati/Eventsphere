@@ -242,8 +242,7 @@ class MyEventDetailsForm extends StatelessWidget {
                 height: 100,
                 width: 80,
                 child: ElevatedButton(
-                  onPressed:
-                      () => onTicketOrInvitationPressed(event.id, event.type),
+                  onPressed: () => onDeletePressed(event.id),
                   style: ButtonStyle(
                     elevation: WidgetStateProperty.all(5),
                     backgroundColor: WidgetStateProperty.all(

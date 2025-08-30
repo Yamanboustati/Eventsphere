@@ -1,15 +1,17 @@
-import '../../../../core/config/app_config.dart';
+import 'package:eventsphere/core/util/app_context.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../domain/usecases/check_in.dart';
 import '../bloc/qr_bloc.dart';
 import '../bloc/qr_event.dart';
 import '../bloc/qr_state.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class QrScannerPage extends StatefulWidget {
-  const QrScannerPage({super.key});
+  final int eventId;
+  const QrScannerPage({super.key, required this.eventId});
 
   @override
   State<QrScannerPage> createState() => _QrScannerPageState();
@@ -36,6 +38,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
               context,
             ).showSnackBar(SnackBar(content: Text(state.message)));
             controller?.resumeCamera();
+            context.pop(true);
           } else if (state is QrFailure) {
             ScaffoldMessenger.of(
               context,
@@ -82,15 +85,11 @@ class _QrScannerPageState extends State<QrScannerPage> {
           "${AppConfig.baseUrl}/storage/",
           "",
         );
-        context.read<QrBloc>().add(QrScannedEvent(CheckInParams(token: token)));
+        context.read<QrBloc>().add(
+          QrScannedEvent(CheckInParams(token: token, eventId: widget.eventId)),
+        );
         controller.pauseCamera();
       }
     });
-  }
-
-  @override
-  void dispose() {
-    controller?.dispose();
-    super.dispose();
   }
 }

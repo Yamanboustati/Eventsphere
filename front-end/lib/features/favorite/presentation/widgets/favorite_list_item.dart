@@ -1,10 +1,11 @@
-import '../../../../core/constants/res.dart';
-import '../../../../core/util/app_context.dart';
-import '../../domain/entities/event_favorite.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../domain/entities/favorite.dart';
+
+import '../../../../core/constants/res.dart';
+import '../../../../core/util/app_context.dart';
 import '../../../event_details/presentation/pages/event_details_page.dart';
+import '../../domain/entities/event_favorite.dart';
+import '../../domain/entities/favorite.dart';
 
 class FavoriteListItemWidget extends StatelessWidget {
   final Favorite favorite;

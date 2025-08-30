@@ -1,3 +1,4 @@
+import 'package:eventsphere/features/review/presentation/bloc/review_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -76,6 +77,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_) => di.getIt<FavoriteActionBloc>()),
         BlocProvider(create: (_) => di.getIt<FavoriteBloc>()),
         BlocProvider(create: (_) => di.getIt<QrBloc>()),
+        BlocProvider(create: (_) => di.getIt<ReviewBloc>()),
       ],
       child: MaterialApp(
         theme: AppTheme.lightTheme,

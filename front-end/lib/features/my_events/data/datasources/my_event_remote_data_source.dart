@@ -1,22 +1,21 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../models/event_analytics_private_model.dart';
-import '../models/event_analytics_public_model.dart';
-import '../../domain/usecases/event_analytics_public.dart';
-
-import '../../domain/usecases/check_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
 import '../../../../core/error/exceptions.dart';
 import '../../../service/data/models/orders_model.dart';
+import '../../domain/usecases/check_in.dart';
 import '../../domain/usecases/delete_event.dart';
+import '../../domain/usecases/event_analytics_public.dart';
 import '../../domain/usecases/get_accepted_orders.dart';
 import '../../domain/usecases/get_one_of_my_events.dart';
 import '../../domain/usecases/get_pending_orders.dart';
 import '../../domain/usecases/get_rejected_orders.dart';
 import '../../domain/usecases/update_event.dart';
+import '../models/event_analytics_private_model.dart';
+import '../models/event_analytics_public_model.dart';
 import '../models/event_model.dart';
 
 abstract class MyEventRemoteDataSource {
@@ -273,6 +272,8 @@ class MyEventRemoteDataSourceImpl implements MyEventRemoteDataSource {
     request.headers['Authorization'] = 'Bearer $token';
 
     request.fields['token'] = params.token;
+
+    request.fields['event_id'] = params.eventId.toString();
 
     final streamedResponse = await request.send();
     final response = await http.Response.fromStream(streamedResponse);

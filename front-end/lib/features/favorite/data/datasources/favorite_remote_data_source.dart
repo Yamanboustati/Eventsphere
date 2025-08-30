@@ -1,9 +1,10 @@
 import 'dart:convert';
-import '../../domain/usecases/add_favorite.dart';
-import '../../domain/usecases/get_favorites.dart';
+
 import 'package:http/http.dart' as http;
 
 import '../../../../core/error/exceptions.dart';
+import '../../domain/usecases/add_favorite.dart';
+import '../../domain/usecases/get_favorites.dart';
 import '../models/favorite_model.dart';
 
 abstract class FavoriteRemoteDataSource {

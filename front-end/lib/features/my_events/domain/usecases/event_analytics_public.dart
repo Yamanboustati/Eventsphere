@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import '../entities/event_analytics_public.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../entities/event_analytics_public.dart';
 import '../repositories/my_event_repository.dart';
 
 class EventAnalyticsPublicUseCase

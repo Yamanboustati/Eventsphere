@@ -1,16 +1,15 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
-import '../../features/my_events/domain/usecases/event_analytics_private.dart';
-import '../../features/my_events/domain/usecases/event_analytics_public.dart';
-import '../../features/favorite/data/datasources/favorite_remote_data_source.dart';
-import '../../features/favorite/data/repositories/favorite_repository_impl.dart';
-import '../../features/favorite/domain/repositories/favorite_repository.dart';
-import '../../features/favorite/domain/usecases/add_favorite.dart';
-import '../../features/favorite/domain/usecases/get_favorites.dart';
-import '../../features/favorite/domain/usecases/remove_favorite.dart';
-import '../../features/favorite/presentation/bloc/favorite_action_bloc/favorite_action_bloc.dart';
-import '../../features/favorite/presentation/bloc/favorite_bloc/favorite_bloc.dart';
-import '../../features/my_events/domain/usecases/check_in.dart';
-import '../../features/my_events/presentation/bloc/qr_bloc.dart';
+import 'package:eventsphere/features/review/data/datasources/review_remote_data_source.dart';
+import 'package:eventsphere/features/review/data/repositories/review_repository_impl.dart';
+import 'package:eventsphere/features/review/domain/repositories/review_repository.dart';
+import 'package:eventsphere/features/review/domain/usecases/add_reply_usecase.dart';
+import 'package:eventsphere/features/review/domain/usecases/add_review_usecase.dart';
+import 'package:eventsphere/features/review/domain/usecases/delete_reply_usecase.dart';
+import 'package:eventsphere/features/review/domain/usecases/delete_review_part_usecase.dart';
+import 'package:eventsphere/features/review/domain/usecases/edit_reply_usecase.dart';
+import 'package:eventsphere/features/review/domain/usecases/get_comments_usecase.dart';
+import 'package:eventsphere/features/review/domain/usecases/get_replies_usecase.dart';
+import 'package:eventsphere/features/review/presentation/bloc/review_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -52,6 +51,14 @@ import '../../features/event_details/domain/repositories/event_details_repositor
 import '../../features/event_details/domain/usecases/get_event_details.dart';
 import '../../features/event_details/domain/usecases/get_event_tickets.dart';
 import '../../features/event_details/presentation/bloc/event_details_bloc.dart';
+import '../../features/favorite/data/datasources/favorite_remote_data_source.dart';
+import '../../features/favorite/data/repositories/favorite_repository_impl.dart';
+import '../../features/favorite/domain/repositories/favorite_repository.dart';
+import '../../features/favorite/domain/usecases/add_favorite.dart';
+import '../../features/favorite/domain/usecases/get_favorites.dart';
+import '../../features/favorite/domain/usecases/remove_favorite.dart';
+import '../../features/favorite/presentation/bloc/favorite_action_bloc/favorite_action_bloc.dart';
+import '../../features/favorite/presentation/bloc/favorite_bloc/favorite_bloc.dart';
 import '../../features/friends/data/datasource/friends_remote_data_source.dart';
 import '../../features/friends/data/repositories/friends_repository_impl.dart';
 import '../../features/friends/domain/repositories/friends_repository.dart';
@@ -85,7 +92,10 @@ import '../../features/home/subfeatures/wallet/presentation/bloc/bloc.dart';
 import '../../features/my_events/data/datasources/my_event_remote_data_source.dart';
 import '../../features/my_events/data/repositories/my_event_repository_impl.dart';
 import '../../features/my_events/domain/repositories/my_event_repository.dart';
+import '../../features/my_events/domain/usecases/check_in.dart';
 import '../../features/my_events/domain/usecases/delete_event.dart';
+import '../../features/my_events/domain/usecases/event_analytics_private.dart';
+import '../../features/my_events/domain/usecases/event_analytics_public.dart';
 import '../../features/my_events/domain/usecases/get_accepted_orders.dart';
 import '../../features/my_events/domain/usecases/get_my_events.dart';
 import '../../features/my_events/domain/usecases/get_one_of_my_events.dart';
@@ -95,6 +105,7 @@ import '../../features/my_events/domain/usecases/update_event.dart';
 import '../../features/my_events/presentation/bloc/my_event_details_bloc.dart';
 import '../../features/my_events/presentation/bloc/my_events_bloc.dart';
 import '../../features/my_events/presentation/bloc/my_order_bloc.dart';
+import '../../features/my_events/presentation/bloc/qr_bloc.dart';
 import '../../features/my_tickets/data/datasources/my_tickets_remote_data_source.dart';
 import '../../features/my_tickets/data/repositories/my_tickets_repository_impl.dart';
 import '../../features/my_tickets/domain/repositories/my_ticket_repository.dart';
@@ -541,6 +552,42 @@ Future<void> init() async {
     () => FavoriteRemoteDataSourceImpl(
       client: getIt(),
       baseUrl: AppConfig.baseUrl,
+    ),
+  );
+
+  //! Features - Review
+  // blocs
+  getIt.registerFactory(
+    () => ReviewBloc(
+      getComments: getIt(),
+      addReview: getIt(),
+      addReply: getIt(),
+      getReplies: getIt(),
+      editReply: getIt(),
+      deleteReply: getIt(),
+      deleteReviewPart: getIt(),
+    ),
+  );
+  // Use cases
+  getIt.registerLazySingleton(() => GetCommentsUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => AddReviewUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => AddReplyUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => GetRepliesUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => EditReplyUseCase(repository: getIt()));
+  getIt.registerLazySingleton(() => DeleteReplyUseCase(repository: getIt()));
+  getIt.registerLazySingleton(
+    () => DeleteReviewPartUseCase(repository: getIt()),
+  );
+  // Repository
+  getIt.registerLazySingleton<ReviewRepository>(
+    () => ReviewRepositoryImpl(remoteDataSource: getIt(), networkInfo: getIt()),
+  );
+  // Data source
+  getIt.registerLazySingleton<ReviewRemoteDataSource>(
+    () => ReviewRemoteDataSourceImpl(
+      client: getIt(),
+      baseUrl: AppConfig.baseUrl,
+      authLocalDataSource: getIt(),
     ),
   );
 

@@ -1,5 +1,3 @@
-import 'event_analytics_public_page.dart';
-import 'qr_scanner_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,7 +12,10 @@ import '../bloc/my_event_details_event.dart';
 import '../bloc/my_event_details_state.dart';
 import '../widgets/my_event_details_form.dart';
 import 'edit_event_page.dart';
+import 'event_analytics_private_page.dart';
+import 'event_analytics_public_page.dart';
 import 'my_orders_page.dart';
+import 'qr_scanner_page.dart';
 
 class MyEventDetailsPage extends StatefulWidget {
   final int eventId;
@@ -46,8 +47,10 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
     }
   }
 
-  Future<void> _navigateToScanQrCodePage() async {
-    final result = await context.push(QrScannerPage());
+  Future<void> _navigateToScanQrCodePage(String eventId) async {
+    final result = await context.push(
+      QrScannerPage(eventId: int.tryParse(eventId)!),
+    );
 
     if (result == true) {
       _loadMyEvent();
@@ -71,11 +74,22 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
     context.read<MyEventDetailsBloc>().add(DeleteMyEventEvent(params: params));
   }
 
-  void _navigateToEventAnalyticsPage(String eventId, String type) {
+  Future<void> _navigateToEventAnalyticsPage(
+    String eventId,
+    String type,
+  ) async {
+    late bool result = true;
     if (type == "public") {
-      context.push(EventAnalyticsPublicPage(eventId: int.tryParse(eventId)!));
+      result = await context.push(
+        EventAnalyticsPublicPage(eventId: int.tryParse(eventId)!),
+      );
     } else if (type == "private") {
-      context.push(InvitationPage(eventId: int.tryParse(eventId)!));
+      result = await context.push(
+        EventAnalyticsPrivatePage(eventId: int.tryParse(eventId)!),
+      );
+    }
+    if (result == true) {
+      _loadMyEvent();
     }
   }
 
@@ -92,7 +106,8 @@ class _MyEventDetailsPageState extends State<MyEventDetailsPage> {
               Icons.qr_code,
               color: context.colors.onSecondaryContainer,
             ),
-            onPressed: () => _navigateToScanQrCodePage(),
+            onPressed:
+                () => _navigateToScanQrCodePage(widget.eventId.toString()),
           ),
           IconButton(
             padding: const EdgeInsets.only(right: 12.0, bottom: 12),

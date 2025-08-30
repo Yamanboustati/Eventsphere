@@ -1,9 +1,9 @@
-import '../../domain/usecases/event_analytics_private.dart';
-import '../../domain/usecases/event_analytics_public.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../domain/usecases/delete_event.dart';
+import '../../domain/usecases/event_analytics_private.dart';
+import '../../domain/usecases/event_analytics_public.dart';
 import '../../domain/usecases/get_one_of_my_events.dart';
 import '../../domain/usecases/update_event.dart';
 import 'my_event_details_event.dart';

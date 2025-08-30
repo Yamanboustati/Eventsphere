@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
-import '../../domain/entities/event_analytics_private.dart';
-import '../../domain/entities/event_analytics_public.dart';
 
 import '../../domain/entities/event.dart';
+import '../../domain/entities/event_analytics_private.dart';
+import '../../domain/entities/event_analytics_public.dart';
 
 abstract class MyEventDetailsState extends Equatable {
   const MyEventDetailsState();

@@ -1,5 +1,6 @@
-import '../../domain/usecases/check_in.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../domain/usecases/check_in.dart';
 import 'qr_event.dart';
 import 'qr_state.dart';
 

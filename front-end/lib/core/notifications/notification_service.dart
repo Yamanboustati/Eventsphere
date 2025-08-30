@@ -1,14 +1,16 @@
-import 'dart:io';
 import 'dart:convert';
-import '../config/app_config.dart';
-import '../config/injection_container.dart';
-import '../../features/auth/data/datasources/auth_local_data_source.dart';
+import 'dart:io';
+
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:http/http.dart' as http;
-import '../../firebase_options.dart';
 import 'package:permission_handler/permission_handler.dart';
+
+import '../../features/auth/data/datasources/auth_local_data_source.dart';
+import '../../firebase_options.dart';
+import '../config/app_config.dart';
+import '../config/injection_container.dart';
 
 class NotificationService {
   NotificationService._(this.localDataSource);

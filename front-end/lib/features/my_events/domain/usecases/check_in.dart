@@ -11,18 +11,17 @@ class CheckInUseCase extends UseCase<String, CheckInParams> {
   CheckInUseCase({required this.repository});
 
   @override
-  Future<Either<Failure, String>> call({
-    required CheckInParams params,
-  }) async {
+  Future<Either<Failure, String>> call({required CheckInParams params}) async {
     return await repository.checkIn(params);
   }
 }
 
 class CheckInParams extends Equatable {
   final String token;
+  final int eventId;
 
-  const CheckInParams({required this.token});
+  const CheckInParams({required this.token, required this.eventId});
 
   @override
-  List<Object?> get props => [token];
+  List<Object?> get props => [token, eventId];
 }

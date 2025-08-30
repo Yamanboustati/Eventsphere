@@ -1,16 +1,16 @@
 import 'package:dartz/dartz.dart';
-import '../../domain/entities/event_analytics_private.dart';
-import '../../domain/entities/event_analytics_public.dart';
-import '../../domain/usecases/event_analytics_public.dart';
-import '../../domain/usecases/check_in.dart';
 
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
 import '../../../auth/data/datasources/auth_local_data_source.dart';
 import '../../../service/domain/entities/orders.dart';
 import '../../domain/entities/event.dart';
+import '../../domain/entities/event_analytics_private.dart';
+import '../../domain/entities/event_analytics_public.dart';
 import '../../domain/repositories/my_event_repository.dart';
+import '../../domain/usecases/check_in.dart';
 import '../../domain/usecases/delete_event.dart';
+import '../../domain/usecases/event_analytics_public.dart';
 import '../../domain/usecases/get_accepted_orders.dart';
 import '../../domain/usecases/get_one_of_my_events.dart';
 import '../../domain/usecases/get_pending_orders.dart';
