@@ -28,4 +28,17 @@ class WalletRepositoriesImpl extends WalletRepository {
       return Left(CacheFailure(message: e.message));
     }
   }
+
+  @override
+  Future<Either<Failure, Wallet>> convertPoints() async {
+    try {
+      final token = await localDataSource.getToken();
+      final remoteWallet = await remoteDataSource.convertPoints(token!);
+      return Right(remoteWallet);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    }
+  }
 }

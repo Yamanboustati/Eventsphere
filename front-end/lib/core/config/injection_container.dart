@@ -82,6 +82,7 @@ import '../../features/home/subfeatures/wallet/data/datasources/wallet_remote_da
 import '../../features/home/subfeatures/wallet/data/repositories/wallet_repositories_impl.dart';
 import '../../features/home/subfeatures/wallet/domain/repositories/wallet_repositories.dart';
 import '../../features/home/subfeatures/wallet/domain/usecases/get_wallet.dart';
+import '../../features/home/subfeatures/wallet/domain/usecases/convert_points.dart';
 import '../../features/home/subfeatures/wallet/presentation/bloc/bloc.dart';
 import '../../features/my_events/data/datasources/my_event_remote_data_source.dart';
 import '../../features/my_events/data/repositories/my_event_repository_impl.dart';
@@ -203,9 +204,12 @@ Future<void> init() async {
 
   //! subfeatures - wallet
   // bloc
-  getIt.registerFactory(() => WalletBloc(getWalletUsecase: getIt()));
+  getIt.registerFactory(
+    () => WalletBloc(getWalletUsecase: getIt(), convertPointsUseCase: getIt()),
+  );
   // Use cases
   getIt.registerLazySingleton(() => GetWalletUsecase(repository: getIt()));
+  getIt.registerLazySingleton(() => ConvertPointsUseCase(repository: getIt()));
   // Repository
   getIt.registerLazySingleton<WalletRepository>(
     () => WalletRepositoriesImpl(

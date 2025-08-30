@@ -10,6 +10,11 @@ abstract class WalletRemoteDataSource {
   ///
   /// Throws a [ServerException] on error.
   Future<WalletModel> showWallet(String token);
+
+  /// Convert loyalty points to balance using the provided [token] and returns a [WalletModel].
+  ///
+  /// Throws a [ServerException] on error.
+  Future<WalletModel> convertPoints(String token);
 }
 
 class WalletRemoteDataSourceImpl extends WalletRemoteDataSource {
@@ -29,6 +34,23 @@ class WalletRemoteDataSourceImpl extends WalletRemoteDataSource {
     } else {
       throw ServerException(
         message: jsonDecode(response.body)['message'] ?? 'Unknown server error',
+      );
+    }
+  }
+
+  @override
+  Future<WalletModel> convertPoints(String token) async {
+    final response = await client.post(
+      Uri.parse('$baseUrl/api/pointsconvert'),
+      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
+    );
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      return WalletModel.fromJson(data["wallet"]);
+    } else {
+      throw ServerException(
+        message:
+            jsonDecode(response.body)['message'] ?? 'Failed to convert points',
       );
     }
   }
