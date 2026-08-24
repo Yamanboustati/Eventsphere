@@ -1,0 +1,25 @@
+# Secrets / credentials
+back-end/storage/firebase/eventsphere-e090a-firebase-adminsdk-fbsvc-f0bb943dcf.json
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build / output
+dist/
+build/
+out/
+**/dist/
+**/build/
+**/.next/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
